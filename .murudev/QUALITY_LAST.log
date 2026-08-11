@@ -1,36 +1,5 @@
-npm warn ERESOLVE overriding peer dependency
-npm warn While resolving: rpos@0.1.0
-npm warn Found: react@19.2.8
-npm warn node_modules/react
-npm warn   react@"19.2.7" from the root project
-npm warn   162 more (ahooks, antd, antd-style, framer-motion, fumadocs-core, ...)
-npm warn
-npm warn Could not resolve dependency:
-npm warn peer react@"^19.2.8" from react-dom@19.2.8
-npm warn node_modules/react-dom
-npm warn   react-dom@"19.2.7" from the root project
-npm warn   109 more (ahooks, antd, framer-motion, fumadocs-core, fumadocs-ui, ...)
-npm warn ERESOLVE overriding peer dependency
-npm warn While resolving: @emoji-mart/react@1.1.1
-npm warn Found: react@19.2.7
-npm warn node_modules/react
-npm warn   react@"19.2.7" from the root project
-npm warn   161 more (antd, fumadocs-core, fumadocs-ui, ink, ink-spinner, ...)
-npm warn
-npm warn Could not resolve dependency:
-npm warn peer react@"^16.8 || ^17 || ^18" from @emoji-mart/react@1.1.1
-npm warn node_modules/@lobehub/ui/node_modules/@emoji-mart/react
-npm warn   @emoji-mart/react@"^1.1.1" from @lobehub/ui@5.29.1
-npm warn   node_modules/@lobehub/ui
-npm warn
-npm warn Conflicting peer dependency: react@18.3.1
-npm warn node_modules/react
-npm warn   peer react@"^16.8 || ^17 || ^18" from @emoji-mart/react@1.1.1
-npm warn   node_modules/@lobehub/ui/node_modules/@emoji-mart/react
-npm warn     @emoji-mart/react@"^1.1.1" from @lobehub/ui@5.29.1
-npm warn     node_modules/@lobehub/ui
 
-added 238 packages, removed 1034 packages, changed 33 packages, and audited 386 packages in 40s
+added 385 packages, and audited 386 packages in 12s
 
 149 packages are looking for funding
   run `npm fund` for details
@@ -42,8 +11,8 @@ To address all issues, run:
 
 Run `npm audit` for details.
 npm warn allow-scripts 3 packages have install scripts not yet covered by allowScripts:
-npm warn allow-scripts   sharp@0.34.5 (install: node install/check.js || npm run build)
 npm warn allow-scripts   better-sqlite3@12.11.1 (install: prebuild-install || node-gyp rebuild --release)
+npm warn allow-scripts   sharp@0.34.5 (install: node install/check.js || npm run build)
 npm warn allow-scripts   unrs-resolver@1.12.2 (postinstall: node postinstall.js)
 npm warn allow-scripts
 npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
@@ -64,14 +33,10 @@ $ npm run typecheck
 $ npm run test
 
 > rpos@0.1.0 test
-> node --test --experimental-strip-types tests/*.test.ts
+> node --test tests/*.test.ts
 
-(node:26651) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/srimurukutla/.murukutla_group_dev/workspaces/RPOS/tests/domain.test.ts is not specified and it doesn't parse as CommonJS.
-Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
-To eliminate this warning, add "type": "module" to /Users/srimurukutla/.murukutla_group_dev/workspaces/RPOS/package.json.
-(Use `node --trace-warnings ...` to show where the warning was created)
-✔ money and tax arithmetic stays integer and deterministic (1.605235ms)
-✔ rounding remains deterministic (0.196121ms)
+✔ money and tax arithmetic stays integer and deterministic (1.834415ms)
+✔ rounding remains deterministic (0.219942ms)
 ℹ tests 2
 ℹ suites 0
 ℹ pass 2
@@ -79,7 +44,7 @@ To eliminate this warning, add "type": "module" to /Users/srimurukutla/.murukutl
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 161.630148
+ℹ duration_ms 176.888685
 
 $ npm run build
 
@@ -91,13 +56,13 @@ $ npm run build
   Creating an optimized production build ...
 ✓ Compiled successfully in 2.5s
   Running TypeScript ...
-  Finished TypeScript in 2.8s ...
+  Finished TypeScript in 3.1s ...
   Collecting page data using 11 workers ...
   Generating static pages using 11 workers (0/15) ...
   Generating static pages using 11 workers (3/15) 
   Generating static pages using 11 workers (7/15) 
   Generating static pages using 11 workers (11/15) 
-✓ Generating static pages using 11 workers (15/15) in 248ms
+✓ Generating static pages using 11 workers (15/15) in 232ms
   Finalizing page optimization ...
 
 Route (app)
