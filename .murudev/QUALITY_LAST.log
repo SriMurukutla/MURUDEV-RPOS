@@ -35,22 +35,25 @@ $ npm run test
 > rpos@0.1.0 test
 > node --test --experimental-strip-types tests/*.test.ts
 
-✔ valid credentials create a usable opaque session (892.085544ms)
-✔ five failed attempts durably throttle an email without creating sessions (2312.1271ms)
-✔ unknown and known accounts receive the same invalid result (779.229778ms)
-✔ a user can revoke every other active session without ending the current one (1144.688703ms)
-✔ backup and restore rehearsal preserves an accepted fixture (495.35435ms)
-✔ money and tax arithmetic stays integer and deterministic (2.736486ms)
-✔ rounding remains deterministic (0.590347ms)
-✔ shift lifecycle is location scoped, exclusive, and fully audited (474.000023ms)
-ℹ tests 8
+✔ valid credentials create a usable opaque session (891.733809ms)
+✔ five failed attempts durably throttle an email without creating sessions (2313.08247ms)
+✔ unknown and known accounts receive the same invalid result (776.230956ms)
+✔ a user can revoke every other active session without ending the current one (1214.111824ms)
+✔ backup and restore rehearsal preserves an accepted fixture (509.631711ms)
+✔ money and tax arithmetic stays integer and deterministic (2.679124ms)
+✔ rounding remains deterministic (0.275311ms)
+✔ TOTP accepts the current time window and rejects malformed or stale codes (3.053963ms)
+✔ MFA enrollment material is authenticator compatible and recovery codes are unique (1.149187ms)
+✔ database provisions durable MFA enrollment storage (492.2715ms)
+✔ shift lifecycle is location scoped, exclusive, and fully audited (510.08778ms)
+ℹ tests 11
 ℹ suites 0
-ℹ pass 8
+ℹ pass 11
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 5444.769304
+ℹ duration_ms 5540.512257
 
 $ npm run build
 
@@ -60,15 +63,15 @@ $ npm run build
 ▲ Next.js 16.2.11 (Turbopack)
 
   Creating an optimized production build ...
-✓ Compiled successfully in 3.7s
+✓ Compiled successfully in 3.6s
   Running TypeScript ...
   Finished TypeScript in 3.8s ...
   Collecting page data using 11 workers ...
-  Generating static pages using 11 workers (0/15) ...
-  Generating static pages using 11 workers (3/15) 
-  Generating static pages using 11 workers (7/15) 
-  Generating static pages using 11 workers (11/15) 
-✓ Generating static pages using 11 workers (15/15) in 326ms
+  Generating static pages using 11 workers (0/16) ...
+  Generating static pages using 11 workers (4/16) 
+  Generating static pages using 11 workers (8/16) 
+  Generating static pages using 11 workers (12/16) 
+✓ Generating static pages using 11 workers (16/16) in 279ms
   Finalizing page optimization ...
 
 Route (app)
@@ -77,6 +80,7 @@ Route (app)
 ├ ƒ /api/admin/[resource]
 ├ ƒ /api/auth/login
 ├ ƒ /api/auth/logout
+├ ƒ /api/auth/mfa
 ├ ƒ /api/auth/sessions
 ├ ƒ /api/checkout
 ├ ƒ /api/dashboard
