@@ -10,3 +10,10 @@ export function calculateLine(priceCents:number, quantity:number, taxBasisPoints
   const taxCents = Math.round(subtotalCents * taxBasisPoints / 10_000);
   return {subtotalCents,taxCents,totalCents:subtotalCents+taxCents};
 }
+
+export function calculateCart(lines:Array<{priceCents:number;quantity:number;taxBps:number}>) {
+  return lines.reduce((totals,line)=>{
+    const value=calculateLine(line.priceCents,line.quantity,line.taxBps);
+    return {subtotalCents:totals.subtotalCents+value.subtotalCents,taxCents:totals.taxCents+value.taxCents,totalCents:totals.totalCents+value.totalCents};
+  },{subtotalCents:0,taxCents:0,totalCents:0});
+}

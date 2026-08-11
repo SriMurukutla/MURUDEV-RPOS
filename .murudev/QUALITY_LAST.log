@@ -1,5 +1,5 @@
 
-added 385 packages, and audited 386 packages in 15s
+added 385 packages, and audited 386 packages in 18s
 
 149 packages are looking for funding
   run `npm fund` for details
@@ -35,35 +35,36 @@ $ npm run test
 > rpos@0.1.0 test
 > node --test --experimental-strip-types tests/*.test.ts
 
-✔ valid credentials create a usable opaque session (745.861153ms)
-✔ five failed attempts durably throttle an email without creating sessions (2229.773863ms)
-✔ unknown and known accounts receive the same invalid result (756.559283ms)
-✔ a user can revoke every other active session without ending the current one (1126.119229ms)
-✔ refresh atomically rotates a session and leaves an audit trail (759.750265ms)
-✔ sessions fail closed when account, tenant, or organization scope is no longer valid (1498.302204ms)
-✔ MFA-enabled login creates a session only after a valid one-time challenge (756.947123ms)
-✔ an MFA recovery code is consumed once (1134.356904ms)
-✔ backup and restore rehearsal preserves an accepted fixture (505.008708ms)
-✔ catalog creation atomically provisions location stock, ledger, and audit evidence (452.674101ms)
-✔ duplicate identifiers fail without partial inventory or audit effects (313.470726ms)
-✔ inventory adjustment is versioned, tenant scoped, non-negative, and audited (379.513007ms)
-✔ money and tax arithmetic stays integer and deterministic (2.02177ms)
-✔ rounding remains deterministic (0.288841ms)
-✔ TOTP accepts the current time window and rejects malformed or stale codes (2.511375ms)
-✔ MFA enrollment material is authenticator compatible and recovery codes are unique (1.086306ms)
-✔ database provisions durable MFA enrollment storage (422.235647ms)
-✔ database provisions server-owned expiring MFA enrollment storage (323.88051ms)
-✔ shift lifecycle is location scoped, exclusive, and fully audited (439.033615ms)
-✔ cash reconciliation counts sale total rather than cash handed over (319.61745ms)
-✔ dashboard reporting cannot leak another location's sales or shifts (459.670491ms)
-ℹ tests 21
+✔ valid credentials create a usable opaque session (779.786289ms)
+✔ five failed attempts durably throttle an email without creating sessions (2307.494333ms)
+✔ unknown and known accounts receive the same invalid result (788.453833ms)
+✔ a user can revoke every other active session without ending the current one (1143.650393ms)
+✔ refresh atomically rotates a session and leaves an audit trail (775.959186ms)
+✔ sessions fail closed when account, tenant, or organization scope is no longer valid (1522.110336ms)
+✔ MFA-enabled login creates a session only after a valid one-time challenge (778.921434ms)
+✔ an MFA recovery code is consumed once (1160.047478ms)
+✔ backup and restore rehearsal preserves an accepted fixture (469.62704ms)
+✔ catalog creation atomically provisions location stock, ledger, and audit evidence (447.453197ms)
+✔ duplicate identifiers fail without partial inventory or audit effects (334.654542ms)
+✔ inventory adjustment is versioned, tenant scoped, non-negative, and audited (385.486951ms)
+✔ money and tax arithmetic stays integer and deterministic (3.186295ms)
+✔ rounding remains deterministic (0.493118ms)
+✔ mixed-rate carts use each line's configured tax (0.688712ms)
+✔ TOTP accepts the current time window and rejects malformed or stale codes (38.335875ms)
+✔ MFA enrollment material is authenticator compatible and recovery codes are unique (3.945991ms)
+✔ database provisions durable MFA enrollment storage (470.530936ms)
+✔ database provisions server-owned expiring MFA enrollment storage (322.78297ms)
+✔ shift lifecycle is location scoped, exclusive, and fully audited (487.905436ms)
+✔ cash reconciliation counts sale total rather than cash handed over (334.447184ms)
+✔ dashboard reporting cannot leak another location's sales or shifts (432.072455ms)
+ℹ tests 22
 ℹ suites 0
-ℹ pass 21
+ℹ pass 22
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 9357.354122
+ℹ duration_ms 9727.234511
 
 $ npm run build
 
@@ -73,15 +74,15 @@ $ npm run build
 ▲ Next.js 16.2.11 (Turbopack)
 
   Creating an optimized production build ...
-✓ Compiled successfully in 3.2s
+✓ Compiled successfully in 3.3s
   Running TypeScript ...
-  Finished TypeScript in 3.8s ...
+  Finished TypeScript in 4.7s ...
   Collecting page data using 11 workers ...
   Generating static pages using 11 workers (0/21) ...
   Generating static pages using 11 workers (5/21) 
   Generating static pages using 11 workers (10/21) 
   Generating static pages using 11 workers (15/21) 
-✓ Generating static pages using 11 workers (21/21) in 301ms
+✓ Generating static pages using 11 workers (21/21) in 329ms
   Finalizing page optimization ...
 
 Route (app)

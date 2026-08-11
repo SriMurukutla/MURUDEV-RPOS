@@ -1,11 +1,11 @@
 {
-  "summary":"Hardened the two cash-critical mutation endpoints. Checkout now enforces strict bounded request schemas, valid UUID item identifiers, cart limits, safe JSON parsing, correct authentication/authorization error codes, and sanitized internal failures. Shift operations now provide the same strict parsing and safe error contract. The full unit, integration, end-to-end, lint, typecheck, and production build suite passes.",
-  "current_product_assessment":"RPOS is a runnable and well-tested tenant-isolated POS/ERP vertical slice for modules 000-011, but it is not yet an A-to-Z ERP. Its approved release scope remains proposed and real payments, accounting, procurement, CRM, returns, globalization, deployment validation, and independent release review remain outside the current implementation.",
-  "next_action":"Add HTTP-level route contract tests covering malformed JSON, oversized carts, unauthenticated requests, permission denial, and sanitized server errors; then correct the POS client tax preview to use each item's configured tax basis points instead of a fixed 8.25 percent estimate.",
+  "summary":"Corrected the POS cart to calculate tax from each product's configured basis-point rate using the same deterministic per-line arithmetic as server checkout, including tax-exempt and mixed-rate carts; added regression coverage and completed the full verification pipeline.",
+  "current_product_assessment":"The approved 0.1.0 tenant-isolated ERP/POS vertical slice is runnable and its full typecheck, lint, unit, end-to-end, and production build pipeline passes. This cycle removed a material checkout-preview mismatch for mixed tax rates. It remains a narrow local SQLite release with non-provider tendering, not the lifetime A-to-Z ERP or an independently approved production release.",
+  "next_action":"Replace the ad-hoc runtime schema bootstrap with versioned forward migrations and validate both empty-database and upgrade-fixture paths, then add API authorization-denial coverage across every included route.",
   "completion_claim":false,
   "requires_owner":false,
   "blockers":[],
   "assets_needed":[],
-  "tests_run":["npm run typecheck","npm run lint","npm test (21 passed)","npm run test:e2e (5 passed)","npm run build","npm run check"],
-  "confidence":0.94
+  "tests_run":["npm run check (typecheck, static lint/security checks, 22 unit/integration tests, 5 end-to-end tests, Next.js production build)"],
+  "confidence":0.96
 }
