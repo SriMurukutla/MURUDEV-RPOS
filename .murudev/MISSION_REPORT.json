@@ -1,7 +1,7 @@
 {
-  "summary":"Implemented atomic session renewal for the production authentication path. POST /api/auth/refresh now validates the full tenant, user, company, and location scope, revokes the old opaque token, creates a fresh eight-hour session, replaces the secure cookie, and writes a safe audit event. Added regression coverage and identity documentation; the complete verification suite passes.",
-  "current_product_assessment":"RPOS is a runnable, tenant-isolated 0.1.0 retail/POS vertical slice with strong authentication, MFA, catalog, inventory, shifts, idempotent checkout, recovery, and passing build/test gates. It is not yet the full A-to-Z ERP vision, and production release still requires dependency remediation, deployment/observability decisions, broader browser/accessibility validation, and independent human review.",
-  "next_action":"Remediate the reported high-severity dependency findings without unsafe major-version upgrades, then add retained security-scan evidence and production deployment health/observability configuration.",
+  "summary":"Hardened MFA enrollment so authenticator secrets are generated and retained server-side in expiring, user-scoped pending enrollments; confirmation now accepts only a one-time code, atomically consumes the pending enrollment, enables MFA, audits the change, and returns recovery codes. Added schema coverage and updated identity documentation.",
+  "current_product_assessment":"The modules 000-011 vertical slice remains runnable and its typecheck, lint/static checks, 20 unit/integration tests, 5 end-to-end tests, and production build pass. Core tenant-scoped POS, inventory, shifts, sessions, MFA login, audit, and backup rehearsal are implemented. It is not yet a final production candidate because several approved release gates still need explicit evidence and independent review; dependency vulnerability verification was also unavailable without registry network access.",
+  "next_action":"Add route-level authorization and tenant-isolation tests for every included API, then close remaining production gates including accessibility/browser smoke evidence, deployment observability and rollback validation, dependency vulnerability review, and independent human release approval.",
   "completion_claim":false,
   "requires_owner":false,
   "blockers":[],
@@ -9,9 +9,10 @@
   "tests_run":[
     "npm run typecheck (passed)",
     "npm run lint (passed)",
-    "npm test (19 passed)",
+    "npm test (20 passed)",
     "npm run test:e2e (5 passed)",
-    "npm run build (passed; /api/auth/refresh included)"
+    "npm run build (passed)",
+    "npm audit --json (not completed: registry network unavailable)"
   ],
-  "confidence":0.94
+  "confidence":0.92
 }
