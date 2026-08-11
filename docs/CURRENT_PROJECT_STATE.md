@@ -3,6 +3,7 @@
 RPOS 0.1.0 implementation complete; independent release approval remains required.
 
 - access-control: complete
+- accounting: complete
 - catalog: complete
 - catalog-masters: complete
 - company: complete

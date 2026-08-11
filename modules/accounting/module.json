@@ -1,0 +1,14 @@
+{
+  "slug":"accounting",
+  "displayName":"Accounting & Finance Foundation",
+  "version":"0.2.0",
+  "status":"complete",
+  "frontendRoutes":["/erp/accounting"],
+  "apiRoutes":["/api/accounting"],
+  "prismaFragments":["packages/db/prisma/fragments/accounting.prisma"],
+  "permissions":["admin.manage"],
+  "tests":["tests/accounting.test.ts","tests/e2e/sale.test.ts"],
+  "dependencies":["foundation","pos","procurement"],
+  "lastVerified":"2026-08-11",
+  "notes":"Balanced operational postings only; accounts payable, bank reconciliation, period close, and financial statements remain deferred."
+}
