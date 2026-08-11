@@ -11,3 +11,13 @@ export async function dashboardData(user:SessionUser,day=new Date().toISOString(
   ]);
   return {stats:stats.rows[0],recent:recent.rows,low:low.rows,shift:shift.rows[0]??null};
 }
+
+export async function locationSales(user:SessionUser,limit=100) {
+  const c=await db();
+  return (await c.execute({sql:"SELECT receipt_number AS name,created_at AS sku,total_cents AS value FROM sales WHERE tenant_id=? AND location_id=? ORDER BY created_at DESC LIMIT ?",args:[user.tenantId,user.locationId,limit]})).rows;
+}
+
+export async function locationRegisters(user:SessionUser) {
+  const c=await db();
+  return (await c.execute({sql:"SELECT r.name,s.status AS value,s.opened_at AS sku FROM registers r LEFT JOIN shifts s ON s.id=(SELECT latest.id FROM shifts latest WHERE latest.tenant_id=r.tenant_id AND latest.register_id=r.id ORDER BY latest.opened_at DESC LIMIT 1) WHERE r.tenant_id=? AND r.location_id=? ORDER BY r.name",args:[user.tenantId,user.locationId]})).rows;
+}

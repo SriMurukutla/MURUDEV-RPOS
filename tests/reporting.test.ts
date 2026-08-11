@@ -4,7 +4,7 @@ import {mkdtemp,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {db,resetForTests} from "../src/lib/db.ts";
-import {dashboardData} from "../src/lib/reporting.ts";
+import {dashboardData,locationRegisters,locationSales} from "../src/lib/reporting.ts";
 import type {SessionUser} from "../src/lib/domain.ts";
 
 test("dashboard reporting cannot leak another location's sales or shifts",async()=>{
@@ -24,5 +24,9 @@ test("dashboard reporting cannot leak another location's sales or shifts",async(
     assert.equal(Number(result.stats.sales),0);
     assert.deepEqual(result.recent,[]);
     assert.equal(result.shift,null);
+    assert.deepEqual(await locationSales(user),[]);
+    const registers=await locationRegisters(user);
+    assert.equal(registers.length,1);
+    assert.equal(String(registers[0].name),"Front counter");
   } finally {await resetForTests();await rm(dir,{recursive:true,force:true});}
 });

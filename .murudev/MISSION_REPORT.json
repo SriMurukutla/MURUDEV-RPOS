@@ -1,11 +1,14 @@
 {
-  "summary":"Implemented a tenant-isolated accounting foundation with a default chart of accounts, balanced append-oriented journal entries, audited and idempotent source posting, an accounting API and general-ledger workspace. POS sales now atomically post cash, revenue, and sales-tax entries; goods receipts atomically post inventory and goods-received-not-invoiced entries. Added module artifacts, documentation, navigation, and tests for balance, idempotency, and tenant isolation.",
-  "current_product_assessment":"RPOS is a runnable retail ERP vertical slice with secure sessions, scoped RBAC, catalog, inventory, POS, customers, reporting, backup rehearsal, procurement replenishment, and balanced operational accounting postings. It is not yet an A-to-Z ERP: supplier invoicing/accounts payable, inventory valuation and cost of goods sold, accounting periods and close, bank reconciliation, financial statements, sales orders, returns, workforce, integrations, globalization, and production deployment controls remain incomplete.",
-  "next_action":"Extend accounting into accounts payable: supplier invoices matched to purchase orders and goods receipts, discrepancy controls, approval states, due dates, and atomic liability reclassification without implementing live bank payments yet.",
-  "completion_claim":false,
-  "requires_owner":false,
-  "blockers":[],
-  "assets_needed":[],
-  "tests_run":["npm run typecheck","npm run lint","npm test (30 passing)","npm run test:e2e (5 passing)","npm run build","node tools/integrate-modules.mjs","node tools/update-project-state.mjs"],
-  "confidence":0.94
+  "summary": "Closed a tenant-isolation defect in operator-facing reporting: the ERP dashboard, recent-sales report, and register view now derive both tenant and active-location scope from the authenticated session. Consolidated dashboard queries behind the tested reporting service, ensured register status only reflects the latest shift per register, and expanded regression coverage for cross-location sales and registers.",
+  "current_product_assessment": "RPOS is a runnable, well-tested retail ERP/POS vertical slice with authentication/MFA, tenant scoping, catalog, inventory, customers, procurement, accounting, shifts, checkout, recovery, and production builds. It is not yet the envisioned A-to-Z adaptable ERP: many lifetime modules remain deferred, independent release approval is absent, and the dependency audit could not be refreshed because registry network access is unavailable.",
+  "next_action": "Replace generic organization/team/settings pages and inert controls with permission-gated, validated mutation workflows, beginning with multi-location selection and persisted session scope so the newly enforced location isolation is usable in real multi-site operations.",
+  "completion_claim": false,
+  "requires_owner": false,
+  "blockers": [],
+  "assets_needed": [],
+  "tests_run": [
+    "npm run check (passed: typecheck, lint/static security checks, 30 unit/integration tests, 5 end-to-end tests, production build)",
+    "npm audit --json (not completed: registry.npmjs.org unavailable in the restricted network environment)"
+  ],
+  "confidence": 0.95
 }
