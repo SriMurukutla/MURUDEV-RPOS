@@ -35,30 +35,31 @@ $ npm run test
 > rpos@0.1.0 test
 > node --test --experimental-strip-types tests/*.test.ts
 
-✔ valid credentials create a usable opaque session (756.840067ms)
-✔ five failed attempts durably throttle an email without creating sessions (2239.910603ms)
-✔ unknown and known accounts receive the same invalid result (756.213201ms)
-✔ a user can revoke every other active session without ending the current one (1127.78784ms)
-✔ MFA-enabled login creates a session only after a valid one-time challenge (758.055049ms)
-✔ an MFA recovery code is consumed once (1124.802165ms)
-✔ backup and restore rehearsal preserves an accepted fixture (366.997141ms)
-✔ catalog creation atomically provisions location stock, ledger, and audit evidence (370.390143ms)
-✔ duplicate identifiers fail without partial inventory or audit effects (377.737264ms)
-✔ inventory adjustment is versioned, tenant scoped, non-negative, and audited (381.118196ms)
-✔ money and tax arithmetic stays integer and deterministic (2.187403ms)
-✔ rounding remains deterministic (0.27127ms)
-✔ TOTP accepts the current time window and rejects malformed or stale codes (2.934444ms)
-✔ MFA enrollment material is authenticator compatible and recovery codes are unique (7.294034ms)
-✔ database provisions durable MFA enrollment storage (398.541622ms)
-✔ shift lifecycle is location scoped, exclusive, and fully audited (381.937166ms)
-ℹ tests 16
+✔ valid credentials create a usable opaque session (751.711084ms)
+✔ five failed attempts durably throttle an email without creating sessions (2230.236261ms)
+✔ unknown and known accounts receive the same invalid result (755.175391ms)
+✔ a user can revoke every other active session without ending the current one (1123.675787ms)
+✔ sessions fail closed when account, tenant, or organization scope is no longer valid (1514.538931ms)
+✔ MFA-enabled login creates a session only after a valid one-time challenge (760.196136ms)
+✔ an MFA recovery code is consumed once (1135.721465ms)
+✔ backup and restore rehearsal preserves an accepted fixture (405.893666ms)
+✔ catalog creation atomically provisions location stock, ledger, and audit evidence (387.220567ms)
+✔ duplicate identifiers fail without partial inventory or audit effects (381.933175ms)
+✔ inventory adjustment is versioned, tenant scoped, non-negative, and audited (374.676603ms)
+✔ money and tax arithmetic stays integer and deterministic (2.531777ms)
+✔ rounding remains deterministic (0.268678ms)
+✔ TOTP accepts the current time window and rejects malformed or stale codes (2.618897ms)
+✔ MFA enrollment material is authenticator compatible and recovery codes are unique (1.205779ms)
+✔ database provisions durable MFA enrollment storage (407.88617ms)
+✔ shift lifecycle is location scoped, exclusive, and fully audited (374.629804ms)
+ℹ tests 17
 ℹ suites 0
-ℹ pass 16
+ℹ pass 17
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 7050.398455
+ℹ duration_ms 8576.772908
 
 $ npm run build
 
@@ -68,15 +69,15 @@ $ npm run build
 ▲ Next.js 16.2.11 (Turbopack)
 
   Creating an optimized production build ...
-✓ Compiled successfully in 3.1s
+✓ Compiled successfully in 3.6s
   Running TypeScript ...
-  Finished TypeScript in 3.7s ...
+  Finished TypeScript in 4.0s ...
   Collecting page data using 11 workers ...
   Generating static pages using 11 workers (0/20) ...
   Generating static pages using 11 workers (5/20) 
   Generating static pages using 11 workers (10/20) 
   Generating static pages using 11 workers (15/20) 
-✓ Generating static pages using 11 workers (20/20) in 298ms
+✓ Generating static pages using 11 workers (20/20) in 316ms
   Finalizing page optimization ...
 
 Route (app)

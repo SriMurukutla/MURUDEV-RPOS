@@ -16,7 +16,21 @@ export async function completeMfaLogin(challengeToken:string,code:string):Promis
 
 async function cookieStore(){return (await import("next/headers.js")).cookies();}
 export async function setSessionCookie(token:string){(await cookieStore()).set(COOKIE,token,{httpOnly:true,sameSite:"lax",secure:process.env.NODE_ENV==="production",path:"/",maxAge:8*3600});}
-export async function session(tokenOverride?:string):Promise<SessionUser|null>{const token=tokenOverride??(await cookieStore()).get(COOKIE)?.value;if(!token)return null;const c=await db(),r=(await c.execute({sql:`SELECT u.*,s.company_id,s.location_id FROM sessions s JOIN users u ON u.id=s.user_id AND u.tenant_id=s.tenant_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>?`,args:[digest(token),new Date().toISOString()]})).rows[0];return r?{id:String(r.id),tenantId:String(r.tenant_id),name:String(r.name),email:String(r.email),role:String(r.role),permissions:JSON.parse(String(r.permissions)) as Permission[],companyId:String(r.company_id),locationId:String(r.location_id)}:null;}
+export async function session(tokenOverride?:string):Promise<SessionUser|null>{
+  const token=tokenOverride??(await cookieStore()).get(COOKIE)?.value;
+  if(!token)return null;
+  const c=await db(),r=(await c.execute({
+    sql:`SELECT u.*,s.company_id,s.location_id
+      FROM sessions s
+      JOIN users u ON u.id=s.user_id AND u.tenant_id=s.tenant_id AND u.active=1
+      JOIN tenants t ON t.id=s.tenant_id AND t.status='active'
+      JOIN companies co ON co.id=s.company_id AND co.tenant_id=s.tenant_id
+      JOIN locations l ON l.id=s.location_id AND l.tenant_id=s.tenant_id AND l.company_id=s.company_id
+      WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>?`,
+    args:[digest(token),new Date().toISOString()]
+  })).rows[0];
+  return r?{id:String(r.id),tenantId:String(r.tenant_id),name:String(r.name),email:String(r.email),role:String(r.role),permissions:JSON.parse(String(r.permissions)) as Permission[],companyId:String(r.company_id),locationId:String(r.location_id)}:null;
+}
 export async function logout(){const jar=await cookieStore(),token=jar.get(COOKIE)?.value;if(token){const c=await db();await c.execute({sql:"UPDATE sessions SET revoked_at=? WHERE token_hash=?",args:[new Date().toISOString(),digest(token)]});}jar.delete(COOKIE);}
 export async function revokeOtherSessions(user:SessionUser,currentToken:string){const c=await db();await c.execute({sql:"UPDATE sessions SET revoked_at=? WHERE tenant_id=? AND user_id=? AND token_hash<>? AND revoked_at IS NULL",args:[new Date().toISOString(),user.tenantId,user.id,digest(currentToken)]});}
 export function requirePermission(user:SessionUser|null,p:Permission){if(!user)throw Object.assign(new Error("Authentication required"),{status:401});if(!user.permissions.includes(p))throw Object.assign(new Error("Permission denied"),{status:403});return user;}

@@ -1,11 +1,13 @@
 {
-  "summary":"Replaced the dead catalog and inventory placeholders with permission-aware operational workflows. Users with the correct permissions can now create validated products with opening stock and record version-checked stock adjustments; both workflows are tenant/location scoped, atomic, ledger-backed, audited, responsive, and surface validation or concurrency errors. Added integrity tests for duplicate identifiers, rollback behavior, tenant isolation, negative-stock prevention, optimistic concurrency, ledger entries, and audit evidence.",
-  "current_product_assessment":"RPOS is a runnable tenant-isolated POS/ERP vertical slice with secure sessions and MFA, usable catalog and inventory administration, deterministic tax, audited shifts, idempotent checkout, durable tender stubs, receipts, and backup/restore coverage. Core release checks pass, but many A-to-Z ERP domains remain deferred and several current administration areas are still read-only or generic.",
-  "next_action":"Implement real company and location administration with tenant-scoped validation, timezone/currency rules, safe active-location selection, session scope updates, audit events, and tests so the product can operate beyond its single seeded organization/location.",
-  "completion_claim":false,
-  "requires_owner":false,
-  "blockers":[],
-  "assets_needed":[],
-  "tests_run":["npm run typecheck: passed","npm run lint: lint and static security checks passed","npm test: 16 unit/integration tests passed","npm run test:e2e: 5 end-to-end tests passed","npm run build: production Next.js build passed","git diff --check: passed"],
-  "confidence":0.95
+  "summary": "Hardened session authorization so existing sessions immediately fail closed when a user is disabled, a tenant is suspended, or the session's company/location relationship becomes invalid; added regression coverage for every revocation path.",
+  "current_product_assessment": "The approved 0.1.0 tenant-isolated ERP/POS vertical slice is runnable and its full check suite passes. Core sale, inventory, register, MFA, backup/restore, and session-revocation behaviors are covered, but independent release review and production-environment validation remain outstanding.",
+  "next_action": "Add deployment-grade schema migrations and integrity constraints for tenant-owned foreign-key relationships, then validate empty-database and upgrade fixtures.",
+  "completion_claim": false,
+  "requires_owner": false,
+  "blockers": [],
+  "assets_needed": [],
+  "tests_run": [
+    "npm run check (typecheck, lint/static security, 17 unit/integration tests, 5 end-to-end tests, production build)"
+  ],
+  "confidence": 0.94
 }

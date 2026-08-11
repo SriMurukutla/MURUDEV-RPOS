@@ -17,6 +17,24 @@ test("unknown and known accounts receive the same invalid result",()=>fixture("a
 
 test("a user can revoke every other active session without ending the current one",()=>fixture("auth-revoke",async()=>{const first=await login("admin@rpos.local","RposDemo!2026"),second=await login("admin@rpos.local","RposDemo!2026");assert.equal(first.status,"success");assert.equal(second.status,"success");if(first.status!=="success"||second.status!=="success")return;const user=await session(second.token);assert.ok(user);await revokeOtherSessions(user!,second.token);assert.equal(await session(first.token),null);assert.equal((await session(second.token))?.id,"user-admin");const c=await db();assert.equal(Number((await c.execute("SELECT count(*) n FROM sessions WHERE revoked_at IS NULL")).rows[0].n),1);}));
 
+test("sessions fail closed when account, tenant, or organization scope is no longer valid",()=>fixture("auth-scope-revocation",async()=>{
+  const signIn=async()=>{const result=await login("admin@rpos.local","RposDemo!2026");assert.equal(result.status,"success");if(result.status!=="success")throw new Error("sign-in failed");return result.token;};
+  const c=await db();
+  const disabledUserToken=await signIn();
+  await c.execute("UPDATE users SET active=0 WHERE id='user-admin'");
+  assert.equal(await session(disabledUserToken),null);
+  await c.execute("UPDATE users SET active=1 WHERE id='user-admin'");
+
+  const suspendedTenantToken=await signIn();
+  await c.execute("UPDATE tenants SET status='suspended' WHERE id='tenant-demo'");
+  assert.equal(await session(suspendedTenantToken),null);
+  await c.execute("UPDATE tenants SET status='active' WHERE id='tenant-demo'");
+
+  const staleScopeToken=await signIn();
+  await c.execute("UPDATE locations SET company_id='orphaned-company' WHERE id='location-downtown'");
+  assert.equal(await session(staleScopeToken),null);
+}));
+
 test("MFA-enabled login creates a session only after a valid one-time challenge",()=>fixture("auth-mfa",async()=>{const c=await db(),secret="3132333435363738393031323334353637383930";await c.batch([{sql:"INSERT INTO user_mfa VALUES(?,?,?,?,?)",args:["user-admin","tenant-demo",secret,"[]",new Date().toISOString()]},{sql:"UPDATE users SET mfa_enabled=1 WHERE id='user-admin'"}],"write");const first=await login("admin@rpos.local","RposDemo!2026");assert.equal(first.status,"mfa_required");assert.equal(Number((await c.execute("SELECT count(*) n FROM sessions")).rows[0].n),0);if(first.status!=="mfa_required")return;assert.equal((await completeMfaLogin(first.challengeToken,"000000")).status,"invalid");const verified=await completeMfaLogin(first.challengeToken,totp(secret));assert.equal(verified.status,"success");if(verified.status==="success")assert.equal((await session(verified.token))?.id,"user-admin");assert.equal((await completeMfaLogin(first.challengeToken,totp(secret))).status,"invalid");}));
 
 test("an MFA recovery code is consumed once",()=>fixture("auth-recovery",async()=>{const c=await db(),secret="3132333435363738393031323334353637383930",recovery="A1B2C3D4E5",{createHash}=await import("node:crypto"),hash=createHash("sha256").update(recovery).digest("hex");await c.batch([{sql:"INSERT INTO user_mfa VALUES(?,?,?,?,?)",args:["user-admin","tenant-demo",secret,JSON.stringify([hash]),new Date().toISOString()]},{sql:"UPDATE users SET mfa_enabled=1 WHERE id='user-admin'"}],"write");const first=await login("admin@rpos.local","RposDemo!2026");if(first.status!=="mfa_required")return assert.fail();assert.equal((await completeMfaLogin(first.challengeToken,recovery)).status,"success");const second=await login("admin@rpos.local","RposDemo!2026");if(second.status!=="mfa_required")return assert.fail();assert.equal((await completeMfaLogin(second.challengeToken,recovery)).status,"invalid");}));
