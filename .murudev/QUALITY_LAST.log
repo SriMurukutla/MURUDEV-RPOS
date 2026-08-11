@@ -1,5 +1,5 @@
 
-added 385 packages, and audited 386 packages in 18s
+added 385 packages, and audited 386 packages in 19s
 
 149 packages are looking for funding
   run `npm fund` for details
@@ -35,19 +35,19 @@ $ npm run test
 > rpos@0.1.0 test
 > node --test --experimental-strip-types tests/*.test.ts
 
-✔ valid credentials create a usable opaque session (831.879549ms)
-✔ five failed attempts durably throttle an email without creating sessions (2303.969041ms)
-✔ unknown and known accounts receive the same invalid result (789.46916ms)
-✔ a user can revoke every other active session without ending the current one (1174.96999ms)
-✔ MFA-enabled login creates a session only after a valid one-time challenge (788.018808ms)
-✔ an MFA recovery code is consumed once (1164.996527ms)
-✔ backup and restore rehearsal preserves an accepted fixture (473.335224ms)
-✔ money and tax arithmetic stays integer and deterministic (2.358519ms)
-✔ rounding remains deterministic (0.396542ms)
-✔ TOTP accepts the current time window and rejects malformed or stale codes (4.133188ms)
-✔ MFA enrollment material is authenticator compatible and recovery codes are unique (0.978303ms)
-✔ database provisions durable MFA enrollment storage (466.193988ms)
-✔ shift lifecycle is location scoped, exclusive, and fully audited (461.107457ms)
+✔ valid credentials create a usable opaque session (777.679292ms)
+✔ five failed attempts durably throttle an email without creating sessions (2294.857873ms)
+✔ unknown and known accounts receive the same invalid result (816.713122ms)
+✔ a user can revoke every other active session without ending the current one (1629.216922ms)
+✔ MFA-enabled login creates a session only after a valid one-time challenge (758.54544ms)
+✔ an MFA recovery code is consumed once (1139.781863ms)
+✔ backup and restore rehearsal preserves an accepted fixture (416.385982ms)
+✔ money and tax arithmetic stays integer and deterministic (2.137398ms)
+✔ rounding remains deterministic (0.368373ms)
+✔ TOTP accepts the current time window and rejects malformed or stale codes (2.933119ms)
+✔ MFA enrollment material is authenticator compatible and recovery codes are unique (0.957293ms)
+✔ database provisions durable MFA enrollment storage (393.83286ms)
+✔ shift lifecycle is location scoped, exclusive, and fully audited (416.860759ms)
 ℹ tests 13
 ℹ suites 0
 ℹ pass 13
@@ -55,7 +55,7 @@ $ npm run test
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 7339.287903
+ℹ duration_ms 7801.745473
 
 $ npm run build
 
@@ -65,15 +65,15 @@ $ npm run build
 ▲ Next.js 16.2.11 (Turbopack)
 
   Creating an optimized production build ...
-✓ Compiled successfully in 3.8s
+✓ Compiled successfully in 3.6s
   Running TypeScript ...
-  Finished TypeScript in 3.8s ...
+  Finished TypeScript in 4.2s ...
   Collecting page data using 11 workers ...
   Generating static pages using 11 workers (0/16) ...
   Generating static pages using 11 workers (4/16) 
   Generating static pages using 11 workers (8/16) 
   Generating static pages using 11 workers (12/16) 
-✓ Generating static pages using 11 workers (16/16) in 339ms
+✓ Generating static pages using 11 workers (16/16) in 286ms
   Finalizing page optimization ...
 
 Route (app)

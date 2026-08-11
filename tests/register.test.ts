@@ -19,11 +19,13 @@ test("shift lifecycle is location scoped, exclusive, and fully audited",async()=
     assert.equal((await openShift(user,99)).id,opened.id);
     const otherUser={...user,id:"user-other"};
     await assert.rejects(openShift(otherUser,0),/open shift|UNIQUE constraint/);
-    await closeShift(user,12_345);
+    const closed=await closeShift(user,12_345);
+    assert.deepEqual({expected:closed.expectedCents,variance:closed.varianceCents},{expected:10_000,variance:2_345});
     const c=await db();
     const events=(await c.execute("SELECT action,detail FROM audit_events WHERE target_type='shift' ORDER BY created_at")).rows;
     assert.deepEqual(events.map(event=>event.action),["shift.opened","shift.closed"]);
     assert.equal(JSON.parse(String(events[1].detail)).closingCents,12_345);
+    assert.equal(Number((await c.execute("SELECT variance_cents FROM shift_reconciliations")).rows[0].variance_cents),2_345);
     await assert.rejects(closeShift(user,0),/No open shift/);
   }finally{await resetForTests();await rm(dir,{recursive:true,force:true});}
 });
