@@ -1,14 +1,18 @@
 {
-  "summary": "Closed a tenant-isolation defect in operator-facing reporting: the ERP dashboard, recent-sales report, and register view now derive both tenant and active-location scope from the authenticated session. Consolidated dashboard queries behind the tested reporting service, ensured register status only reflects the latest shift per register, and expanded regression coverage for cross-location sales and registers.",
-  "current_product_assessment": "RPOS is a runnable, well-tested retail ERP/POS vertical slice with authentication/MFA, tenant scoping, catalog, inventory, customers, procurement, accounting, shifts, checkout, recovery, and production builds. It is not yet the envisioned A-to-Z adaptable ERP: many lifetime modules remain deferred, independent release approval is absent, and the dependency audit could not be refreshed because registry network access is unavailable.",
-  "next_action": "Replace generic organization/team/settings pages and inert controls with permission-gated, validated mutation workflows, beginning with multi-location selection and persisted session scope so the newly enforced location isolation is usable in real multi-site operations.",
+  "summary": "Hardened authentication for real multi-tenant use: sign-in now fails closed when an email maps to multiple tenants, performs constant-work password verification for unknown identities, and includes regression coverage proving ambiguous identities cannot create sessions.",
+  "current_product_assessment": "RPOS is a runnable, well-tested retail ERP/POS vertical slice with tenant-scoped sessions, RBAC, catalog, inventory, register/POS, customers, procurement, accounting, audit, and recovery coverage. It is not a final global ERP candidate: the approved 0.1.0 boundary is still a limited vertical slice, independent release review is outstanding, and the dependency audit could not be refreshed because registry network access was unavailable.",
+  "next_action": "Replace runtime CREATE/ALTER schema evolution with versioned forward migrations and upgrade fixtures, then validate clean install and supported upgrade paths.",
   "completion_claim": false,
   "requires_owner": false,
   "blockers": [],
   "assets_needed": [],
   "tests_run": [
-    "npm run check (passed: typecheck, lint/static security checks, 30 unit/integration tests, 5 end-to-end tests, production build)",
-    "npm audit --json (not completed: registry.npmjs.org unavailable in the restricted network environment)"
+    "npm run typecheck (passed)",
+    "npm run lint (passed)",
+    "npm test (31 passed)",
+    "npm run test:e2e (5 passed)",
+    "npm run build (passed)",
+    "npm audit --json (not completed: registry network DNS unavailable)"
   ],
-  "confidence": 0.95
+  "confidence": 0.94
 }
