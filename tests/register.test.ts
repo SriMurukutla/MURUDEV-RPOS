@@ -4,7 +4,7 @@ import {mkdtemp,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {db,resetForTests} from "../src/lib/db.ts";
-import {closeShift,openShift} from "../src/lib/operations.ts";
+import {checkout,closeShift,openShift} from "../src/lib/operations.ts";
 import type {SessionUser} from "../src/lib/domain.ts";
 
 const user:SessionUser={id:"user-admin",tenantId:"tenant-demo",name:"Avery",email:"admin@rpos.local",role:"Administrator",permissions:["register.manage","pos.sell"],companyId:"company-main",locationId:"location-downtown"};
@@ -27,5 +27,20 @@ test("shift lifecycle is location scoped, exclusive, and fully audited",async()=
     assert.equal(JSON.parse(String(events[1].detail)).closingCents,12_345);
     assert.equal(Number((await c.execute("SELECT variance_cents FROM shift_reconciliations")).rows[0].variance_cents),2_345);
     await assert.rejects(closeShift(user,0),/No open shift/);
+  }finally{await resetForTests();await rm(dir,{recursive:true,force:true});}
+});
+
+test("cash reconciliation counts sale total rather than cash handed over",async()=>{
+  const dir=await mkdtemp(join(tmpdir(),"rpos-change-"));
+  process.env.DATABASE_URL=`file:${join(dir,"test.db")}`;
+  await resetForTests();
+  try{
+    await openShift(user,10_000);
+    const sale=await checkout(user,{idempotencyKey:"cash-change-001",tenderedCents:1_000,lines:[{itemId:"item-1",quantity:1}]});
+    assert.equal(sale.totalCents,622);
+    assert.equal(sale.changeCents,378);
+    const closed=await closeShift(user,10_622);
+    assert.equal(closed.salesCents,622);
+    assert.equal(closed.varianceCents,0);
   }finally{await resetForTests();await rm(dir,{recursive:true,force:true});}
 });

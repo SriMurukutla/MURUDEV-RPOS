@@ -1,18 +1,17 @@
 {
-  "summary":"Hardened MFA enrollment so authenticator secrets are generated and retained server-side in expiring, user-scoped pending enrollments; confirmation now accepts only a one-time code, atomically consumes the pending enrollment, enables MFA, audits the change, and returns recovery codes. Added schema coverage and updated identity documentation.",
-  "current_product_assessment":"The modules 000-011 vertical slice remains runnable and its typecheck, lint/static checks, 20 unit/integration tests, 5 end-to-end tests, and production build pass. Core tenant-scoped POS, inventory, shifts, sessions, MFA login, audit, and backup rehearsal are implemented. It is not yet a final production candidate because several approved release gates still need explicit evidence and independent review; dependency vulnerability verification was also unavailable without registry network access.",
-  "next_action":"Add route-level authorization and tenant-isolation tests for every included API, then close remaining production gates including accessibility/browser smoke evidence, deployment observability and rollback validation, dependency vulnerability review, and independent human release approval.",
-  "completion_claim":false,
-  "requires_owner":false,
-  "blockers":[],
-  "assets_needed":[],
-  "tests_run":[
-    "npm run typecheck (passed)",
-    "npm run lint (passed)",
-    "npm test (20 passed)",
+  "summary": "Corrected cash tender accounting so register reconciliation records net cash retained (sale total) instead of gross cash received before change; added a regression test covering change due and zero-variance shift close.",
+  "current_product_assessment": "The approved 0.1.0 tenant-isolated POS vertical slice builds and its 26 unit/integration/e2e tests pass. Core authentication, MFA, scoped catalog/inventory, shifts, idempotent checkout, audit, receipts, and backup rehearsal are implemented. It remains an early vertical slice rather than the envisioned A-to-Z ERP, and independent release review plus deployment/compliance decisions are still outstanding.",
+  "next_action": "Harden the browser checkout workflow so retries after an unknown network result reuse the same idempotency key, and add route-level tests for malformed input and safe error responses.",
+  "completion_claim": false,
+  "requires_owner": false,
+  "blockers": [],
+  "assets_needed": [],
+  "tests_run": [
+    "npm run typecheck",
+    "npm run lint",
+    "npm test (21 passed)",
     "npm run test:e2e (5 passed)",
-    "npm run build (passed)",
-    "npm audit --json (not completed: registry network unavailable)"
+    "npm run build"
   ],
-  "confidence":0.92
+  "confidence": 0.96
 }
