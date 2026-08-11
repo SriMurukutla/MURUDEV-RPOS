@@ -17,7 +17,7 @@ test("dashboard reporting cannot leak another location's sales or shifts",async(
       {sql:"INSERT INTO locations VALUES(?,?,?,?,?,?)",args:["location-uptown","tenant-demo","company-main","Uptown","store","1 North St"]},
       {sql:"INSERT INTO registers VALUES(?,?,?,?,?)",args:["register-uptown","tenant-demo","location-uptown","Uptown register","ready"]},
       {sql:"INSERT INTO shifts VALUES(?,?,?,?,?,?,?,?,?)",args:["shift-uptown","tenant-demo","register-uptown","user-admin","open",0,null,now,null]},
-      {sql:"INSERT INTO sales VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",args:["sale-uptown","tenant-demo","location-uptown","shift-uptown","user-admin","uptown-key","UPTOWN-1",100,0,100,100,now]}
+      {sql:"INSERT INTO sales(id,tenant_id,location_id,shift_id,user_id,idempotency_key,receipt_number,subtotal_cents,tax_cents,total_cents,tendered_cents,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",args:["sale-uptown","tenant-demo","location-uptown","shift-uptown","user-admin","uptown-key","UPTOWN-1",100,0,100,100,now]}
     ],"write");
     const user:SessionUser={id:"user-admin",tenantId:"tenant-demo",name:"Avery",email:"admin@rpos.local",role:"Administrator",permissions:[],companyId:"company-main",locationId:"location-downtown"};
     const result=await dashboardData(user,day);

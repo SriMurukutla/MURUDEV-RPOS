@@ -30,6 +30,8 @@ Or run all checks with `npm run check`. Production preview: `npm run build && np
 
 Next.js supplies the accessible responsive UI and route handlers. SQLite/libSQL is the local relational store. Every business query uses tenant scope derived from an HTTP-only revocable session. Money uses integer minor units. Checkout uses a tenant-unique idempotency key, an atomic transaction, unique stock-ledger constraints, and append-oriented audit events.
 
+Database startup applies ordered, transactional migrations recorded in `schema_migrations`. Both clean installs and legacy unversioned databases are covered by migration tests; back up the database before deploying a new application version.
+
 RPOS 0.1.0 records a clearly identified non-provider tender and renders a basic receipt. It does not process real funds, provide fiscal certification, offer offline operation, or include deferred modules 012–042. The demo credentials are seed data, not a secret or production account. Independent human review remains required before release.
 
 For module details see `docs/modules/`; recovery state is in `docs/CURRENT_PROJECT_STATE.md` and `docs/RESUME_PROMPT.md`.

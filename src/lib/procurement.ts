@@ -7,12 +7,7 @@ import type {Statement} from "./db.ts";
 export type PurchaseOrderInput={supplierId:string;lines:Array<{itemId:string;quantity:number;unitCostCents:number}>;note?:string|null};
 
 export async function ensureProcurementSchema(){
-  const c=await db();
-  await c.execute("CREATE TABLE IF NOT EXISTS suppliers(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,name TEXT NOT NULL,email TEXT,phone TEXT,status TEXT NOT NULL DEFAULT 'active',created_at TEXT NOT NULL,UNIQUE(tenant_id,name))");
-  await c.execute("CREATE TABLE IF NOT EXISTS purchase_orders(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,location_id TEXT NOT NULL,supplier_id TEXT NOT NULL,order_number TEXT NOT NULL,status TEXT NOT NULL,total_cents INTEGER NOT NULL CHECK(total_cents>=0),note TEXT,created_by TEXT NOT NULL,created_at TEXT NOT NULL,received_at TEXT,UNIQUE(tenant_id,order_number))");
-  await c.execute("CREATE TABLE IF NOT EXISTS purchase_order_lines(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,purchase_order_id TEXT NOT NULL,item_id TEXT NOT NULL,quantity INTEGER NOT NULL CHECK(quantity>0),received_quantity INTEGER NOT NULL DEFAULT 0 CHECK(received_quantity>=0),unit_cost_cents INTEGER NOT NULL CHECK(unit_cost_cents>=0),UNIQUE(tenant_id,purchase_order_id,item_id))");
-  await c.execute("CREATE TABLE IF NOT EXISTS goods_receipts(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,location_id TEXT NOT NULL,purchase_order_id TEXT NOT NULL,received_by TEXT NOT NULL,created_at TEXT NOT NULL,UNIQUE(tenant_id,purchase_order_id))");
-  return c;
+  return db();
 }
 
 export async function listProcurement(u:SessionUser){const c=await ensureProcurementSchema();const [suppliers,orders,items]=await Promise.all([c.execute({sql:"SELECT id,name,email,phone,status FROM suppliers WHERE tenant_id=? ORDER BY name",args:[u.tenantId]}),c.execute({sql:`SELECT p.id,p.order_number,p.status,p.total_cents,p.created_at,p.received_at,s.name supplier_name,count(l.id) line_count FROM purchase_orders p JOIN suppliers s ON s.id=p.supplier_id AND s.tenant_id=p.tenant_id JOIN purchase_order_lines l ON l.purchase_order_id=p.id AND l.tenant_id=p.tenant_id WHERE p.tenant_id=? AND p.location_id=? GROUP BY p.id ORDER BY p.created_at DESC`,args:[u.tenantId,u.locationId]}),c.execute({sql:"SELECT i.id,i.name,i.sku FROM items i JOIN inventory v ON v.item_id=i.id AND v.tenant_id=i.tenant_id WHERE i.tenant_id=? AND v.location_id=? AND i.active=1 ORDER BY i.name",args:[u.tenantId,u.locationId]})]);return {suppliers:suppliers.rows,orders:orders.rows,items:items.rows};}

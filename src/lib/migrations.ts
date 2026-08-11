@@ -1,0 +1,63 @@
+import type {Client} from "./db.ts";
+
+export const LATEST_SCHEMA_VERSION=3;
+
+type Migration={version:number;name:string;statements:string[]};
+
+const migrations:Migration[]=[
+  {version:1,name:"identity-and-register",statements:[
+    "CREATE TABLE IF NOT EXISTS user_mfa(user_id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,secret TEXT NOT NULL,recovery_hashes TEXT NOT NULL,enabled_at TEXT NOT NULL)",
+    "CREATE TABLE IF NOT EXISTS mfa_enrollments(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,user_id TEXT NOT NULL,secret TEXT NOT NULL,expires_at TEXT NOT NULL,created_at TEXT NOT NULL,UNIQUE(tenant_id,user_id))",
+    "CREATE TABLE IF NOT EXISTS mfa_challenges(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,user_id TEXT NOT NULL,token_hash TEXT NOT NULL UNIQUE,expires_at TEXT NOT NULL,attempts INTEGER NOT NULL DEFAULT 0,used_at TEXT,created_at TEXT NOT NULL)",
+    "CREATE TABLE IF NOT EXISTS tenders(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,sale_id TEXT NOT NULL,shift_id TEXT NOT NULL,method TEXT NOT NULL,amount_cents INTEGER NOT NULL CHECK(amount_cents>=0),provider_reference TEXT,created_at TEXT NOT NULL,UNIQUE(tenant_id,sale_id))",
+    "CREATE TABLE IF NOT EXISTS shift_reconciliations(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,shift_id TEXT NOT NULL,opening_cents INTEGER NOT NULL,sales_cents INTEGER NOT NULL,expected_cents INTEGER NOT NULL,counted_cents INTEGER NOT NULL,variance_cents INTEGER NOT NULL,created_at TEXT NOT NULL,UNIQUE(tenant_id,shift_id))",
+    "CREATE UNIQUE INDEX IF NOT EXISTS one_open_shift_per_register ON shifts(tenant_id,register_id) WHERE status='open'"
+  ]},
+  {version:2,name:"customers",statements:[
+    "ALTER TABLE sales ADD COLUMN customer_id TEXT",
+    "CREATE TABLE customers(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,customer_number TEXT NOT NULL,display_name TEXT NOT NULL,email TEXT,phone TEXT,status TEXT NOT NULL DEFAULT 'active',created_at TEXT NOT NULL,updated_at TEXT NOT NULL,UNIQUE(tenant_id,customer_number))",
+    "CREATE UNIQUE INDEX customers_tenant_email ON customers(tenant_id,lower(email)) WHERE email IS NOT NULL",
+    "CREATE INDEX sales_tenant_customer ON sales(tenant_id,customer_id,created_at)",
+    "CREATE TABLE customer_addresses(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,customer_id TEXT NOT NULL,line1 TEXT NOT NULL,city TEXT NOT NULL,region TEXT NOT NULL,postal_code TEXT NOT NULL,country_code TEXT NOT NULL,is_primary INTEGER NOT NULL DEFAULT 1,created_at TEXT NOT NULL,FOREIGN KEY(customer_id) REFERENCES customers(id) ON DELETE CASCADE)",
+    "CREATE TABLE customer_notes(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,customer_id TEXT NOT NULL,author_id TEXT NOT NULL,body TEXT NOT NULL,created_at TEXT NOT NULL,FOREIGN KEY(customer_id) REFERENCES customers(id) ON DELETE CASCADE)",
+    "CREATE TABLE customer_preferences(customer_id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,marketing_email INTEGER NOT NULL DEFAULT 0,marketing_sms INTEGER NOT NULL DEFAULT 0,updated_at TEXT NOT NULL,FOREIGN KEY(customer_id) REFERENCES customers(id) ON DELETE CASCADE)"
+  ]},
+  {version:3,name:"procurement-and-accounting",statements:[
+    "CREATE TABLE suppliers(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,name TEXT NOT NULL,email TEXT,phone TEXT,status TEXT NOT NULL DEFAULT 'active',created_at TEXT NOT NULL,UNIQUE(tenant_id,name))",
+    "CREATE TABLE purchase_orders(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,location_id TEXT NOT NULL,supplier_id TEXT NOT NULL,order_number TEXT NOT NULL,status TEXT NOT NULL,total_cents INTEGER NOT NULL CHECK(total_cents>=0),note TEXT,created_by TEXT NOT NULL,created_at TEXT NOT NULL,received_at TEXT,UNIQUE(tenant_id,order_number))",
+    "CREATE TABLE purchase_order_lines(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,purchase_order_id TEXT NOT NULL,item_id TEXT NOT NULL,quantity INTEGER NOT NULL CHECK(quantity>0),received_quantity INTEGER NOT NULL DEFAULT 0 CHECK(received_quantity>=0),unit_cost_cents INTEGER NOT NULL CHECK(unit_cost_cents>=0),UNIQUE(tenant_id,purchase_order_id,item_id))",
+    "CREATE TABLE goods_receipts(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,location_id TEXT NOT NULL,purchase_order_id TEXT NOT NULL,received_by TEXT NOT NULL,created_at TEXT NOT NULL,UNIQUE(tenant_id,purchase_order_id))",
+    "CREATE TABLE accounts(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,code TEXT NOT NULL,name TEXT NOT NULL,type TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'active',created_at TEXT NOT NULL,UNIQUE(tenant_id,code))",
+    "CREATE TABLE journal_entries(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,entry_number TEXT NOT NULL,source_type TEXT NOT NULL,source_id TEXT NOT NULL,description TEXT NOT NULL,posted_by TEXT NOT NULL,posted_at TEXT NOT NULL,UNIQUE(tenant_id,entry_number),UNIQUE(tenant_id,source_type,source_id))",
+    "CREATE TABLE journal_lines(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,journal_entry_id TEXT NOT NULL,account_id TEXT NOT NULL,debit_cents INTEGER NOT NULL DEFAULT 0 CHECK(debit_cents>=0),credit_cents INTEGER NOT NULL DEFAULT 0 CHECK(credit_cents>=0),memo TEXT NOT NULL,FOREIGN KEY(journal_entry_id) REFERENCES journal_entries(id),FOREIGN KEY(account_id) REFERENCES accounts(id),CHECK((debit_cents>0 AND credit_cents=0) OR (credit_cents>0 AND debit_cents=0)))",
+    "CREATE INDEX journal_lines_tenant_entry ON journal_lines(tenant_id,journal_entry_id)"
+  ]}
+];
+
+export async function migrate(client:Client){
+  client.raw.exec("CREATE TABLE IF NOT EXISTS schema_migrations(version INTEGER PRIMARY KEY,name TEXT NOT NULL,applied_at TEXT NOT NULL)");
+  // Databases created before version tracking may already contain these
+  // structures. Baseline only complete legacy groups so upgrades remain safe.
+  const has=(type:"table"|"index",name:string)=>Boolean(client.raw.prepare("SELECT 1 FROM sqlite_master WHERE type=? AND name=?").get(type,name));
+  const columns=(table:string)=>new Set((client.raw.prepare(`PRAGMA table_info(${table})`).all() as Array<{name:string}>).map(row=>row.name));
+  const recorded=Number((client.raw.prepare("SELECT count(*) count FROM schema_migrations").get() as {count:number}).count);
+  if(!recorded){
+    const legacyVersions:number[]=[];
+    if(["user_mfa","mfa_enrollments","mfa_challenges","tenders","shift_reconciliations"].every(name=>has("table",name))&&has("index","one_open_shift_per_register"))legacyVersions.push(1);
+    if(columns("sales").has("customer_id")&&["customers","customer_addresses","customer_notes","customer_preferences"].every(name=>has("table",name))&&has("index","customers_tenant_email")&&has("index","sales_tenant_customer"))legacyVersions.push(2);
+    if(["suppliers","purchase_orders","purchase_order_lines","goods_receipts","accounts","journal_entries","journal_lines"].every(name=>has("table",name))&&has("index","journal_lines_tenant_entry"))legacyVersions.push(3);
+    const baseline=client.raw.transaction(()=>{for(const version of legacyVersions){const migration=migrations.find(item=>item.version===version)!;client.raw.prepare("INSERT INTO schema_migrations VALUES(?,?,?)").run(version,migration.name,new Date().toISOString());}});
+    baseline();
+  }
+  const applied=new Set((client.raw.prepare("SELECT version FROM schema_migrations").all() as Array<{version:number}>).map(row=>row.version));
+  for(const migration of migrations){
+    if(applied.has(migration.version))continue;
+    const apply=client.raw.transaction(()=>{
+      for(const statement of migration.statements)client.raw.exec(statement);
+      client.raw.prepare("INSERT INTO schema_migrations VALUES(?,?,?)").run(migration.version,migration.name,new Date().toISOString());
+    });
+    apply();
+  }
+  const version=Number((client.raw.prepare("SELECT COALESCE(max(version),0) version FROM schema_migrations").get() as {version:number}).version);
+  if(version!==LATEST_SCHEMA_VERSION)throw new Error(`Unsupported database schema version ${version}`);
+}
