@@ -6,6 +6,7 @@ RPOS 0.1.0 implementation complete; independent release approval remains require
 - catalog: complete
 - catalog-masters: complete
 - company: complete
+- customers: complete
 - foundation: complete
 - identity: complete
 - inventory: complete

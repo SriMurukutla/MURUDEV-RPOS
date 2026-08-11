@@ -1,11 +1,1 @@
-{
-  "summary":"Corrected the POS cart to calculate tax from each product's configured basis-point rate using the same deterministic per-line arithmetic as server checkout, including tax-exempt and mixed-rate carts; added regression coverage and completed the full verification pipeline.",
-  "current_product_assessment":"The approved 0.1.0 tenant-isolated ERP/POS vertical slice is runnable and its full typecheck, lint, unit, end-to-end, and production build pipeline passes. This cycle removed a material checkout-preview mismatch for mixed tax rates. It remains a narrow local SQLite release with non-provider tendering, not the lifetime A-to-Z ERP or an independently approved production release.",
-  "next_action":"Replace the ad-hoc runtime schema bootstrap with versioned forward migrations and validate both empty-database and upgrade-fixture paths, then add API authorization-denial coverage across every included route.",
-  "completion_claim":false,
-  "requires_owner":false,
-  "blockers":[],
-  "assets_needed":[],
-  "tests_run":["npm run check (typecheck, static lint/security checks, 22 unit/integration tests, 5 end-to-end tests, Next.js production build)"],
-  "confidence":0.96
-}
+{"summary":"Implemented the Customer CRM foundation: tenant-isolated profiles, addresses, notes, explicit contact consent, safe audit events, customer list/create UI, authenticated APIs, module metadata, documentation, and focused tests.","current_product_assessment":"The secure POS/inventory vertical slice now has its first post-0.1.0 ERP capability. Customer creation is production-oriented and tested, while customer-to-sale linking, editable Customer 360 workflows, and receivables remain incomplete.","next_action":"Link customers to POS sales and implement a complete Customer 360 detail workflow with purchase history, notes, address editing, and consent updates.","completion_claim":false,"requires_owner":false,"blockers":[],"assets_needed":[],"tests_run":["npm run typecheck","npm test (23 passed)","npm run lint","npm run test:e2e (5 passed)","npm run build"],"confidence":0.9}

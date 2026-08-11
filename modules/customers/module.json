@@ -1,0 +1,1 @@
+{"slug":"customers","displayName":"Customer CRM","version":"0.2.0","status":"complete","frontendRoutes":["/erp/customers"],"apiRoutes":["/api/customers","/api/customers/:id"],"prismaFragments":["packages/db/prisma/fragments/customers.prisma"],"permissions":["customers.manage"],"tests":["tests/customers.test.ts"],"dependencies":["company"],"lastVerified":"2026-08-11"}
