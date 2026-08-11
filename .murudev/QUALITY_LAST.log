@@ -1,5 +1,5 @@
 
-added 385 packages, and audited 386 packages in 21s
+added 385 packages, and audited 386 packages in 17s
 
 149 packages are looking for funding
   run `npm fund` for details
@@ -35,21 +35,22 @@ $ npm run test
 > rpos@0.1.0 test
 > node --test --experimental-strip-types tests/*.test.ts
 
-✔ valid credentials create a usable opaque session (863.924145ms)
-✔ five failed attempts durably throttle an email without creating sessions (2398.777726ms)
-✔ unknown and known accounts receive the same invalid result (819.044233ms)
-✔ backup and restore rehearsal preserves an accepted fixture (482.615295ms)
-✔ money and tax arithmetic stays integer and deterministic (5.072098ms)
-✔ rounding remains deterministic (0.552205ms)
-✔ shift lifecycle is location scoped, exclusive, and fully audited (471.581381ms)
-ℹ tests 7
+✔ valid credentials create a usable opaque session (892.085544ms)
+✔ five failed attempts durably throttle an email without creating sessions (2312.1271ms)
+✔ unknown and known accounts receive the same invalid result (779.229778ms)
+✔ a user can revoke every other active session without ending the current one (1144.688703ms)
+✔ backup and restore rehearsal preserves an accepted fixture (495.35435ms)
+✔ money and tax arithmetic stays integer and deterministic (2.736486ms)
+✔ rounding remains deterministic (0.590347ms)
+✔ shift lifecycle is location scoped, exclusive, and fully audited (474.000023ms)
+ℹ tests 8
 ℹ suites 0
-ℹ pass 7
+ℹ pass 8
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 4392.091266
+ℹ duration_ms 5444.769304
 
 $ npm run build
 
@@ -59,15 +60,15 @@ $ npm run build
 ▲ Next.js 16.2.11 (Turbopack)
 
   Creating an optimized production build ...
-✓ Compiled successfully in 3.9s
+✓ Compiled successfully in 3.7s
   Running TypeScript ...
-  Finished TypeScript in 3.7s ...
+  Finished TypeScript in 3.8s ...
   Collecting page data using 11 workers ...
   Generating static pages using 11 workers (0/15) ...
   Generating static pages using 11 workers (3/15) 
   Generating static pages using 11 workers (7/15) 
   Generating static pages using 11 workers (11/15) 
-✓ Generating static pages using 11 workers (15/15) in 272ms
+✓ Generating static pages using 11 workers (15/15) in 326ms
   Finalizing page optimization ...
 
 Route (app)

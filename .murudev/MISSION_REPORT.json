@@ -1,18 +1,17 @@
 {
-  "summary": "Hardened the register lifecycle: shift opening now resolves a ready register from the authenticated user's tenant and location instead of a hard-coded register, the database prevents two open shifts on one register, shift closure is location-scoped and atomic, both lifecycle mutations are audited, and regression coverage was added.",
-  "current_product_assessment": "RPOS is a runnable and well-tested 0.1.0 retail/POS vertical slice with tenant-scoped sessions, RBAC, catalog, inventory, deterministic integer pricing/tax, register shifts, idempotent checkout, receipts, audit events, and backup rehearsal. It is not yet the envisioned A-to-Z ERP: modules 012-042 remain deferred, MFA is represented in schema but has no user workflow, and independent production/security review is still required.",
-  "next_action": "Implement the approved authentication MFA path end to end, including enrollment and recovery policy, challenge state, replay-resistant verification, session issuance only after challenge completion, revocation, and denial-path tests.",
+  "summary": "Implemented authenticated session management hardening: users can now revoke every other active session while preserving their current session, session-list responses are explicitly non-cacheable, and regression coverage proves revoked tokens stop working.",
+  "current_product_assessment": "The approved RPOS 0.1.0 tenant-isolated POS vertical slice is runnable and passes its declared verification suite. Core checkout, inventory, register, authentication, backup/restore, and production build paths work, but release approval, MFA completion, dependency vulnerability disposition, and broader production-environment validation remain outstanding.",
+  "next_action": "Implement and test the approved MFA enrollment and verification path, including recovery-code handling and rate-limited challenges, because SEC-001 still requires a real MFA path before release readiness.",
   "completion_claim": false,
   "requires_owner": false,
   "blockers": [],
   "assets_needed": [],
   "tests_run": [
-    "npm run typecheck (passed)",
-    "npm run lint (passed)",
-    "npm test (7 passed)",
+    "npm run typecheck",
+    "npm run lint",
+    "npm test (8 passed)",
     "npm run test:e2e (3 passed)",
-    "npm run build (passed)",
-    "npm audit --json (not completed: registry DNS unavailable in the restricted environment)"
+    "npm run build"
   ],
   "confidence": 0.94
 }
