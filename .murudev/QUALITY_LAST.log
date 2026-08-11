@@ -1,5 +1,5 @@
 
-added 385 packages, and audited 386 packages in 18s
+added 385 packages, and audited 386 packages in 16s
 
 149 packages are looking for funding
   run `npm fund` for details
@@ -35,19 +35,20 @@ $ npm run test
 > rpos@0.1.0 test
 > node --test --experimental-strip-types tests/*.test.ts
 
-✔ valid credentials create a usable opaque session (603.369674ms)
-✔ five failed attempts durably throttle an email without creating sessions (1718.785542ms)
-✔ unknown and known accounts receive the same invalid result (563.961184ms)
-✔ money and tax arithmetic stays integer and deterministic (1.78992ms)
-✔ rounding remains deterministic (0.227349ms)
-ℹ tests 5
+✔ valid credentials create a usable opaque session (790.746834ms)
+✔ five failed attempts durably throttle an email without creating sessions (2266.811813ms)
+✔ unknown and known accounts receive the same invalid result (753.252319ms)
+✔ backup and restore rehearsal preserves an accepted fixture (429.01181ms)
+✔ money and tax arithmetic stays integer and deterministic (2.481216ms)
+✔ rounding remains deterministic (0.293399ms)
+ℹ tests 6
 ℹ suites 0
-ℹ pass 5
+ℹ pass 6
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 3055.087989
+ℹ duration_ms 4069.54421
 
 $ npm run build
 
@@ -57,15 +58,15 @@ $ npm run build
 ▲ Next.js 16.2.11 (Turbopack)
 
   Creating an optimized production build ...
-✓ Compiled successfully in 2.4s
+✓ Compiled successfully in 3.5s
   Running TypeScript ...
-  Finished TypeScript in 2.7s ...
+  Finished TypeScript in 3.9s ...
   Collecting page data using 11 workers ...
   Generating static pages using 11 workers (0/15) ...
   Generating static pages using 11 workers (3/15) 
   Generating static pages using 11 workers (7/15) 
   Generating static pages using 11 workers (11/15) 
-✓ Generating static pages using 11 workers (15/15) in 218ms
+✓ Generating static pages using 11 workers (15/15) in 309ms
   Finalizing page optimization ...
 
 Route (app)
