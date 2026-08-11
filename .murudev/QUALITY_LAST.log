@@ -35,37 +35,39 @@ $ npm run test
 > rpos@0.1.0 test
 > node --test --experimental-strip-types tests/*.test.ts
 
-✔ valid credentials create a usable opaque session (898.914917ms)
-✔ five failed attempts durably throttle an email without creating sessions (2250.469672ms)
-✔ unknown and known accounts receive the same invalid result (758.100625ms)
-✔ a user can revoke every other active session without ending the current one (1127.091167ms)
-✔ refresh atomically rotates a session and leaves an audit trail (758.083701ms)
-✔ sessions fail closed when account, tenant, or organization scope is no longer valid (1505.580587ms)
-✔ MFA-enabled login creates a session only after a valid one-time challenge (764.134481ms)
-✔ an MFA recovery code is consumed once (1129.989767ms)
-✔ backup and restore rehearsal preserves an accepted fixture (580.375893ms)
-✔ catalog creation atomically provisions location stock, ledger, and audit evidence (578.905974ms)
-✔ duplicate identifiers fail without partial inventory or audit effects (347.865987ms)
-✔ inventory adjustment is versioned, tenant scoped, non-negative, and audited (387.289773ms)
-✔ customer records are atomic, unique, and tenant isolated (552.143077ms)
-✔ money and tax arithmetic stays integer and deterministic (2.428053ms)
-✔ rounding remains deterministic (0.43982ms)
-✔ mixed-rate carts use each line's configured tax (0.335301ms)
-✔ TOTP accepts the current time window and rejects malformed or stale codes (3.042692ms)
-✔ MFA enrollment material is authenticator compatible and recovery codes are unique (1.293424ms)
-✔ database provisions durable MFA enrollment storage (592.55775ms)
-✔ database provisions server-owned expiring MFA enrollment storage (336.560928ms)
-✔ shift lifecycle is location scoped, exclusive, and fully audited (593.719989ms)
-✔ cash reconciliation counts sale total rather than cash handed over (337.789127ms)
-✔ dashboard reporting cannot leak another location's sales or shifts (551.013266ms)
-ℹ tests 23
+✔ valid credentials create a usable opaque session (986.196539ms)
+✔ five failed attempts durably throttle an email without creating sessions (2250.329614ms)
+✔ unknown and known accounts receive the same invalid result (760.27748ms)
+✔ a user can revoke every other active session without ending the current one (1129.463839ms)
+✔ refresh atomically rotates a session and leaves an audit trail (758.931303ms)
+✔ sessions fail closed when account, tenant, or organization scope is no longer valid (1503.727943ms)
+✔ MFA-enabled login creates a session only after a valid one-time challenge (760.380236ms)
+✔ an MFA recovery code is consumed once (1129.580994ms)
+✔ backup and restore rehearsal preserves an accepted fixture (629.890874ms)
+✔ catalog creation atomically provisions location stock, ledger, and audit evidence (623.925268ms)
+✔ duplicate identifiers fail without partial inventory or audit effects (357.025903ms)
+✔ inventory adjustment is versioned, tenant scoped, non-negative, and audited (384.572683ms)
+✔ checkout links a tenant-safe customer and exposes purchase history (614.283893ms)
+✔ checkout rejects a customer outside the authenticated tenant (356.101199ms)
+✔ customer records are atomic, unique, and tenant isolated (600.27524ms)
+✔ money and tax arithmetic stays integer and deterministic (2.124206ms)
+✔ rounding remains deterministic (0.387191ms)
+✔ mixed-rate carts use each line's configured tax (0.415357ms)
+✔ TOTP accepts the current time window and rejects malformed or stale codes (5.69027ms)
+✔ MFA enrollment material is authenticator compatible and recovery codes are unique (1.189976ms)
+✔ database provisions durable MFA enrollment storage (599.840633ms)
+✔ database provisions server-owned expiring MFA enrollment storage (378.629134ms)
+✔ shift lifecycle is location scoped, exclusive, and fully audited (605.022389ms)
+✔ cash reconciliation counts sale total rather than cash handed over (353.305839ms)
+✔ dashboard reporting cannot leak another location's sales or shifts (612.287023ms)
+ℹ tests 25
 ℹ suites 0
-ℹ pass 23
+ℹ pass 25
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 9583.158796
+ℹ duration_ms 9714.069487
 
 $ npm run build
 
@@ -83,7 +85,7 @@ $ npm run build
   Generating static pages using 11 workers (5/23) 
   Generating static pages using 11 workers (11/23) 
   Generating static pages using 11 workers (17/23) 
-✓ Generating static pages using 11 workers (23/23) in 273ms
+✓ Generating static pages using 11 workers (23/23) in 286ms
   Finalizing page optimization ...
 
 Route (app)

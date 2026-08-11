@@ -5,6 +5,7 @@ import {z} from "zod";
 const body=z.object({
   idempotencyKey:z.string().regex(/^[a-zA-Z0-9_-]{8,80}$/),
   tenderedCents:z.number().int().min(0).max(100_000_000),
+  customerId:z.string().uuid().nullable().optional(),
   lines:z.array(z.object({itemId:z.string().uuid(),quantity:z.number().int().min(1).max(99)})).min(1).max(100)
 }).strict();
 
