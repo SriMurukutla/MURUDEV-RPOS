@@ -1,6 +1,6 @@
 # RPOS 0.1.0
 
-RPOS is a tenant-isolated retail operations and point-of-sale vertical slice. It includes the approved modules 000–011: foundation, secure sessions, organization/location scope, RBAC, catalog masters, inventory ledger, integer pricing/tax, registers/shifts, and idempotent POS checkout.
+RPOS is a tenant-isolated retail operations and point-of-sale vertical slice. It includes foundation, secure sessions, organization/location scope, RBAC, catalog masters, inventory ledger, integer pricing/tax, registers/shifts, idempotent POS checkout, customer profiles, and an atomic supplier-to-goods-receipt replenishment workflow.
 
 ## Run locally
 

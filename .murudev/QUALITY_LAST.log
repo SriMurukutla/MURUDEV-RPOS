@@ -35,39 +35,41 @@ $ npm run test
 > rpos@0.1.0 test
 > node --test --experimental-strip-types tests/*.test.ts
 
-✔ valid credentials create a usable opaque session (986.196539ms)
-✔ five failed attempts durably throttle an email without creating sessions (2250.329614ms)
-✔ unknown and known accounts receive the same invalid result (760.27748ms)
-✔ a user can revoke every other active session without ending the current one (1129.463839ms)
-✔ refresh atomically rotates a session and leaves an audit trail (758.931303ms)
-✔ sessions fail closed when account, tenant, or organization scope is no longer valid (1503.727943ms)
-✔ MFA-enabled login creates a session only after a valid one-time challenge (760.380236ms)
-✔ an MFA recovery code is consumed once (1129.580994ms)
-✔ backup and restore rehearsal preserves an accepted fixture (629.890874ms)
-✔ catalog creation atomically provisions location stock, ledger, and audit evidence (623.925268ms)
-✔ duplicate identifiers fail without partial inventory or audit effects (357.025903ms)
-✔ inventory adjustment is versioned, tenant scoped, non-negative, and audited (384.572683ms)
-✔ checkout links a tenant-safe customer and exposes purchase history (614.283893ms)
-✔ checkout rejects a customer outside the authenticated tenant (356.101199ms)
-✔ customer records are atomic, unique, and tenant isolated (600.27524ms)
-✔ money and tax arithmetic stays integer and deterministic (2.124206ms)
-✔ rounding remains deterministic (0.387191ms)
-✔ mixed-rate carts use each line's configured tax (0.415357ms)
-✔ TOTP accepts the current time window and rejects malformed or stale codes (5.69027ms)
-✔ MFA enrollment material is authenticator compatible and recovery codes are unique (1.189976ms)
-✔ database provisions durable MFA enrollment storage (599.840633ms)
-✔ database provisions server-owned expiring MFA enrollment storage (378.629134ms)
-✔ shift lifecycle is location scoped, exclusive, and fully audited (605.022389ms)
-✔ cash reconciliation counts sale total rather than cash handed over (353.305839ms)
-✔ dashboard reporting cannot leak another location's sales or shifts (612.287023ms)
-ℹ tests 25
+✔ valid credentials create a usable opaque session (1182.724736ms)
+✔ five failed attempts durably throttle an email without creating sessions (2258.209219ms)
+✔ unknown and known accounts receive the same invalid result (766.567547ms)
+✔ a user can revoke every other active session without ending the current one (1135.012813ms)
+✔ refresh atomically rotates a session and leaves an audit trail (760.154839ms)
+✔ sessions fail closed when account, tenant, or organization scope is no longer valid (1504.069317ms)
+✔ MFA-enabled login creates a session only after a valid one-time challenge (759.408866ms)
+✔ an MFA recovery code is consumed once (1130.722889ms)
+✔ backup and restore rehearsal preserves an accepted fixture (679.193162ms)
+✔ catalog creation atomically provisions location stock, ledger, and audit evidence (657.604184ms)
+✔ duplicate identifiers fail without partial inventory or audit effects (397.906268ms)
+✔ inventory adjustment is versioned, tenant scoped, non-negative, and audited (391.907654ms)
+✔ checkout links a tenant-safe customer and exposes purchase history (627.507553ms)
+✔ checkout rejects a customer outside the authenticated tenant (433.744017ms)
+✔ customer records are atomic, unique, and tenant isolated (683.462104ms)
+✔ money and tax arithmetic stays integer and deterministic (3.754549ms)
+✔ rounding remains deterministic (0.426606ms)
+✔ mixed-rate carts use each line's configured tax (0.56301ms)
+✔ TOTP accepts the current time window and rejects malformed or stale codes (10.965199ms)
+✔ MFA enrollment material is authenticator compatible and recovery codes are unique (1.491349ms)
+✔ database provisions durable MFA enrollment storage (676.524367ms)
+✔ database provisions server-owned expiring MFA enrollment storage (379.517737ms)
+✔ goods receipt posts inventory and audit exactly once (658.83795ms)
+✔ procurement rejects cross-tenant suppliers and items (400.232918ms)
+✔ shift lifecycle is location scoped, exclusive, and fully audited (630.643549ms)
+✔ cash reconciliation counts sale total rather than cash handed over (434.285019ms)
+✔ dashboard reporting cannot leak another location's sales or shifts (622.548662ms)
+ℹ tests 27
 ℹ suites 0
-ℹ pass 25
+ℹ pass 27
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 9714.069487
+ℹ duration_ms 9880.592742
 
 $ npm run build
 
@@ -77,15 +79,15 @@ $ npm run build
 ▲ Next.js 16.2.11 (Turbopack)
 
   Creating an optimized production build ...
-✓ Compiled successfully in 3.2s
+✓ Compiled successfully in 3.3s
   Running TypeScript ...
-  Finished TypeScript in 4.0s ...
+  Finished TypeScript in 4.2s ...
   Collecting page data using 11 workers ...
-  Generating static pages using 11 workers (0/23) ...
-  Generating static pages using 11 workers (5/23) 
-  Generating static pages using 11 workers (11/23) 
-  Generating static pages using 11 workers (17/23) 
-✓ Generating static pages using 11 workers (23/23) in 286ms
+  Generating static pages using 11 workers (0/25) ...
+  Generating static pages using 11 workers (6/25) 
+  Generating static pages using 11 workers (12/25) 
+  Generating static pages using 11 workers (18/25) 
+✓ Generating static pages using 11 workers (25/25) in 334ms
   Finalizing page optimization ...
 
 Route (app)
@@ -105,6 +107,7 @@ Route (app)
 ├ ƒ /api/health
 ├ ƒ /api/inventory/adjustments
 ├ ƒ /api/items
+├ ƒ /api/procurement
 ├ ƒ /api/shifts
 ├ ƒ /api/system-info
 ├ ƒ /erp
@@ -113,6 +116,7 @@ Route (app)
 ├ ƒ /erp/customers
 ├ ƒ /erp/inventory
 ├ ƒ /erp/pos
+├ ƒ /erp/procurement
 └ ƒ /login
 
 
