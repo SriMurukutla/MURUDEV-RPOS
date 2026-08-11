@@ -16,6 +16,24 @@ export async function completeMfaLogin(challengeToken:string,code:string):Promis
 
 async function cookieStore(){return (await import("next/headers.js")).cookies();}
 export async function setSessionCookie(token:string){(await cookieStore()).set(COOKIE,token,{httpOnly:true,sameSite:"lax",secure:process.env.NODE_ENV==="production",path:"/",maxAge:8*3600});}
+export async function refreshSession(token:string){
+  const c=await db(),nowDate=new Date(),now=nowDate.toISOString(),replacement=randomBytes(32).toString("base64url"),replacementHash=digest(replacement),expiresAt=new Date(nowDate.getTime()+8*3600e3).toISOString();
+  const current=(await c.execute({sql:`SELECT s.id,s.tenant_id,s.user_id,s.company_id,s.location_id
+    FROM sessions s
+    JOIN users u ON u.id=s.user_id AND u.tenant_id=s.tenant_id AND u.active=1
+    JOIN tenants t ON t.id=s.tenant_id AND t.status='active'
+    JOIN companies co ON co.id=s.company_id AND co.tenant_id=s.tenant_id
+    JOIN locations l ON l.id=s.location_id AND l.tenant_id=s.tenant_id AND l.company_id=s.company_id
+    WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>?`,args:[digest(token),now]})).rows[0];
+  if(!current)return null;
+  const replacementId=randomUUID();
+  await c.batch([
+    {sql:"UPDATE sessions SET revoked_at=? WHERE id=? AND token_hash=? AND revoked_at IS NULL",args:[now,current.id,digest(token)],expectedChanges:1},
+    {sql:"INSERT INTO sessions VALUES(?,?,?,?,?,?,?,?,?)",args:[replacementId,current.tenant_id,current.user_id,replacementHash,current.company_id,current.location_id,expiresAt,null,now]},
+    {sql:"INSERT INTO audit_events VALUES(?,?,?,?,?,?,?,?,?,?)",args:[randomUUID(),current.tenant_id,current.user_id,"identity.session_refreshed","session",replacementId,randomUUID(),"success",JSON.stringify({replacedSessionId:current.id}),now]}
+  ],"write");
+  return replacement;
+}
 export async function session(tokenOverride?:string):Promise<SessionUser|null>{
   const token=tokenOverride??(await cookieStore()).get(COOKIE)?.value;
   if(!token)return null;

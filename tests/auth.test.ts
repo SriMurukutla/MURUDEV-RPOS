@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {mkdtemp,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
-import {completeMfaLogin,login,revokeOtherSessions,session} from "../src/lib/auth.ts";
+import {completeMfaLogin,login,refreshSession,revokeOtherSessions,session} from "../src/lib/auth.ts";
 import {totp} from "../src/lib/mfa.ts";
 import {db,resetForTests} from "../src/lib/db.ts";
 
@@ -16,6 +16,8 @@ test("five failed attempts durably throttle an email without creating sessions",
 test("unknown and known accounts receive the same invalid result",()=>fixture("auth-enumeration",async()=>{assert.deepEqual(await login("missing@example.com","incorrect-password"),{status:"invalid"});assert.deepEqual(await login("admin@rpos.local","incorrect-password"),{status:"invalid"});}));
 
 test("a user can revoke every other active session without ending the current one",()=>fixture("auth-revoke",async()=>{const first=await login("admin@rpos.local","RposDemo!2026"),second=await login("admin@rpos.local","RposDemo!2026");assert.equal(first.status,"success");assert.equal(second.status,"success");if(first.status!=="success"||second.status!=="success")return;const user=await session(second.token);assert.ok(user);await revokeOtherSessions(user!,second.token);assert.equal(await session(first.token),null);assert.equal((await session(second.token))?.id,"user-admin");const c=await db();assert.equal(Number((await c.execute("SELECT count(*) n FROM sessions WHERE revoked_at IS NULL")).rows[0].n),1);}));
+
+test("refresh atomically rotates a session and leaves an audit trail",()=>fixture("auth-refresh",async()=>{const signedIn=await login("admin@rpos.local","RposDemo!2026");assert.equal(signedIn.status,"success");if(signedIn.status!=="success")return;const replacement=await refreshSession(signedIn.token);assert.ok(replacement);assert.notEqual(replacement,signedIn.token);assert.equal(await session(signedIn.token),null);assert.equal((await session(replacement!))?.id,"user-admin");assert.equal(await refreshSession(signedIn.token),null);const c=await db();assert.equal(Number((await c.execute("SELECT count(*) n FROM sessions WHERE revoked_at IS NULL")).rows[0].n),1);assert.equal(Number((await c.execute("SELECT count(*) n FROM audit_events WHERE action='identity.session_refreshed'")).rows[0].n),1);}));
 
 test("sessions fail closed when account, tenant, or organization scope is no longer valid",()=>fixture("auth-scope-revocation",async()=>{
   const signIn=async()=>{const result=await login("admin@rpos.local","RposDemo!2026");assert.equal(result.status,"success");if(result.status!=="success")throw new Error("sign-in failed");return result.token;};

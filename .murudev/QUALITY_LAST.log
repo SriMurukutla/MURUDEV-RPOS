@@ -1,5 +1,5 @@
 
-added 385 packages, and audited 386 packages in 15s
+added 385 packages, and audited 386 packages in 16s
 
 149 packages are looking for funding
   run `npm fund` for details
@@ -35,32 +35,33 @@ $ npm run test
 > rpos@0.1.0 test
 > node --test --experimental-strip-types tests/*.test.ts
 
-✔ valid credentials create a usable opaque session (843.338703ms)
-✔ five failed attempts durably throttle an email without creating sessions (2252.141921ms)
-✔ unknown and known accounts receive the same invalid result (758.426965ms)
-✔ a user can revoke every other active session without ending the current one (1128.442535ms)
-✔ sessions fail closed when account, tenant, or organization scope is no longer valid (1506.46754ms)
-✔ MFA-enabled login creates a session only after a valid one-time challenge (770.548433ms)
-✔ an MFA recovery code is consumed once (1138.153804ms)
-✔ backup and restore rehearsal preserves an accepted fixture (471.223673ms)
-✔ catalog creation atomically provisions location stock, ledger, and audit evidence (452.968227ms)
-✔ duplicate identifiers fail without partial inventory or audit effects (382.919083ms)
-✔ inventory adjustment is versioned, tenant scoped, non-negative, and audited (377.934194ms)
-✔ money and tax arithmetic stays integer and deterministic (2.256715ms)
-✔ rounding remains deterministic (0.721989ms)
-✔ TOTP accepts the current time window and rejects malformed or stale codes (2.734239ms)
-✔ MFA enrollment material is authenticator compatible and recovery codes are unique (1.690077ms)
-✔ database provisions durable MFA enrollment storage (452.684695ms)
-✔ shift lifecycle is location scoped, exclusive, and fully audited (434.883452ms)
-✔ dashboard reporting cannot leak another location's sales or shifts (443.066616ms)
-ℹ tests 18
+✔ valid credentials create a usable opaque session (915.415509ms)
+✔ five failed attempts durably throttle an email without creating sessions (2263.650217ms)
+✔ unknown and known accounts receive the same invalid result (762.129707ms)
+✔ a user can revoke every other active session without ending the current one (1135.747294ms)
+✔ refresh atomically rotates a session and leaves an audit trail (767.35062ms)
+✔ sessions fail closed when account, tenant, or organization scope is no longer valid (1519.646788ms)
+✔ MFA-enabled login creates a session only after a valid one-time challenge (766.045323ms)
+✔ an MFA recovery code is consumed once (1136.92758ms)
+✔ backup and restore rehearsal preserves an accepted fixture (596.313482ms)
+✔ catalog creation atomically provisions location stock, ledger, and audit evidence (564.084115ms)
+✔ duplicate identifiers fail without partial inventory or audit effects (395.829061ms)
+✔ inventory adjustment is versioned, tenant scoped, non-negative, and audited (390.864971ms)
+✔ money and tax arithmetic stays integer and deterministic (1.930908ms)
+✔ rounding remains deterministic (0.289551ms)
+✔ TOTP accepts the current time window and rejects malformed or stale codes (3.256451ms)
+✔ MFA enrollment material is authenticator compatible and recovery codes are unique (3.241294ms)
+✔ database provisions durable MFA enrollment storage (556.115349ms)
+✔ shift lifecycle is location scoped, exclusive, and fully audited (539.574113ms)
+✔ dashboard reporting cannot leak another location's sales or shifts (543.806434ms)
+ℹ tests 19
 ℹ suites 0
-ℹ pass 18
+ℹ pass 19
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 8736.540934
+ℹ duration_ms 9655.277525
 
 $ npm run build
 
@@ -70,15 +71,15 @@ $ npm run build
 ▲ Next.js 16.2.11 (Turbopack)
 
   Creating an optimized production build ...
-✓ Compiled successfully in 4.1s
+✓ Compiled successfully in 3.8s
   Running TypeScript ...
-  Finished TypeScript in 3.9s ...
+  Finished TypeScript in 4.8s ...
   Collecting page data using 11 workers ...
-  Generating static pages using 11 workers (0/20) ...
-  Generating static pages using 11 workers (5/20) 
-  Generating static pages using 11 workers (10/20) 
-  Generating static pages using 11 workers (15/20) 
-✓ Generating static pages using 11 workers (20/20) in 327ms
+  Generating static pages using 11 workers (0/21) ...
+  Generating static pages using 11 workers (5/21) 
+  Generating static pages using 11 workers (10/21) 
+  Generating static pages using 11 workers (15/21) 
+✓ Generating static pages using 11 workers (21/21) in 390ms
   Finalizing page optimization ...
 
 Route (app)
@@ -88,6 +89,7 @@ Route (app)
 ├ ƒ /api/auth/login
 ├ ƒ /api/auth/logout
 ├ ƒ /api/auth/mfa
+├ ƒ /api/auth/refresh
 ├ ƒ /api/auth/sessions
 ├ ƒ /api/catalog
 ├ ƒ /api/checkout

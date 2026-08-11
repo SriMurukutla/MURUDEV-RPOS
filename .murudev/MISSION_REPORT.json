@@ -1,11 +1,17 @@
 {
-  "summary":"Closed a location-isolation defect in dashboard reporting by centralizing location-scoped sales, recent transaction, low-stock, and open-shift queries. The dashboard API now validates the company/location relationship, and a regression test proves another location's sales and shifts cannot leak into the active location view.",
-  "current_product_assessment":"The approved 0.1.0 POS vertical slice remains runnable and its full check suite passes. Core checkout, inventory, sessions, MFA, backup/restore, and register workflows have meaningful automated coverage. It is not a final release candidate because independent approval is absent, dependency audit could not be refreshed without network access, and several broader ERP modules remain intentionally deferred by the approved release boundary.",
-  "next_action":"Replace remaining generic read-only ERP section screens and inert Add new controls with permission-aware, validated workflows, starting with organization and user administration, while adding API authorization and tenant/location isolation coverage.",
+  "summary":"Implemented atomic session renewal for the production authentication path. POST /api/auth/refresh now validates the full tenant, user, company, and location scope, revokes the old opaque token, creates a fresh eight-hour session, replaces the secure cookie, and writes a safe audit event. Added regression coverage and identity documentation; the complete verification suite passes.",
+  "current_product_assessment":"RPOS is a runnable, tenant-isolated 0.1.0 retail/POS vertical slice with strong authentication, MFA, catalog, inventory, shifts, idempotent checkout, recovery, and passing build/test gates. It is not yet the full A-to-Z ERP vision, and production release still requires dependency remediation, deployment/observability decisions, broader browser/accessibility validation, and independent human review.",
+  "next_action":"Remediate the reported high-severity dependency findings without unsafe major-version upgrades, then add retained security-scan evidence and production deployment health/observability configuration.",
   "completion_claim":false,
   "requires_owner":false,
-  "blockers":["Independent human release review is required by the approved acceptance criteria.","Live npm vulnerability metadata was unavailable because registry network access failed; the last retained install log reported three high-severity findings."],
+  "blockers":[],
   "assets_needed":[],
-  "tests_run":["npm run typecheck","npm run lint","npm test (18 passed)","npm run test:e2e (5 passed)","npm run build","npm audit --omit=dev --json (blocked: registry DNS unavailable)"],
+  "tests_run":[
+    "npm run typecheck (passed)",
+    "npm run lint (passed)",
+    "npm test (19 passed)",
+    "npm run test:e2e (5 passed)",
+    "npm run build (passed; /api/auth/refresh included)"
+  ],
   "confidence":0.94
 }

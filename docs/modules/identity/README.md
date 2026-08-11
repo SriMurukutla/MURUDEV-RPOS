@@ -6,4 +6,4 @@ Routes: /login, /api/auth/login, /api/auth/logout, /api/auth/sessions
 Permissions: admin.manage  
 Dependencies: foundation
 
-All data access is scoped using authenticated server session context. Mutations validate inputs and write safe audit events. Run `npm run check` for verification. The tender is a non-provider stub and receipts are basic representations.
+All data access is scoped using authenticated server session context. Sessions are opaque, revocable, expire after eight hours, and can be atomically rotated through `POST /api/auth/refresh`; rotation revokes the prior token and records a safe audit event. Mutations validate inputs and write safe audit events. Run `npm run check` for verification. The tender is a non-provider stub and receipts are basic representations.
