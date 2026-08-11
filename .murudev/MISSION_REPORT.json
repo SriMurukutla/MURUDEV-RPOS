@@ -1,17 +1,11 @@
 {
-  "summary": "Corrected cash tender accounting so register reconciliation records net cash retained (sale total) instead of gross cash received before change; added a regression test covering change due and zero-variance shift close.",
-  "current_product_assessment": "The approved 0.1.0 tenant-isolated POS vertical slice builds and its 26 unit/integration/e2e tests pass. Core authentication, MFA, scoped catalog/inventory, shifts, idempotent checkout, audit, receipts, and backup rehearsal are implemented. It remains an early vertical slice rather than the envisioned A-to-Z ERP, and independent release review plus deployment/compliance decisions are still outstanding.",
-  "next_action": "Harden the browser checkout workflow so retries after an unknown network result reuse the same idempotency key, and add route-level tests for malformed input and safe error responses.",
-  "completion_claim": false,
-  "requires_owner": false,
-  "blockers": [],
-  "assets_needed": [],
-  "tests_run": [
-    "npm run typecheck",
-    "npm run lint",
-    "npm test (21 passed)",
-    "npm run test:e2e (5 passed)",
-    "npm run build"
-  ],
-  "confidence": 0.96
+  "summary":"Hardened the two cash-critical mutation endpoints. Checkout now enforces strict bounded request schemas, valid UUID item identifiers, cart limits, safe JSON parsing, correct authentication/authorization error codes, and sanitized internal failures. Shift operations now provide the same strict parsing and safe error contract. The full unit, integration, end-to-end, lint, typecheck, and production build suite passes.",
+  "current_product_assessment":"RPOS is a runnable and well-tested tenant-isolated POS/ERP vertical slice for modules 000-011, but it is not yet an A-to-Z ERP. Its approved release scope remains proposed and real payments, accounting, procurement, CRM, returns, globalization, deployment validation, and independent release review remain outside the current implementation.",
+  "next_action":"Add HTTP-level route contract tests covering malformed JSON, oversized carts, unauthenticated requests, permission denial, and sanitized server errors; then correct the POS client tax preview to use each item's configured tax basis points instead of a fixed 8.25 percent estimate.",
+  "completion_claim":false,
+  "requires_owner":false,
+  "blockers":[],
+  "assets_needed":[],
+  "tests_run":["npm run typecheck","npm run lint","npm test (21 passed)","npm run test:e2e (5 passed)","npm run build","npm run check"],
+  "confidence":0.94
 }
