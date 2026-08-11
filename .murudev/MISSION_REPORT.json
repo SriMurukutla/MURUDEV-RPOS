@@ -1,13 +1,11 @@
 {
-  "summary": "Hardened session authorization so existing sessions immediately fail closed when a user is disabled, a tenant is suspended, or the session's company/location relationship becomes invalid; added regression coverage for every revocation path.",
-  "current_product_assessment": "The approved 0.1.0 tenant-isolated ERP/POS vertical slice is runnable and its full check suite passes. Core sale, inventory, register, MFA, backup/restore, and session-revocation behaviors are covered, but independent release review and production-environment validation remain outstanding.",
-  "next_action": "Add deployment-grade schema migrations and integrity constraints for tenant-owned foreign-key relationships, then validate empty-database and upgrade fixtures.",
-  "completion_claim": false,
-  "requires_owner": false,
-  "blockers": [],
-  "assets_needed": [],
-  "tests_run": [
-    "npm run check (typecheck, lint/static security, 17 unit/integration tests, 5 end-to-end tests, production build)"
-  ],
-  "confidence": 0.94
+  "summary":"Closed a location-isolation defect in dashboard reporting by centralizing location-scoped sales, recent transaction, low-stock, and open-shift queries. The dashboard API now validates the company/location relationship, and a regression test proves another location's sales and shifts cannot leak into the active location view.",
+  "current_product_assessment":"The approved 0.1.0 POS vertical slice remains runnable and its full check suite passes. Core checkout, inventory, sessions, MFA, backup/restore, and register workflows have meaningful automated coverage. It is not a final release candidate because independent approval is absent, dependency audit could not be refreshed without network access, and several broader ERP modules remain intentionally deferred by the approved release boundary.",
+  "next_action":"Replace remaining generic read-only ERP section screens and inert Add new controls with permission-aware, validated workflows, starting with organization and user administration, while adding API authorization and tenant/location isolation coverage.",
+  "completion_claim":false,
+  "requires_owner":false,
+  "blockers":["Independent human release review is required by the approved acceptance criteria.","Live npm vulnerability metadata was unavailable because registry network access failed; the last retained install log reported three high-severity findings."],
+  "assets_needed":[],
+  "tests_run":["npm run typecheck","npm run lint","npm test (18 passed)","npm run test:e2e (5 passed)","npm run build","npm audit --omit=dev --json (blocked: registry DNS unavailable)"],
+  "confidence":0.94
 }
