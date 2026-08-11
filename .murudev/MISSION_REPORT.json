@@ -1,11 +1,11 @@
 {
-  "summary":"Implemented durable tender records for every checkout and atomic cash shift reconciliation with expected/count/variance values and audit evidence. Expanded end-to-end and register tests to prove tender idempotency and reconciliation persistence.",
-  "current_product_assessment":"RPOS is a runnable tenant-isolated POS/ERP vertical slice with secure sessions, MFA, catalog, inventory, deterministic tax, audited shifts, idempotent checkout, durable non-provider tenders, receipts, backup/restore, and passing checks. It is not yet a full A-to-Z ERP and deferred business modules remain substantial.",
-  "next_action":"Replace read-only catalog and inventory placeholders with permission-scoped create/edit and stock-adjustment workflows, including validation, optimistic concurrency, ledger entries, audit records, error states, and API tests.",
+  "summary":"Replaced the dead catalog and inventory placeholders with permission-aware operational workflows. Users with the correct permissions can now create validated products with opening stock and record version-checked stock adjustments; both workflows are tenant/location scoped, atomic, ledger-backed, audited, responsive, and surface validation or concurrency errors. Added integrity tests for duplicate identifiers, rollback behavior, tenant isolation, negative-stock prevention, optimistic concurrency, ledger entries, and audit evidence.",
+  "current_product_assessment":"RPOS is a runnable tenant-isolated POS/ERP vertical slice with secure sessions and MFA, usable catalog and inventory administration, deterministic tax, audited shifts, idempotent checkout, durable tender stubs, receipts, and backup/restore coverage. Core release checks pass, but many A-to-Z ERP domains remain deferred and several current administration areas are still read-only or generic.",
+  "next_action":"Implement real company and location administration with tenant-scoped validation, timezone/currency rules, safe active-location selection, session scope updates, audit events, and tests so the product can operate beyond its single seeded organization/location.",
   "completion_claim":false,
   "requires_owner":false,
   "blockers":[],
   "assets_needed":[],
-  "tests_run":["npm run check: typecheck passed; lint/static security passed; 13 unit/integration tests passed; 5 end-to-end tests passed; production Next.js build passed"],
-  "confidence":0.94
+  "tests_run":["npm run typecheck: passed","npm run lint: lint and static security checks passed","npm test: 16 unit/integration tests passed","npm run test:e2e: 5 end-to-end tests passed","npm run build: production Next.js build passed","git diff --check: passed"],
+  "confidence":0.95
 }
