@@ -1,0 +1,30 @@
+project:
+  id: rpos
+  name: RPOS Global ERP
+  organization: Murukutla Group
+  status: planning
+
+development:
+  autonomous: true
+  max_modules_per_run: 3
+  automatic_fix_attempts: 3
+
+release:
+  current_version: 0.0.1
+  target_file: specs/RELEASE_TARGET.md
+  acceptance_file: specs/ACCEPTANCE_CRITERIA.yaml
+
+build:
+  desktop: true
+  web: true
+  macos: true
+  windows: true
+  linux: true
+
+limits:
+  maximum_release_size_gb: 10
+
+safety:
+  project_boundary_enforced: true
+  preserve_source: true
+  destructive_database_changes_stop_pipeline: true

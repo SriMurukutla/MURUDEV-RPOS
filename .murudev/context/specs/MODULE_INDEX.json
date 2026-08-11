@@ -1,0 +1,2635 @@
+{
+  "schema_version": 1,
+  "product": "RPOS",
+  "proposed_release": "0.1.0",
+  "status": "proposed",
+  "module_count": 43,
+  "modules": [
+    {
+      "sequence": 0,
+      "id": "000-foundation",
+      "name": "Platform Foundation & Recovery System",
+      "category": "platform",
+      "purpose": "Deliver the Platform Foundation & Recovery System capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [],
+      "outputs": [
+        "modules/foundation/module.json",
+        "apps/web/src/app/erp/foundation/",
+        "apps/api/src/modules/foundation/",
+        "packages/db/prisma/fragments/foundation.prisma",
+        "docs/modules/foundation/README.md"
+      ],
+      "owned_paths": [
+        "modules/foundation/",
+        "apps/web/src/app/erp/foundation/",
+        "apps/api/src/modules/foundation/",
+        "packages/db/prisma/fragments/foundation.prisma",
+        "docs/modules/foundation/"
+      ],
+      "database_scope": [
+        "Tenant",
+        "ModuleManifest",
+        "SystemSetting"
+      ],
+      "backend_scope": [
+        "/api/health",
+        "/api/system-info"
+      ],
+      "frontend_scope": [
+        "Bootstrap / health page",
+        "Global ERP shell",
+        "Module navigation shell"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "initial-release"
+    },
+    {
+      "sequence": 1,
+      "id": "001-identity",
+      "name": "Authentication, Login & Session Security",
+      "category": "identity-and-organization",
+      "purpose": "Deliver the Authentication, Login & Session Security capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "foundation"
+      ],
+      "outputs": [
+        "modules/identity/module.json",
+        "apps/web/src/app/erp/identity/",
+        "apps/api/src/modules/identity/",
+        "packages/db/prisma/fragments/identity.prisma",
+        "docs/modules/identity/README.md"
+      ],
+      "owned_paths": [
+        "modules/identity/",
+        "apps/web/src/app/erp/identity/",
+        "apps/api/src/modules/identity/",
+        "packages/db/prisma/fragments/identity.prisma",
+        "docs/modules/identity/"
+      ],
+      "database_scope": [
+        "User",
+        "Session",
+        "MfaMethod",
+        "LoginEvent"
+      ],
+      "backend_scope": [
+        "/api/auth/login",
+        "/api/auth/logout",
+        "/api/auth/refresh",
+        "/api/auth/mfa",
+        "/api/auth/sessions"
+      ],
+      "frontend_scope": [
+        "Login",
+        "Forgot password",
+        "MFA verification",
+        "My sessions",
+        "Access denied"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "initial-release"
+    },
+    {
+      "sequence": 2,
+      "id": "002-company",
+      "name": "Company & Legal Entity Management",
+      "category": "identity-and-organization",
+      "purpose": "Deliver the Company & Legal Entity Management capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "foundation + identity"
+      ],
+      "outputs": [
+        "modules/company/module.json",
+        "apps/web/src/app/erp/company/",
+        "apps/api/src/modules/company/",
+        "packages/db/prisma/fragments/company.prisma",
+        "docs/modules/company/README.md"
+      ],
+      "owned_paths": [
+        "modules/company/",
+        "apps/web/src/app/erp/company/",
+        "apps/api/src/modules/company/",
+        "packages/db/prisma/fragments/company.prisma",
+        "docs/modules/company/"
+      ],
+      "database_scope": [
+        "Company",
+        "LegalEntity",
+        "BusinessRegistration"
+      ],
+      "backend_scope": [
+        "/api/companies",
+        "/api/companies/:id",
+        "/api/legal-entities"
+      ],
+      "frontend_scope": [
+        "Company list",
+        "Create company",
+        "Company details",
+        "Edit company",
+        "Legal entities",
+        "Company settings"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "initial-release"
+    },
+    {
+      "sequence": 3,
+      "id": "003-locations",
+      "name": "Stores, Branches, Warehouses & Business Units",
+      "category": "identity-and-organization",
+      "purpose": "Deliver the Stores, Branches, Warehouses & Business Units capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "company"
+      ],
+      "outputs": [
+        "modules/locations/module.json",
+        "apps/web/src/app/erp/locations/",
+        "apps/api/src/modules/locations/",
+        "packages/db/prisma/fragments/locations.prisma",
+        "docs/modules/locations/README.md"
+      ],
+      "owned_paths": [
+        "modules/locations/",
+        "apps/web/src/app/erp/locations/",
+        "apps/api/src/modules/locations/",
+        "packages/db/prisma/fragments/locations.prisma",
+        "docs/modules/locations/"
+      ],
+      "database_scope": [
+        "Location",
+        "Warehouse",
+        "Department",
+        "CostCenter",
+        "BusinessUnit"
+      ],
+      "backend_scope": [
+        "/api/locations",
+        "/api/warehouses",
+        "/api/departments",
+        "/api/cost-centers"
+      ],
+      "frontend_scope": [
+        "Location list",
+        "Create location",
+        "Location details",
+        "Warehouses",
+        "Departments / cost centers",
+        "Store hours"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "initial-release"
+    },
+    {
+      "sequence": 4,
+      "id": "004-access-control",
+      "name": "Users, Employees, Roles & Permissions",
+      "category": "identity-and-organization",
+      "purpose": "Deliver the Users, Employees, Roles & Permissions capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "identity + company"
+      ],
+      "outputs": [
+        "modules/access-control/module.json",
+        "apps/web/src/app/erp/access-control/",
+        "apps/api/src/modules/access-control/",
+        "packages/db/prisma/fragments/access-control.prisma",
+        "docs/modules/access-control/README.md"
+      ],
+      "owned_paths": [
+        "modules/access-control/",
+        "apps/web/src/app/erp/access-control/",
+        "apps/api/src/modules/access-control/",
+        "packages/db/prisma/fragments/access-control.prisma",
+        "docs/modules/access-control/"
+      ],
+      "database_scope": [
+        "Role",
+        "Permission",
+        "RolePermission",
+        "UserRole",
+        "ApprovalLimit"
+      ],
+      "backend_scope": [
+        "/api/users",
+        "/api/roles",
+        "/api/permissions",
+        "/api/invitations"
+      ],
+      "frontend_scope": [
+        "Users",
+        "Invite user",
+        "User details",
+        "Roles",
+        "Permission matrix",
+        "Approval limits"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "initial-release"
+    },
+    {
+      "sequence": 5,
+      "id": "005-catalog",
+      "name": "Product, Goods & Services Master",
+      "category": "commerce-masters",
+      "purpose": "Deliver the Product, Goods & Services Master capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "company"
+      ],
+      "outputs": [
+        "modules/catalog/module.json",
+        "apps/web/src/app/erp/catalog/",
+        "apps/api/src/modules/catalog/",
+        "packages/db/prisma/fragments/catalog.prisma",
+        "docs/modules/catalog/README.md"
+      ],
+      "owned_paths": [
+        "modules/catalog/",
+        "apps/web/src/app/erp/catalog/",
+        "apps/api/src/modules/catalog/",
+        "packages/db/prisma/fragments/catalog.prisma",
+        "docs/modules/catalog/"
+      ],
+      "database_scope": [
+        "Item",
+        "ItemVariant",
+        "ItemImage",
+        "ItemAttribute"
+      ],
+      "backend_scope": [
+        "/api/items",
+        "/api/items/:id",
+        "/api/variants"
+      ],
+      "frontend_scope": [
+        "Item list",
+        "Create item",
+        "Item details",
+        "Edit item",
+        "Variants",
+        "Images / documents"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "initial-release"
+    },
+    {
+      "sequence": 6,
+      "id": "006-catalog-masters",
+      "name": "Categories, Brands, UOM, SKU & Barcode",
+      "category": "commerce-masters",
+      "purpose": "Deliver the Categories, Brands, UOM, SKU & Barcode capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "catalog"
+      ],
+      "outputs": [
+        "modules/catalog-masters/module.json",
+        "apps/web/src/app/erp/catalog-masters/",
+        "apps/api/src/modules/catalog-masters/",
+        "packages/db/prisma/fragments/catalog-masters.prisma",
+        "docs/modules/catalog-masters/README.md"
+      ],
+      "owned_paths": [
+        "modules/catalog-masters/",
+        "apps/web/src/app/erp/catalog-masters/",
+        "apps/api/src/modules/catalog-masters/",
+        "packages/db/prisma/fragments/catalog-masters.prisma",
+        "docs/modules/catalog-masters/"
+      ],
+      "database_scope": [
+        "Category",
+        "Brand",
+        "UnitOfMeasure",
+        "Barcode",
+        "LabelTemplate"
+      ],
+      "backend_scope": [
+        "/api/categories",
+        "/api/brands",
+        "/api/uom",
+        "/api/barcodes"
+      ],
+      "frontend_scope": [
+        "Categories",
+        "Brands",
+        "Units of measure",
+        "Barcode generator",
+        "Label queue"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "initial-release"
+    },
+    {
+      "sequence": 7,
+      "id": "007-inventory",
+      "name": "Inventory & Stock Ledger",
+      "category": "commerce-masters",
+      "purpose": "Deliver the Inventory & Stock Ledger capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "catalog + locations"
+      ],
+      "outputs": [
+        "modules/inventory/module.json",
+        "apps/web/src/app/erp/inventory/",
+        "apps/api/src/modules/inventory/",
+        "packages/db/prisma/fragments/inventory.prisma",
+        "docs/modules/inventory/README.md"
+      ],
+      "owned_paths": [
+        "modules/inventory/",
+        "apps/web/src/app/erp/inventory/",
+        "apps/api/src/modules/inventory/",
+        "packages/db/prisma/fragments/inventory.prisma",
+        "docs/modules/inventory/"
+      ],
+      "database_scope": [
+        "InventoryBalance",
+        "InventoryTransaction",
+        "StockTransfer",
+        "StockCount",
+        "Lot",
+        "SerialNumber"
+      ],
+      "backend_scope": [
+        "/api/inventory",
+        "/api/inventory/adjustments",
+        "/api/inventory/transfers",
+        "/api/inventory/counts"
+      ],
+      "frontend_scope": [
+        "Inventory dashboard",
+        "Stock by location",
+        "Inventory adjustment",
+        "Transfer stock",
+        "Cycle count",
+        "Lots / serials",
+        "Expiry"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "initial-release"
+    },
+    {
+      "sequence": 8,
+      "id": "008-pricing",
+      "name": "Pricing, Discounts, Promotions & Loyalty",
+      "category": "commerce-masters",
+      "purpose": "Deliver the Pricing, Discounts, Promotions & Loyalty capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "catalog"
+      ],
+      "outputs": [
+        "modules/pricing/module.json",
+        "apps/web/src/app/erp/pricing/",
+        "apps/api/src/modules/pricing/",
+        "packages/db/prisma/fragments/pricing.prisma",
+        "docs/modules/pricing/README.md"
+      ],
+      "owned_paths": [
+        "modules/pricing/",
+        "apps/web/src/app/erp/pricing/",
+        "apps/api/src/modules/pricing/",
+        "packages/db/prisma/fragments/pricing.prisma",
+        "docs/modules/pricing/"
+      ],
+      "database_scope": [
+        "PriceList",
+        "ItemPrice",
+        "DiscountRule",
+        "Promotion",
+        "Coupon",
+        "LoyaltyAccount"
+      ],
+      "backend_scope": [
+        "/api/pricing",
+        "/api/promotions",
+        "/api/coupons",
+        "/api/loyalty"
+      ],
+      "frontend_scope": [
+        "Price lists",
+        "Item prices",
+        "Discount rules",
+        "Promotions",
+        "Coupons",
+        "Loyalty program"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "initial-release"
+    },
+    {
+      "sequence": 9,
+      "id": "009-tax",
+      "name": "Worldwide Tax Configuration & Calculation Adapter",
+      "category": "commerce-masters",
+      "purpose": "Deliver the Worldwide Tax Configuration & Calculation Adapter capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "company + locations + catalog"
+      ],
+      "outputs": [
+        "modules/tax/module.json",
+        "apps/web/src/app/erp/tax/",
+        "apps/api/src/modules/tax/",
+        "packages/db/prisma/fragments/tax.prisma",
+        "docs/modules/tax/README.md"
+      ],
+      "owned_paths": [
+        "modules/tax/",
+        "apps/web/src/app/erp/tax/",
+        "apps/api/src/modules/tax/",
+        "packages/db/prisma/fragments/tax.prisma",
+        "docs/modules/tax/"
+      ],
+      "database_scope": [
+        "TaxJurisdiction",
+        "TaxRate",
+        "TaxCategory",
+        "TaxExemption",
+        "TaxCalculation"
+      ],
+      "backend_scope": [
+        "/api/tax/config",
+        "/api/tax/calculate",
+        "/api/tax/exemptions"
+      ],
+      "frontend_scope": [
+        "Tax jurisdictions",
+        "Tax rates",
+        "Tax categories",
+        "Exemptions",
+        "Tax calculation simulator"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "initial-release"
+    },
+    {
+      "sequence": 10,
+      "id": "010-register",
+      "name": "POS Registers, Cash Drawer & Shifts",
+      "category": "sales-and-pos",
+      "purpose": "Deliver the POS Registers, Cash Drawer & Shifts capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "locations + access-control"
+      ],
+      "outputs": [
+        "modules/register/module.json",
+        "apps/web/src/app/erp/register/",
+        "apps/api/src/modules/register/",
+        "packages/db/prisma/fragments/register.prisma",
+        "docs/modules/register/README.md"
+      ],
+      "owned_paths": [
+        "modules/register/",
+        "apps/web/src/app/erp/register/",
+        "apps/api/src/modules/register/",
+        "packages/db/prisma/fragments/register.prisma",
+        "docs/modules/register/"
+      ],
+      "database_scope": [
+        "Register",
+        "RegisterShift",
+        "CashMovement",
+        "DrawerCount"
+      ],
+      "backend_scope": [
+        "/api/registers",
+        "/api/shifts",
+        "/api/cash-movements",
+        "/api/register-reports"
+      ],
+      "frontend_scope": [
+        "Registers",
+        "Open shift",
+        "Active shift",
+        "Cash movement",
+        "Close shift",
+        "X/Z reports"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "initial-release"
+    },
+    {
+      "sequence": 11,
+      "id": "011-pos",
+      "name": "Point of Sale",
+      "category": "sales-and-pos",
+      "purpose": "Deliver the Point of Sale capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "catalog + inventory + pricing + tax + register"
+      ],
+      "outputs": [
+        "modules/pos/module.json",
+        "apps/web/src/app/erp/pos/",
+        "apps/api/src/modules/pos/",
+        "packages/db/prisma/fragments/pos.prisma",
+        "docs/modules/pos/README.md"
+      ],
+      "owned_paths": [
+        "modules/pos/",
+        "apps/web/src/app/erp/pos/",
+        "apps/api/src/modules/pos/",
+        "packages/db/prisma/fragments/pos.prisma",
+        "docs/modules/pos/"
+      ],
+      "database_scope": [
+        "PosTransaction",
+        "PosLine",
+        "HeldCart"
+      ],
+      "backend_scope": [
+        "/api/pos/checkout",
+        "/api/pos/hold",
+        "/api/pos/resume",
+        "/api/pos/returns"
+      ],
+      "frontend_scope": [
+        "POS sell screen",
+        "Item search",
+        "Cart / checkout",
+        "Hold / resume sale",
+        "Return / exchange",
+        "Receipt result"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "initial-release"
+    },
+    {
+      "sequence": 12,
+      "id": "012-customers",
+      "name": "Customer CRM",
+      "category": "sales-and-pos",
+      "purpose": "Deliver the Customer CRM capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "company"
+      ],
+      "outputs": [
+        "modules/customers/module.json",
+        "apps/web/src/app/erp/customers/",
+        "apps/api/src/modules/customers/",
+        "packages/db/prisma/fragments/customers.prisma",
+        "docs/modules/customers/README.md"
+      ],
+      "owned_paths": [
+        "modules/customers/",
+        "apps/web/src/app/erp/customers/",
+        "apps/api/src/modules/customers/",
+        "packages/db/prisma/fragments/customers.prisma",
+        "docs/modules/customers/"
+      ],
+      "database_scope": [
+        "Customer",
+        "CustomerAddress",
+        "CustomerNote",
+        "CustomerPreference"
+      ],
+      "backend_scope": [
+        "/api/customers",
+        "/api/customers/:id/history",
+        "/api/customers/:id/balance"
+      ],
+      "frontend_scope": [
+        "Customer list",
+        "Create customer",
+        "Customer 360",
+        "Addresses",
+        "Customer balance",
+        "Purchase history"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 13,
+      "id": "013-sales",
+      "name": "Quotes, Sales Orders, Fulfillment & Invoicing",
+      "category": "sales-and-pos",
+      "purpose": "Deliver the Quotes, Sales Orders, Fulfillment & Invoicing capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "customers + catalog + inventory + pricing + tax"
+      ],
+      "outputs": [
+        "modules/sales/module.json",
+        "apps/web/src/app/erp/sales/",
+        "apps/api/src/modules/sales/",
+        "packages/db/prisma/fragments/sales.prisma",
+        "docs/modules/sales/README.md"
+      ],
+      "owned_paths": [
+        "modules/sales/",
+        "apps/web/src/app/erp/sales/",
+        "apps/api/src/modules/sales/",
+        "packages/db/prisma/fragments/sales.prisma",
+        "docs/modules/sales/"
+      ],
+      "database_scope": [
+        "Quote",
+        "SalesOrder",
+        "SalesOrderLine",
+        "Fulfillment",
+        "Invoice",
+        "CreditNote"
+      ],
+      "backend_scope": [
+        "/api/quotes",
+        "/api/sales-orders",
+        "/api/fulfillments",
+        "/api/invoices"
+      ],
+      "frontend_scope": [
+        "Quotes",
+        "Create quote",
+        "Sales orders",
+        "Order details",
+        "Fulfillment",
+        "Invoices",
+        "Credit notes"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 14,
+      "id": "014-payments",
+      "name": "Payments, Payment Links, Refunds & Reconciliation",
+      "category": "sales-and-pos",
+      "purpose": "Deliver the Payments, Payment Links, Refunds & Reconciliation capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "sales + pos"
+      ],
+      "outputs": [
+        "modules/payments/module.json",
+        "apps/web/src/app/erp/payments/",
+        "apps/api/src/modules/payments/",
+        "packages/db/prisma/fragments/payments.prisma",
+        "docs/modules/payments/README.md"
+      ],
+      "owned_paths": [
+        "modules/payments/",
+        "apps/web/src/app/erp/payments/",
+        "apps/api/src/modules/payments/",
+        "packages/db/prisma/fragments/payments.prisma",
+        "docs/modules/payments/"
+      ],
+      "database_scope": [
+        "Payment",
+        "PaymentAttempt",
+        "PaymentLink",
+        "Refund",
+        "PaymentReconciliation"
+      ],
+      "backend_scope": [
+        "/api/payments",
+        "/api/payment-links",
+        "/api/refunds",
+        "/api/payment-reconciliation"
+      ],
+      "frontend_scope": [
+        "Payments",
+        "Payment details",
+        "Create payment link",
+        "Refunds",
+        "Reconciliation",
+        "Payment provider settings"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 15,
+      "id": "015-documents",
+      "name": "Receipt, Bill, Invoice & Document Designer",
+      "category": "sales-and-pos",
+      "purpose": "Deliver the Receipt, Bill, Invoice & Document Designer capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "sales + pos"
+      ],
+      "outputs": [
+        "modules/documents/module.json",
+        "apps/web/src/app/erp/documents/",
+        "apps/api/src/modules/documents/",
+        "packages/db/prisma/fragments/documents.prisma",
+        "docs/modules/documents/README.md"
+      ],
+      "owned_paths": [
+        "modules/documents/",
+        "apps/web/src/app/erp/documents/",
+        "apps/api/src/modules/documents/",
+        "packages/db/prisma/fragments/documents.prisma",
+        "docs/modules/documents/"
+      ],
+      "database_scope": [
+        "DocumentTemplate",
+        "DocumentField",
+        "GeneratedDocument",
+        "PrintJob"
+      ],
+      "backend_scope": [
+        "/api/document-templates",
+        "/api/documents/render",
+        "/api/print-jobs"
+      ],
+      "frontend_scope": [
+        "Template list",
+        "Template editor",
+        "Receipt preview",
+        "Invoice preview",
+        "Print queue",
+        "Email / PDF delivery"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 16,
+      "id": "016-suppliers",
+      "name": "Supplier / Vendor Management",
+      "category": "operations-and-finance",
+      "purpose": "Deliver the Supplier / Vendor Management capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "company + catalog"
+      ],
+      "outputs": [
+        "modules/suppliers/module.json",
+        "apps/web/src/app/erp/suppliers/",
+        "apps/api/src/modules/suppliers/",
+        "packages/db/prisma/fragments/suppliers.prisma",
+        "docs/modules/suppliers/README.md"
+      ],
+      "owned_paths": [
+        "modules/suppliers/",
+        "apps/web/src/app/erp/suppliers/",
+        "apps/api/src/modules/suppliers/",
+        "packages/db/prisma/fragments/suppliers.prisma",
+        "docs/modules/suppliers/"
+      ],
+      "database_scope": [
+        "Supplier",
+        "SupplierAddress",
+        "SupplierItem",
+        "SupplierContract",
+        "SupplierScore"
+      ],
+      "backend_scope": [
+        "/api/suppliers",
+        "/api/supplier-items",
+        "/api/supplier-performance"
+      ],
+      "frontend_scope": [
+        "Supplier list",
+        "Create supplier",
+        "Supplier 360",
+        "Supplier items",
+        "Contracts",
+        "Performance"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 17,
+      "id": "017-procurement",
+      "name": "Procurement, RFQ, Purchase Orders & Goods Receipt",
+      "category": "operations-and-finance",
+      "purpose": "Deliver the Procurement, RFQ, Purchase Orders & Goods Receipt capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "suppliers + inventory"
+      ],
+      "outputs": [
+        "modules/procurement/module.json",
+        "apps/web/src/app/erp/procurement/",
+        "apps/api/src/modules/procurement/",
+        "packages/db/prisma/fragments/procurement.prisma",
+        "docs/modules/procurement/README.md"
+      ],
+      "owned_paths": [
+        "modules/procurement/",
+        "apps/web/src/app/erp/procurement/",
+        "apps/api/src/modules/procurement/",
+        "packages/db/prisma/fragments/procurement.prisma",
+        "docs/modules/procurement/"
+      ],
+      "database_scope": [
+        "PurchaseRequest",
+        "RFQ",
+        "SupplierQuote",
+        "PurchaseOrder",
+        "PurchaseOrderLine",
+        "GoodsReceipt",
+        "MatchResult"
+      ],
+      "backend_scope": [
+        "/api/purchase-requests",
+        "/api/rfqs",
+        "/api/purchase-orders",
+        "/api/goods-receipts",
+        "/api/three-way-match"
+      ],
+      "frontend_scope": [
+        "Purchase requests",
+        "RFQs",
+        "Quote comparison",
+        "Purchase orders",
+        "PO details",
+        "Goods receipt",
+        "Three-way match"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 18,
+      "id": "018-accounting",
+      "name": "Accounting & Finance",
+      "category": "operations-and-finance",
+      "purpose": "Deliver the Accounting & Finance capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "sales + procurement + payments"
+      ],
+      "outputs": [
+        "modules/accounting/module.json",
+        "apps/web/src/app/erp/accounting/",
+        "apps/api/src/modules/accounting/",
+        "packages/db/prisma/fragments/accounting.prisma",
+        "docs/modules/accounting/README.md"
+      ],
+      "owned_paths": [
+        "modules/accounting/",
+        "apps/web/src/app/erp/accounting/",
+        "apps/api/src/modules/accounting/",
+        "packages/db/prisma/fragments/accounting.prisma",
+        "docs/modules/accounting/"
+      ],
+      "database_scope": [
+        "Account",
+        "Journal",
+        "JournalEntry",
+        "LedgerEntry",
+        "BankAccount",
+        "BankTransaction",
+        "FiscalPeriod"
+      ],
+      "backend_scope": [
+        "/api/accounts",
+        "/api/journals",
+        "/api/ledger",
+        "/api/bank-reconciliation",
+        "/api/financial-reports"
+      ],
+      "frontend_scope": [
+        "Finance dashboard",
+        "Chart of accounts",
+        "Journal entries",
+        "Accounts receivable",
+        "Accounts payable",
+        "Bank reconciliation",
+        "Financial statements"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 19,
+      "id": "019-expenses",
+      "name": "Expense & Reimbursement Management",
+      "category": "operations-and-finance",
+      "purpose": "Deliver the Expense & Reimbursement Management capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "accounting + access-control"
+      ],
+      "outputs": [
+        "modules/expenses/module.json",
+        "apps/web/src/app/erp/expenses/",
+        "apps/api/src/modules/expenses/",
+        "packages/db/prisma/fragments/expenses.prisma",
+        "docs/modules/expenses/README.md"
+      ],
+      "owned_paths": [
+        "modules/expenses/",
+        "apps/web/src/app/erp/expenses/",
+        "apps/api/src/modules/expenses/",
+        "packages/db/prisma/fragments/expenses.prisma",
+        "docs/modules/expenses/"
+      ],
+      "database_scope": [
+        "Expense",
+        "ExpenseReceipt",
+        "ExpenseCategory",
+        "Reimbursement"
+      ],
+      "backend_scope": [
+        "/api/expenses",
+        "/api/reimbursements",
+        "/api/expense-approvals"
+      ],
+      "frontend_scope": [
+        "Expenses",
+        "New expense",
+        "Receipt capture",
+        "Reimbursements",
+        "Expense approvals",
+        "Expense reports"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 20,
+      "id": "020-workforce",
+      "name": "Employees, Scheduling, Attendance & Time",
+      "category": "operations-and-finance",
+      "purpose": "Deliver the Employees, Scheduling, Attendance & Time capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "access-control + locations"
+      ],
+      "outputs": [
+        "modules/workforce/module.json",
+        "apps/web/src/app/erp/workforce/",
+        "apps/api/src/modules/workforce/",
+        "packages/db/prisma/fragments/workforce.prisma",
+        "docs/modules/workforce/README.md"
+      ],
+      "owned_paths": [
+        "modules/workforce/",
+        "apps/web/src/app/erp/workforce/",
+        "apps/api/src/modules/workforce/",
+        "packages/db/prisma/fragments/workforce.prisma",
+        "docs/modules/workforce/"
+      ],
+      "database_scope": [
+        "Employee",
+        "Shift",
+        "TimeEntry",
+        "LeaveRequest",
+        "AttendanceEvent"
+      ],
+      "backend_scope": [
+        "/api/employees",
+        "/api/schedules",
+        "/api/time-entries",
+        "/api/leave"
+      ],
+      "frontend_scope": [
+        "Employees",
+        "Employee details",
+        "Schedule board",
+        "Clock in/out",
+        "Timesheets",
+        "Leave",
+        "Attendance"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 21,
+      "id": "021-wms",
+      "name": "Warehouse Management System",
+      "category": "industry-pack",
+      "purpose": "Deliver the Warehouse Management System capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "inventory + locations + procurement + sales"
+      ],
+      "outputs": [
+        "modules/wms/module.json",
+        "apps/web/src/app/erp/wms/",
+        "apps/api/src/modules/wms/",
+        "packages/db/prisma/fragments/wms.prisma",
+        "docs/modules/wms/README.md"
+      ],
+      "owned_paths": [
+        "modules/wms/",
+        "apps/web/src/app/erp/wms/",
+        "apps/api/src/modules/wms/",
+        "packages/db/prisma/fragments/wms.prisma",
+        "docs/modules/wms/"
+      ],
+      "database_scope": [
+        "Bin",
+        "WarehouseTask",
+        "PickWave",
+        "PackJob",
+        "Shipment"
+      ],
+      "backend_scope": [
+        "/api/wms/receive",
+        "/api/wms/putaway",
+        "/api/wms/pick",
+        "/api/wms/pack",
+        "/api/shipments"
+      ],
+      "frontend_scope": [
+        "Receiving",
+        "Put-away",
+        "Bin map",
+        "Pick list",
+        "Packing",
+        "Shipping",
+        "Warehouse tasks"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 22,
+      "id": "022-restaurant",
+      "name": "Restaurant Industry Pack",
+      "category": "industry-pack",
+      "purpose": "Deliver the Restaurant Industry Pack capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "pos + catalog + inventory"
+      ],
+      "outputs": [
+        "modules/restaurant/module.json",
+        "apps/web/src/app/erp/restaurant/",
+        "apps/api/src/modules/restaurant/",
+        "packages/db/prisma/fragments/restaurant.prisma",
+        "docs/modules/restaurant/README.md"
+      ],
+      "owned_paths": [
+        "modules/restaurant/",
+        "apps/web/src/app/erp/restaurant/",
+        "apps/api/src/modules/restaurant/",
+        "packages/db/prisma/fragments/restaurant.prisma",
+        "docs/modules/restaurant/"
+      ],
+      "database_scope": [
+        "DiningTable",
+        "KitchenTicket",
+        "MenuModifier",
+        "Recipe",
+        "Reservation"
+      ],
+      "backend_scope": [
+        "/api/restaurant/tables",
+        "/api/kitchen/tickets",
+        "/api/recipes",
+        "/api/reservations"
+      ],
+      "frontend_scope": [
+        "Table map",
+        "Kitchen display",
+        "Menu modifiers",
+        "Recipe / ingredients",
+        "Dine-in order",
+        "Takeout / delivery",
+        "Reservations"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 23,
+      "id": "023-grocery",
+      "name": "Grocery / Convenience Store Industry Pack",
+      "category": "industry-pack",
+      "purpose": "Deliver the Grocery / Convenience Store Industry Pack capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "pos + inventory + catalog-masters"
+      ],
+      "outputs": [
+        "modules/grocery/module.json",
+        "apps/web/src/app/erp/grocery/",
+        "apps/api/src/modules/grocery/",
+        "packages/db/prisma/fragments/grocery.prisma",
+        "docs/modules/grocery/README.md"
+      ],
+      "owned_paths": [
+        "modules/grocery/",
+        "apps/web/src/app/erp/grocery/",
+        "apps/api/src/modules/grocery/",
+        "packages/db/prisma/fragments/grocery.prisma",
+        "docs/modules/grocery/"
+      ],
+      "database_scope": [
+        "Plu",
+        "WeightedBarcodeRule",
+        "AgeRestriction",
+        "ShelfLabelBatch"
+      ],
+      "backend_scope": [
+        "/api/grocery/plu",
+        "/api/grocery/age-rules",
+        "/api/grocery/replenishment"
+      ],
+      "frontend_scope": [
+        "PLU setup",
+        "Weighted items",
+        "Age verification rules",
+        "Expiry watch",
+        "Shelf label batch",
+        "Vendor replenishment"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 24,
+      "id": "024-manufacturing",
+      "name": "Manufacturing / MRP Industry Pack",
+      "category": "industry-pack",
+      "purpose": "Deliver the Manufacturing / MRP Industry Pack capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "inventory + catalog + procurement"
+      ],
+      "outputs": [
+        "modules/manufacturing/module.json",
+        "apps/web/src/app/erp/manufacturing/",
+        "apps/api/src/modules/manufacturing/",
+        "packages/db/prisma/fragments/manufacturing.prisma",
+        "docs/modules/manufacturing/README.md"
+      ],
+      "owned_paths": [
+        "modules/manufacturing/",
+        "apps/web/src/app/erp/manufacturing/",
+        "apps/api/src/modules/manufacturing/",
+        "packages/db/prisma/fragments/manufacturing.prisma",
+        "docs/modules/manufacturing/"
+      ],
+      "database_scope": [
+        "BillOfMaterial",
+        "BomLine",
+        "WorkCenter",
+        "Routing",
+        "ProductionOrder",
+        "MaterialRequirement",
+        "ProductionEvent"
+      ],
+      "backend_scope": [
+        "/api/mrp/boms",
+        "/api/mrp/work-centers",
+        "/api/mrp/production-orders",
+        "/api/mrp/plan"
+      ],
+      "frontend_scope": [
+        "BOMs",
+        "Work centers",
+        "Routings",
+        "Production orders",
+        "Material planning",
+        "Production reporting",
+        "Scrap / rework"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 25,
+      "id": "025-services",
+      "name": "Service Business / Work Order Pack",
+      "category": "industry-pack",
+      "purpose": "Deliver the Service Business / Work Order Pack capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "customers + sales + workforce"
+      ],
+      "outputs": [
+        "modules/services/module.json",
+        "apps/web/src/app/erp/services/",
+        "apps/api/src/modules/services/",
+        "packages/db/prisma/fragments/services.prisma",
+        "docs/modules/services/README.md"
+      ],
+      "owned_paths": [
+        "modules/services/",
+        "apps/web/src/app/erp/services/",
+        "apps/api/src/modules/services/",
+        "packages/db/prisma/fragments/services.prisma",
+        "docs/modules/services/"
+      ],
+      "database_scope": [
+        "Appointment",
+        "WorkOrder",
+        "WorkOrderLine",
+        "TechnicianAssignment",
+        "ServiceSignature"
+      ],
+      "backend_scope": [
+        "/api/appointments",
+        "/api/work-orders",
+        "/api/technician-board"
+      ],
+      "frontend_scope": [
+        "Appointments",
+        "Work orders",
+        "Technician board",
+        "Estimate",
+        "Service history",
+        "Customer signature"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 26,
+      "id": "026-oms",
+      "name": "Omnichannel Order Management",
+      "category": "extended-operations",
+      "purpose": "Deliver the Omnichannel Order Management capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "sales + locations"
+      ],
+      "outputs": [
+        "modules/oms/module.json",
+        "apps/web/src/app/erp/oms/",
+        "apps/api/src/modules/oms/",
+        "packages/db/prisma/fragments/oms.prisma",
+        "docs/modules/oms/README.md"
+      ],
+      "owned_paths": [
+        "modules/oms/",
+        "apps/web/src/app/erp/oms/",
+        "apps/api/src/modules/oms/",
+        "packages/db/prisma/fragments/oms.prisma",
+        "docs/modules/oms/"
+      ],
+      "database_scope": [
+        "Channel",
+        "ChannelOrder",
+        "OrderRoutingRule",
+        "OrderException"
+      ],
+      "backend_scope": [
+        "/api/oms/orders",
+        "/api/oms/routing",
+        "/api/oms/exceptions"
+      ],
+      "frontend_scope": [
+        "Order inbox",
+        "Channel orders",
+        "Routing rules",
+        "Backorders",
+        "Store pickup",
+        "Order exceptions"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 27,
+      "id": "027-ecommerce",
+      "name": "Ecommerce & Marketplace Integrations",
+      "category": "extended-operations",
+      "purpose": "Deliver the Ecommerce & Marketplace Integrations capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "oms + catalog + inventory"
+      ],
+      "outputs": [
+        "modules/ecommerce/module.json",
+        "apps/web/src/app/erp/ecommerce/",
+        "apps/api/src/modules/ecommerce/",
+        "packages/db/prisma/fragments/ecommerce.prisma",
+        "docs/modules/ecommerce/README.md"
+      ],
+      "owned_paths": [
+        "modules/ecommerce/",
+        "apps/web/src/app/erp/ecommerce/",
+        "apps/api/src/modules/ecommerce/",
+        "packages/db/prisma/fragments/ecommerce.prisma",
+        "docs/modules/ecommerce/"
+      ],
+      "database_scope": [
+        "CommerceConnection",
+        "SyncJob",
+        "ExternalProductMap",
+        "ExternalOrderMap"
+      ],
+      "backend_scope": [
+        "/api/commerce/connections",
+        "/api/commerce/sync",
+        "/api/commerce/logs"
+      ],
+      "frontend_scope": [
+        "Channels",
+        "Connect store",
+        "Product sync",
+        "Inventory sync",
+        "Order sync",
+        "Integration logs"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 28,
+      "id": "028-logistics",
+      "name": "Delivery, Dispatch & Logistics",
+      "category": "extended-operations",
+      "purpose": "Deliver the Delivery, Dispatch & Logistics capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "sales + workforce"
+      ],
+      "outputs": [
+        "modules/logistics/module.json",
+        "apps/web/src/app/erp/logistics/",
+        "apps/api/src/modules/logistics/",
+        "packages/db/prisma/fragments/logistics.prisma",
+        "docs/modules/logistics/README.md"
+      ],
+      "owned_paths": [
+        "modules/logistics/",
+        "apps/web/src/app/erp/logistics/",
+        "apps/api/src/modules/logistics/",
+        "packages/db/prisma/fragments/logistics.prisma",
+        "docs/modules/logistics/"
+      ],
+      "database_scope": [
+        "Delivery",
+        "Driver",
+        "Route",
+        "RouteStop",
+        "ProofOfDelivery"
+      ],
+      "backend_scope": [
+        "/api/deliveries",
+        "/api/dispatch",
+        "/api/routes",
+        "/api/proof-of-delivery"
+      ],
+      "frontend_scope": [
+        "Deliveries",
+        "Dispatch board",
+        "Drivers",
+        "Routes",
+        "Delivery details",
+        "Proof of delivery"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 29,
+      "id": "029-assets",
+      "name": "Asset & Maintenance Management",
+      "category": "extended-operations",
+      "purpose": "Deliver the Asset & Maintenance Management capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "accounting + workforce"
+      ],
+      "outputs": [
+        "modules/assets/module.json",
+        "apps/web/src/app/erp/assets/",
+        "apps/api/src/modules/assets/",
+        "packages/db/prisma/fragments/assets.prisma",
+        "docs/modules/assets/README.md"
+      ],
+      "owned_paths": [
+        "modules/assets/",
+        "apps/web/src/app/erp/assets/",
+        "apps/api/src/modules/assets/",
+        "packages/db/prisma/fragments/assets.prisma",
+        "docs/modules/assets/"
+      ],
+      "database_scope": [
+        "Asset",
+        "MaintenancePlan",
+        "MaintenanceWorkOrder",
+        "Warranty"
+      ],
+      "backend_scope": [
+        "/api/assets",
+        "/api/maintenance-plans",
+        "/api/maintenance-work-orders"
+      ],
+      "frontend_scope": [
+        "Assets",
+        "Asset details",
+        "Maintenance schedule",
+        "Maintenance work order",
+        "Warranty",
+        "Depreciation link"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 30,
+      "id": "030-quality",
+      "name": "Quality, Inspection, Recall & Corrective Action",
+      "category": "extended-operations",
+      "purpose": "Deliver the Quality, Inspection, Recall & Corrective Action capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "inventory + suppliers + manufacturing"
+      ],
+      "outputs": [
+        "modules/quality/module.json",
+        "apps/web/src/app/erp/quality/",
+        "apps/api/src/modules/quality/",
+        "packages/db/prisma/fragments/quality.prisma",
+        "docs/modules/quality/README.md"
+      ],
+      "owned_paths": [
+        "modules/quality/",
+        "apps/web/src/app/erp/quality/",
+        "apps/api/src/modules/quality/",
+        "packages/db/prisma/fragments/quality.prisma",
+        "docs/modules/quality/"
+      ],
+      "database_scope": [
+        "Inspection",
+        "InspectionResult",
+        "CorrectiveAction",
+        "InventoryHold",
+        "Recall"
+      ],
+      "backend_scope": [
+        "/api/quality/inspections",
+        "/api/quality/corrective-actions",
+        "/api/quality/recalls"
+      ],
+      "frontend_scope": [
+        "Inspections",
+        "Inspection template",
+        "Failed inspections",
+        "Corrective actions",
+        "Lot holds",
+        "Recall management"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 31,
+      "id": "031-returns",
+      "name": "Returns, Exchanges, RMA & Warranty Claims",
+      "category": "extended-operations",
+      "purpose": "Deliver the Returns, Exchanges, RMA & Warranty Claims capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "sales + inventory + suppliers + payments"
+      ],
+      "outputs": [
+        "modules/returns/module.json",
+        "apps/web/src/app/erp/returns/",
+        "apps/api/src/modules/returns/",
+        "packages/db/prisma/fragments/returns.prisma",
+        "docs/modules/returns/README.md"
+      ],
+      "owned_paths": [
+        "modules/returns/",
+        "apps/web/src/app/erp/returns/",
+        "apps/api/src/modules/returns/",
+        "packages/db/prisma/fragments/returns.prisma",
+        "docs/modules/returns/"
+      ],
+      "database_scope": [
+        "Return",
+        "ReturnLine",
+        "Rma",
+        "VendorReturn",
+        "WarrantyClaim"
+      ],
+      "backend_scope": [
+        "/api/returns",
+        "/api/rma",
+        "/api/vendor-returns",
+        "/api/warranty-claims"
+      ],
+      "frontend_scope": [
+        "Returns",
+        "Create return",
+        "RMA details",
+        "Exchange",
+        "Vendor return",
+        "Warranty claim"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 32,
+      "id": "032-notifications",
+      "name": "Notifications & Communication Hub",
+      "category": "platform-services",
+      "purpose": "Deliver the Notifications & Communication Hub capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "identity"
+      ],
+      "outputs": [
+        "modules/notifications/module.json",
+        "apps/web/src/app/erp/notifications/",
+        "apps/api/src/modules/notifications/",
+        "packages/db/prisma/fragments/notifications.prisma",
+        "docs/modules/notifications/README.md"
+      ],
+      "owned_paths": [
+        "modules/notifications/",
+        "apps/web/src/app/erp/notifications/",
+        "apps/api/src/modules/notifications/",
+        "packages/db/prisma/fragments/notifications.prisma",
+        "docs/modules/notifications/"
+      ],
+      "database_scope": [
+        "Notification",
+        "NotificationTemplate",
+        "NotificationRule",
+        "DeliveryAttempt"
+      ],
+      "backend_scope": [
+        "/api/notifications",
+        "/api/notification-rules",
+        "/api/notification-preferences"
+      ],
+      "frontend_scope": [
+        "Notification center",
+        "Templates",
+        "Rules",
+        "Delivery history",
+        "User preferences"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 33,
+      "id": "033-workflow",
+      "name": "Workflow, Approvals & Automation",
+      "category": "platform-services",
+      "purpose": "Deliver the Workflow, Approvals & Automation capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "access-control + notifications"
+      ],
+      "outputs": [
+        "modules/workflow/module.json",
+        "apps/web/src/app/erp/workflow/",
+        "apps/api/src/modules/workflow/",
+        "packages/db/prisma/fragments/workflow.prisma",
+        "docs/modules/workflow/README.md"
+      ],
+      "owned_paths": [
+        "modules/workflow/",
+        "apps/web/src/app/erp/workflow/",
+        "apps/api/src/modules/workflow/",
+        "packages/db/prisma/fragments/workflow.prisma",
+        "docs/modules/workflow/"
+      ],
+      "database_scope": [
+        "Workflow",
+        "WorkflowStep",
+        "WorkflowRun",
+        "ApprovalRequest",
+        "ApprovalDecision"
+      ],
+      "backend_scope": [
+        "/api/workflows",
+        "/api/workflow-runs",
+        "/api/approvals"
+      ],
+      "frontend_scope": [
+        "Workflow list",
+        "Workflow builder",
+        "Approval inbox",
+        "Automation history",
+        "Rule tester"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 34,
+      "id": "034-reporting",
+      "name": "Reporting, Analytics & BI",
+      "category": "platform-services",
+      "purpose": "Deliver the Reporting, Analytics & BI capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "foundation",
+        "reads all completed modules"
+      ],
+      "outputs": [
+        "modules/reporting/module.json",
+        "apps/web/src/app/erp/reporting/",
+        "apps/api/src/modules/reporting/",
+        "packages/db/prisma/fragments/reporting.prisma",
+        "docs/modules/reporting/README.md"
+      ],
+      "owned_paths": [
+        "modules/reporting/",
+        "apps/web/src/app/erp/reporting/",
+        "apps/api/src/modules/reporting/",
+        "packages/db/prisma/fragments/reporting.prisma",
+        "docs/modules/reporting/"
+      ],
+      "database_scope": [
+        "ReportDefinition",
+        "Dashboard",
+        "DashboardWidget",
+        "ReportRun"
+      ],
+      "backend_scope": [
+        "/api/reports",
+        "/api/dashboards",
+        "/api/exports"
+      ],
+      "frontend_scope": [
+        "Executive dashboard",
+        "Sales reports",
+        "Inventory reports",
+        "Financial reports",
+        "Custom report builder",
+        "Export center"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 35,
+      "id": "035-ai",
+      "name": "Inbuilt AI Assistant & Business Agents",
+      "category": "platform-services",
+      "purpose": "Deliver the Inbuilt AI Assistant & Business Agents capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "workflow + reporting + access-control"
+      ],
+      "outputs": [
+        "modules/ai/module.json",
+        "apps/web/src/app/erp/ai/",
+        "apps/api/src/modules/ai/",
+        "packages/db/prisma/fragments/ai.prisma",
+        "docs/modules/ai/README.md"
+      ],
+      "owned_paths": [
+        "modules/ai/",
+        "apps/web/src/app/erp/ai/",
+        "apps/api/src/modules/ai/",
+        "packages/db/prisma/fragments/ai.prisma",
+        "docs/modules/ai/"
+      ],
+      "database_scope": [
+        "AiConversation",
+        "AiMessage",
+        "AiAction",
+        "AiApproval",
+        "AiInsight"
+      ],
+      "backend_scope": [
+        "/api/ai/chat",
+        "/api/ai/actions",
+        "/api/ai/insights"
+      ],
+      "frontend_scope": [
+        "AI assistant",
+        "AI action approval",
+        "AI insights",
+        "AI history",
+        "AI settings"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 36,
+      "id": "036-i18n",
+      "name": "Languages, Currency, Locale & Globalization",
+      "category": "platform-services",
+      "purpose": "Deliver the Languages, Currency, Locale & Globalization capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "company"
+      ],
+      "outputs": [
+        "modules/i18n/module.json",
+        "apps/web/src/app/erp/i18n/",
+        "apps/api/src/modules/i18n/",
+        "packages/db/prisma/fragments/i18n.prisma",
+        "docs/modules/i18n/README.md"
+      ],
+      "owned_paths": [
+        "modules/i18n/",
+        "apps/web/src/app/erp/i18n/",
+        "apps/api/src/modules/i18n/",
+        "packages/db/prisma/fragments/i18n.prisma",
+        "docs/modules/i18n/"
+      ],
+      "database_scope": [
+        "Locale",
+        "Currency",
+        "ExchangeRate",
+        "TranslationOverride"
+      ],
+      "backend_scope": [
+        "/api/locales",
+        "/api/currencies",
+        "/api/exchange-rates"
+      ],
+      "frontend_scope": [
+        "Language settings",
+        "Currency settings",
+        "Locale settings",
+        "Translation overrides",
+        "Regional formats"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 37,
+      "id": "037-saas-admin",
+      "name": "Tenant Subscription, Plans & SaaS Billing",
+      "category": "administration-and-governance",
+      "purpose": "Deliver the Tenant Subscription, Plans & SaaS Billing capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "foundation + payments"
+      ],
+      "outputs": [
+        "modules/saas-admin/module.json",
+        "apps/web/src/app/erp/saas-admin/",
+        "apps/api/src/modules/saas-admin/",
+        "packages/db/prisma/fragments/saas-admin.prisma",
+        "docs/modules/saas-admin/README.md"
+      ],
+      "owned_paths": [
+        "modules/saas-admin/",
+        "apps/web/src/app/erp/saas-admin/",
+        "apps/api/src/modules/saas-admin/",
+        "packages/db/prisma/fragments/saas-admin.prisma",
+        "docs/modules/saas-admin/"
+      ],
+      "database_scope": [
+        "SubscriptionPlan",
+        "TenantSubscription",
+        "UsageRecord",
+        "ModuleEntitlement"
+      ],
+      "backend_scope": [
+        "/api/saas/plans",
+        "/api/saas/subscriptions",
+        "/api/saas/usage"
+      ],
+      "frontend_scope": [
+        "Subscription",
+        "Plans",
+        "Usage",
+        "Invoices",
+        "Module entitlements",
+        "Tenant settings"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 38,
+      "id": "038-founder-console",
+      "name": "Founder Platform Console",
+      "category": "administration-and-governance",
+      "purpose": "Deliver the Founder Platform Console capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "saas-admin + security"
+      ],
+      "outputs": [
+        "modules/founder-console/module.json",
+        "apps/web/src/app/erp/founder-console/",
+        "apps/api/src/modules/founder-console/",
+        "packages/db/prisma/fragments/founder-console.prisma",
+        "docs/modules/founder-console/README.md"
+      ],
+      "owned_paths": [
+        "modules/founder-console/",
+        "apps/web/src/app/erp/founder-console/",
+        "apps/api/src/modules/founder-console/",
+        "packages/db/prisma/fragments/founder-console.prisma",
+        "docs/modules/founder-console/"
+      ],
+      "database_scope": [
+        "FeatureFlag",
+        "TenantHealthSnapshot",
+        "SupportAccessGrant",
+        "PlatformEvent"
+      ],
+      "backend_scope": [
+        "/api/platform/tenants",
+        "/api/platform/features",
+        "/api/platform/health",
+        "/api/platform/support-access"
+      ],
+      "frontend_scope": [
+        "Tenant directory",
+        "Tenant health",
+        "Feature flags",
+        "Module control",
+        "Platform usage",
+        "Security events",
+        "Support access approvals"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 39,
+      "id": "039-support",
+      "name": "Helpdesk, Knowledge Base & Guided Onboarding",
+      "category": "administration-and-governance",
+      "purpose": "Deliver the Helpdesk, Knowledge Base & Guided Onboarding capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "identity + notifications"
+      ],
+      "outputs": [
+        "modules/support/module.json",
+        "apps/web/src/app/erp/support/",
+        "apps/api/src/modules/support/",
+        "packages/db/prisma/fragments/support.prisma",
+        "docs/modules/support/README.md"
+      ],
+      "owned_paths": [
+        "modules/support/",
+        "apps/web/src/app/erp/support/",
+        "apps/api/src/modules/support/",
+        "packages/db/prisma/fragments/support.prisma",
+        "docs/modules/support/"
+      ],
+      "database_scope": [
+        "SupportTicket",
+        "SupportMessage",
+        "KnowledgeArticle",
+        "OnboardingTask"
+      ],
+      "backend_scope": [
+        "/api/support/tickets",
+        "/api/knowledge",
+        "/api/onboarding"
+      ],
+      "frontend_scope": [
+        "Support tickets",
+        "Ticket details",
+        "Knowledge base",
+        "Onboarding checklist",
+        "Diagnostic bundle"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 40,
+      "id": "040-integrations",
+      "name": "Integration Hub, API Keys & Webhooks",
+      "category": "administration-and-governance",
+      "purpose": "Deliver the Integration Hub, API Keys & Webhooks capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "identity + company"
+      ],
+      "outputs": [
+        "modules/integrations/module.json",
+        "apps/web/src/app/erp/integrations/",
+        "apps/api/src/modules/integrations/",
+        "packages/db/prisma/fragments/integrations.prisma",
+        "docs/modules/integrations/README.md"
+      ],
+      "owned_paths": [
+        "modules/integrations/",
+        "apps/web/src/app/erp/integrations/",
+        "apps/api/src/modules/integrations/",
+        "packages/db/prisma/fragments/integrations.prisma",
+        "docs/modules/integrations/"
+      ],
+      "database_scope": [
+        "Integration",
+        "ApiKey",
+        "WebhookEndpoint",
+        "WebhookDelivery",
+        "IntegrationLog"
+      ],
+      "backend_scope": [
+        "/api/integrations",
+        "/api/api-keys",
+        "/api/webhooks"
+      ],
+      "frontend_scope": [
+        "Integrations",
+        "API keys",
+        "Webhook endpoints",
+        "Webhook history",
+        "Integration logs"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 41,
+      "id": "041-security",
+      "name": "Security, Audit, Data Retention & Compliance Controls",
+      "category": "administration-and-governance",
+      "purpose": "Deliver the Security, Audit, Data Retention & Compliance Controls capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "identity + access-control"
+      ],
+      "outputs": [
+        "modules/security/module.json",
+        "apps/web/src/app/erp/security/",
+        "apps/api/src/modules/security/",
+        "packages/db/prisma/fragments/security.prisma",
+        "docs/modules/security/README.md"
+      ],
+      "owned_paths": [
+        "modules/security/",
+        "apps/web/src/app/erp/security/",
+        "apps/api/src/modules/security/",
+        "packages/db/prisma/fragments/security.prisma",
+        "docs/modules/security/"
+      ],
+      "database_scope": [
+        "AuditLog",
+        "SecurityEvent",
+        "DeviceTrust",
+        "RetentionPolicy",
+        "AccessReview"
+      ],
+      "backend_scope": [
+        "/api/audit",
+        "/api/security/events",
+        "/api/security/devices",
+        "/api/security/access-review"
+      ],
+      "frontend_scope": [
+        "Audit log",
+        "Security events",
+        "Device sessions",
+        "Data retention",
+        "Backup status",
+        "Access review"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    },
+    {
+      "sequence": 42,
+      "id": "042-release",
+      "name": "Final Integration, QA, Build & Release",
+      "category": "release",
+      "purpose": "Deliver the Final Integration, QA, Build & Release capability as an independently testable, tenant-safe RPOS module.",
+      "prerequisites": [
+        "all enabled modules"
+      ],
+      "outputs": [
+        "modules/release/module.json",
+        "apps/web/src/app/erp/release/",
+        "apps/api/src/modules/release/",
+        "packages/db/prisma/fragments/release.prisma",
+        "docs/modules/release/README.md"
+      ],
+      "owned_paths": [
+        "modules/release/",
+        "apps/web/src/app/erp/release/",
+        "apps/api/src/modules/release/",
+        "packages/db/prisma/fragments/release.prisma",
+        "docs/modules/release/"
+      ],
+      "database_scope": [
+        "ReleaseRecord",
+        "MigrationRecord",
+        "BuildRecord"
+      ],
+      "backend_scope": [
+        "/api/system/modules",
+        "/api/system/release",
+        "/api/system/migrations"
+      ],
+      "frontend_scope": [
+        "System health",
+        "Module verification",
+        "Release checklist",
+        "Migration status",
+        "Deployment status"
+      ],
+      "security_scope": [
+        "Derive tenant/company/location scope from authenticated server context",
+        "Enforce named permissions server-side",
+        "Validate inputs and denial paths"
+      ],
+      "integration_scope": [
+        "Declare routes, permissions, schema fragments and tests in module.json",
+        "Consume generated registries; do not hand-maintain parallel module lists",
+        "Run integration generation and affected contract tests"
+      ],
+      "completion_criteria": [
+        "All declared pages and APIs exist and handle failure states",
+        "Tenant isolation and permission denial tests pass",
+        "Schema validation, typecheck, lint, relevant tests, smoke test and production build pass",
+        "Manifest is complete and durable project-state files are regenerated"
+      ],
+      "release_scope": "deferred"
+    }
+  ]
+}

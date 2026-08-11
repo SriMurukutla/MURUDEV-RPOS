@@ -1,0 +1,1 @@
+import {session} from "@/lib/auth";import {redirect} from "next/navigation";import {AppShell} from "./shell";export default async function Layout({children}:{children:React.ReactNode}){const u=await session();if(!u)redirect("/login");return <AppShell user={u}>{children}</AppShell>}

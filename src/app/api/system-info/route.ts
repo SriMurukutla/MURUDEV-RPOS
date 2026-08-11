@@ -1,0 +1,1 @@
+import {session} from "@/lib/auth"; export async function GET(){const u=await session();if(!u)return Response.json({error:{code:"UNAUTHORIZED",message:"Authentication required"}},{status:401});return Response.json({version:"0.1.0",environment:process.env.NODE_ENV,modules:12,tenantId:u.tenantId});}

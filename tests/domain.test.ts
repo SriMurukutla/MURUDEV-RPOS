@@ -1,0 +1,1 @@
+import test from "node:test";import assert from "node:assert/strict";import {calculateLine} from "../src/lib/domain.ts";test("money and tax arithmetic stays integer and deterministic",()=>assert.deepEqual(calculateLine(575,3,825),{subtotalCents:1725,taxCents:142,totalCents:1867}));test("rounding remains deterministic",()=>assert.equal(calculateLine(199,1,825).taxCents,16));

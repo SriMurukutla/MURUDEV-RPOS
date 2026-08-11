@@ -1,0 +1,29 @@
+{
+  "slug": "identity",
+  "displayName": "Authentication, Login & Session Security",
+  "version": "0.1.0",
+  "status": "complete",
+  "frontendRoutes": [
+    "/login"
+  ],
+  "apiRoutes": [
+    "/api/auth/login",
+    "/api/auth/logout",
+    "/api/auth/sessions"
+  ],
+  "prismaFragments": [
+    "packages/db/prisma/fragments/identity.prisma"
+  ],
+  "permissions": [
+    "admin.manage"
+  ],
+  "tests": [
+    "tests/domain.test.ts",
+    "tests/e2e/sale.test.ts"
+  ],
+  "dependencies": [
+    "foundation"
+  ],
+  "lastVerified": "2026-08-11",
+  "notes": "Runtime schema is enforced by src/lib/db.ts; fragment documents module ownership."
+}

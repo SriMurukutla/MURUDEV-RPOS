@@ -1,0 +1,1 @@
+import {db} from "@/lib/db"; export async function GET(){try{await db();return Response.json({status:"healthy",service:"rpos",version:"0.1.0",time:new Date().toISOString()});}catch{return Response.json({status:"unhealthy"},{status:503});}}

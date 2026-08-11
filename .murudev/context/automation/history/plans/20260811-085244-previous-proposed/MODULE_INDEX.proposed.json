@@ -1,0 +1,2228 @@
+[
+  {
+    "sequence": 0,
+    "id": "foundation",
+    "name": "Platform Foundation & Recovery System",
+    "category": "platform",
+    "purpose": "Deliver platform foundation & recovery system as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [],
+    "outputs": [
+      "foundation module manifest",
+      "Bootstrap / health page page",
+      "Global ERP shell page",
+      "Module navigation shell page",
+      "/api/health API",
+      "/api/system-info API",
+      "foundation schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/foundation/module.json",
+      "apps/web/src/app/erp/foundation/**",
+      "apps/api/src/modules/foundation/**",
+      "packages/db/prisma/fragments/foundation.prisma",
+      "docs/modules/foundation/**",
+      "tests/foundation/**"
+    ],
+    "database_impact": "Adds tenant-scoped Tenant, ModuleManifest, SystemSetting models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Bootstrap / health page; Global ERP shell; Module navigation shell.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/health, /api/system-info.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "root workspace and generated module registry"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 1,
+    "id": "identity",
+    "name": "Authentication, Login & Session Security",
+    "category": "security",
+    "purpose": "Deliver authentication, login & session security as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "foundation"
+    ],
+    "outputs": [
+      "identity module manifest",
+      "Login page",
+      "Forgot password page",
+      "MFA verification page",
+      "My sessions page",
+      "Access denied page",
+      "/api/auth/login API",
+      "/api/auth/logout API",
+      "/api/auth/refresh API",
+      "/api/auth/mfa API",
+      "/api/auth/sessions API",
+      "identity schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/identity/module.json",
+      "apps/web/src/app/erp/identity/**",
+      "apps/api/src/modules/identity/**",
+      "packages/db/prisma/fragments/identity.prisma",
+      "docs/modules/identity/**",
+      "tests/identity/**"
+    ],
+    "database_impact": "Adds tenant-scoped User, Session, MfaMethod, LoginEvent models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Login; Forgot password; MFA verification; My sessions; Access denied.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/auth/login, /api/auth/logout, /api/auth/refresh, /api/auth/mfa, /api/auth/sessions.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "foundation"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 2,
+    "id": "company",
+    "name": "Company & Legal Entity Management",
+    "category": "organization",
+    "purpose": "Deliver company & legal entity management as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "foundation",
+      "identity"
+    ],
+    "outputs": [
+      "company module manifest",
+      "Company list page",
+      "Create company page",
+      "Company details page",
+      "Edit company page",
+      "Legal entities page",
+      "Company settings page",
+      "/api/companies API",
+      "/api/companies/:id API",
+      "/api/legal-entities API",
+      "company schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/company/module.json",
+      "apps/web/src/app/erp/company/**",
+      "apps/api/src/modules/company/**",
+      "packages/db/prisma/fragments/company.prisma",
+      "docs/modules/company/**",
+      "tests/company/**"
+    ],
+    "database_impact": "Adds tenant-scoped Company, LegalEntity, BusinessRegistration models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Company list; Create company; Company details; Edit company; Legal entities; Company settings.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/companies, /api/companies/:id, /api/legal-entities.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "foundation",
+      "identity"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 3,
+    "id": "locations",
+    "name": "Stores, Branches, Warehouses & Business Units",
+    "category": "organization",
+    "purpose": "Deliver stores, branches, warehouses & business units as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "company"
+    ],
+    "outputs": [
+      "locations module manifest",
+      "Location list page",
+      "Create location page",
+      "Location details page",
+      "Warehouses page",
+      "Departments / cost centers page",
+      "Store hours page",
+      "/api/locations API",
+      "/api/warehouses API",
+      "/api/departments API",
+      "/api/cost-centers API",
+      "locations schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/locations/module.json",
+      "apps/web/src/app/erp/locations/**",
+      "apps/api/src/modules/locations/**",
+      "packages/db/prisma/fragments/locations.prisma",
+      "docs/modules/locations/**",
+      "tests/locations/**"
+    ],
+    "database_impact": "Adds tenant-scoped Location, Warehouse, Department, CostCenter, BusinessUnit models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Location list; Create location; Location details; Warehouses; Departments / cost centers; Store hours.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/locations, /api/warehouses, /api/departments, /api/cost-centers.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "company"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 4,
+    "id": "access-control",
+    "name": "Users, Employees, Roles & Permissions",
+    "category": "security",
+    "purpose": "Deliver users, employees, roles & permissions as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "identity",
+      "company"
+    ],
+    "outputs": [
+      "access-control module manifest",
+      "Users page",
+      "Invite user page",
+      "User details page",
+      "Roles page",
+      "Permission matrix page",
+      "Approval limits page",
+      "/api/users API",
+      "/api/roles API",
+      "/api/permissions API",
+      "/api/invitations API",
+      "access-control schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/access-control/module.json",
+      "apps/web/src/app/erp/access-control/**",
+      "apps/api/src/modules/access-control/**",
+      "packages/db/prisma/fragments/access-control.prisma",
+      "docs/modules/access-control/**",
+      "tests/access-control/**"
+    ],
+    "database_impact": "Adds tenant-scoped Role, Permission, RolePermission, UserRole, ApprovalLimit models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Users; Invite user; User details; Roles; Permission matrix; Approval limits.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/users, /api/roles, /api/permissions, /api/invitations.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "identity",
+      "company"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 5,
+    "id": "catalog",
+    "name": "Product, Goods & Services Master",
+    "category": "master-data",
+    "purpose": "Deliver product, goods & services master as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "company"
+    ],
+    "outputs": [
+      "catalog module manifest",
+      "Item list page",
+      "Create item page",
+      "Item details page",
+      "Edit item page",
+      "Variants page",
+      "Images / documents page",
+      "/api/items API",
+      "/api/items/:id API",
+      "/api/variants API",
+      "catalog schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/catalog/module.json",
+      "apps/web/src/app/erp/catalog/**",
+      "apps/api/src/modules/catalog/**",
+      "packages/db/prisma/fragments/catalog.prisma",
+      "docs/modules/catalog/**",
+      "tests/catalog/**"
+    ],
+    "database_impact": "Adds tenant-scoped Item, ItemVariant, ItemImage, ItemAttribute models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Item list; Create item; Item details; Edit item; Variants; Images / documents.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/items, /api/items/:id, /api/variants.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "company"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 6,
+    "id": "catalog-masters",
+    "name": "Categories, Brands, UOM, SKU & Barcode",
+    "category": "master-data",
+    "purpose": "Deliver categories, brands, uom, sku & barcode as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "catalog"
+    ],
+    "outputs": [
+      "catalog-masters module manifest",
+      "Categories page",
+      "Brands page",
+      "Units of measure page",
+      "Barcode generator page",
+      "Label queue page",
+      "/api/categories API",
+      "/api/brands API",
+      "/api/uom API",
+      "/api/barcodes API",
+      "catalog-masters schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/catalog-masters/module.json",
+      "apps/web/src/app/erp/catalog-masters/**",
+      "apps/api/src/modules/catalog-masters/**",
+      "packages/db/prisma/fragments/catalog-masters.prisma",
+      "docs/modules/catalog-masters/**",
+      "tests/catalog-masters/**"
+    ],
+    "database_impact": "Adds tenant-scoped Category, Brand, UnitOfMeasure, Barcode, LabelTemplate models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Categories; Brands; Units of measure; Barcode generator; Label queue.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/categories, /api/brands, /api/uom, /api/barcodes.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "catalog"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 7,
+    "id": "inventory",
+    "name": "Inventory & Stock Ledger",
+    "category": "operations",
+    "purpose": "Deliver inventory & stock ledger as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "catalog",
+      "catalog-masters",
+      "locations"
+    ],
+    "outputs": [
+      "inventory module manifest",
+      "Inventory dashboard page",
+      "Stock by location page",
+      "Inventory adjustment page",
+      "Transfer stock page",
+      "Cycle count page",
+      "Lots / serials page",
+      "Expiry page",
+      "/api/inventory API",
+      "/api/inventory/adjustments API",
+      "/api/inventory/transfers API",
+      "/api/inventory/counts API",
+      "inventory schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/inventory/module.json",
+      "apps/web/src/app/erp/inventory/**",
+      "apps/api/src/modules/inventory/**",
+      "packages/db/prisma/fragments/inventory.prisma",
+      "docs/modules/inventory/**",
+      "tests/inventory/**"
+    ],
+    "database_impact": "Adds tenant-scoped InventoryBalance, InventoryTransaction, StockTransfer, StockCount, Lot, SerialNumber models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Inventory dashboard; Stock by location; Inventory adjustment; Transfer stock; Cycle count; Lots / serials; Expiry.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/inventory, /api/inventory/adjustments, /api/inventory/transfers, /api/inventory/counts.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "catalog",
+      "catalog-masters",
+      "locations"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 8,
+    "id": "pricing",
+    "name": "Pricing, Discounts, Promotions & Loyalty",
+    "category": "commerce",
+    "purpose": "Deliver pricing, discounts, promotions & loyalty as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "catalog",
+      "catalog-masters"
+    ],
+    "outputs": [
+      "pricing module manifest",
+      "Price lists page",
+      "Item prices page",
+      "Discount rules page",
+      "Promotions page",
+      "Coupons page",
+      "Loyalty program page",
+      "/api/pricing API",
+      "/api/promotions API",
+      "/api/coupons API",
+      "/api/loyalty API",
+      "pricing schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/pricing/module.json",
+      "apps/web/src/app/erp/pricing/**",
+      "apps/api/src/modules/pricing/**",
+      "packages/db/prisma/fragments/pricing.prisma",
+      "docs/modules/pricing/**",
+      "tests/pricing/**"
+    ],
+    "database_impact": "Adds tenant-scoped PriceList, ItemPrice, DiscountRule, Promotion, Coupon, LoyaltyAccount models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Price lists; Item prices; Discount rules; Promotions; Coupons; Loyalty program.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/pricing, /api/promotions, /api/coupons, /api/loyalty.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "catalog",
+      "catalog-masters"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 9,
+    "id": "tax",
+    "name": "Worldwide Tax Configuration & Calculation Adapter",
+    "category": "localization",
+    "purpose": "Deliver worldwide tax configuration & calculation adapter as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "company",
+      "locations",
+      "catalog"
+    ],
+    "outputs": [
+      "tax module manifest",
+      "Tax jurisdictions page",
+      "Tax rates page",
+      "Tax categories page",
+      "Exemptions page",
+      "Tax calculation simulator page",
+      "/api/tax/config API",
+      "/api/tax/calculate API",
+      "/api/tax/exemptions API",
+      "tax schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/tax/module.json",
+      "apps/web/src/app/erp/tax/**",
+      "apps/api/src/modules/tax/**",
+      "packages/db/prisma/fragments/tax.prisma",
+      "docs/modules/tax/**",
+      "tests/tax/**"
+    ],
+    "database_impact": "Adds tenant-scoped TaxJurisdiction, TaxRate, TaxCategory, TaxExemption, TaxCalculation models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Tax jurisdictions; Tax rates; Tax categories; Exemptions; Tax calculation simulator.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/tax/config, /api/tax/calculate, /api/tax/exemptions.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "company",
+      "locations",
+      "catalog"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 10,
+    "id": "register",
+    "name": "POS Registers, Cash Drawer & Shifts",
+    "category": "pos",
+    "purpose": "Deliver pos registers, cash drawer & shifts as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "locations",
+      "access-control"
+    ],
+    "outputs": [
+      "register module manifest",
+      "Registers page",
+      "Open shift page",
+      "Active shift page",
+      "Cash movement page",
+      "Close shift page",
+      "X/Z reports page",
+      "/api/registers API",
+      "/api/shifts API",
+      "/api/cash-movements API",
+      "/api/register-reports API",
+      "register schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/register/module.json",
+      "apps/web/src/app/erp/register/**",
+      "apps/api/src/modules/register/**",
+      "packages/db/prisma/fragments/register.prisma",
+      "docs/modules/register/**",
+      "tests/register/**"
+    ],
+    "database_impact": "Adds tenant-scoped Register, RegisterShift, CashMovement, DrawerCount models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Registers; Open shift; Active shift; Cash movement; Close shift; X/Z reports.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/registers, /api/shifts, /api/cash-movements, /api/register-reports.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "locations",
+      "access-control"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 11,
+    "id": "pos",
+    "name": "Point of Sale",
+    "category": "pos",
+    "purpose": "Deliver point of sale as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "catalog",
+      "inventory",
+      "pricing",
+      "tax",
+      "register"
+    ],
+    "outputs": [
+      "pos module manifest",
+      "POS sell screen page",
+      "Item search page",
+      "Cart / checkout page",
+      "Hold / resume sale page",
+      "Return / exchange page",
+      "Receipt result page",
+      "/api/pos/checkout API",
+      "/api/pos/hold API",
+      "/api/pos/resume API",
+      "/api/pos/returns API",
+      "pos schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/pos/module.json",
+      "apps/web/src/app/erp/pos/**",
+      "apps/api/src/modules/pos/**",
+      "packages/db/prisma/fragments/pos.prisma",
+      "docs/modules/pos/**",
+      "tests/pos/**"
+    ],
+    "database_impact": "Adds tenant-scoped PosTransaction, PosLine, HeldCart models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: POS sell screen; Item search; Cart / checkout; Hold / resume sale; Return / exchange; Receipt result.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/pos/checkout, /api/pos/hold, /api/pos/resume, /api/pos/returns.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "catalog",
+      "inventory",
+      "pricing",
+      "tax",
+      "register"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 12,
+    "id": "customers",
+    "name": "Customer CRM",
+    "category": "crm",
+    "purpose": "Deliver customer crm as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "company"
+    ],
+    "outputs": [
+      "customers module manifest",
+      "Customer list page",
+      "Create customer page",
+      "Customer 360 page",
+      "Addresses page",
+      "Customer balance page",
+      "Purchase history page",
+      "/api/customers API",
+      "/api/customers/:id/history API",
+      "/api/customers/:id/balance API",
+      "customers schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/customers/module.json",
+      "apps/web/src/app/erp/customers/**",
+      "apps/api/src/modules/customers/**",
+      "packages/db/prisma/fragments/customers.prisma",
+      "docs/modules/customers/**",
+      "tests/customers/**"
+    ],
+    "database_impact": "Adds tenant-scoped Customer, CustomerAddress, CustomerNote, CustomerPreference models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Customer list; Create customer; Customer 360; Addresses; Customer balance; Purchase history.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/customers, /api/customers/:id/history, /api/customers/:id/balance.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "company"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 13,
+    "id": "sales",
+    "name": "Quotes, Sales Orders, Fulfillment & Invoicing",
+    "category": "commerce",
+    "purpose": "Deliver quotes, sales orders, fulfillment & invoicing as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "customers",
+      "catalog",
+      "inventory",
+      "pricing",
+      "tax"
+    ],
+    "outputs": [
+      "sales module manifest",
+      "Quotes page",
+      "Create quote page",
+      "Sales orders page",
+      "Order details page",
+      "Fulfillment page",
+      "Invoices page",
+      "Credit notes page",
+      "/api/quotes API",
+      "/api/sales-orders API",
+      "/api/fulfillments API",
+      "/api/invoices API",
+      "sales schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/sales/module.json",
+      "apps/web/src/app/erp/sales/**",
+      "apps/api/src/modules/sales/**",
+      "packages/db/prisma/fragments/sales.prisma",
+      "docs/modules/sales/**",
+      "tests/sales/**"
+    ],
+    "database_impact": "Adds tenant-scoped Quote, SalesOrder, SalesOrderLine, Fulfillment, Invoice, CreditNote models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Quotes; Create quote; Sales orders; Order details; Fulfillment; Invoices; Credit notes.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/quotes, /api/sales-orders, /api/fulfillments, /api/invoices.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "customers",
+      "catalog",
+      "inventory",
+      "pricing",
+      "tax"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 14,
+    "id": "payments",
+    "name": "Payments, Payment Links, Refunds & Reconciliation",
+    "category": "finance",
+    "purpose": "Deliver payments, payment links, refunds & reconciliation as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "sales",
+      "pos"
+    ],
+    "outputs": [
+      "payments module manifest",
+      "Payments page",
+      "Payment details page",
+      "Create payment link page",
+      "Refunds page",
+      "Reconciliation page",
+      "Payment provider settings page",
+      "/api/payments API",
+      "/api/payment-links API",
+      "/api/refunds API",
+      "/api/payment-reconciliation API",
+      "payments schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/payments/module.json",
+      "apps/web/src/app/erp/payments/**",
+      "apps/api/src/modules/payments/**",
+      "packages/db/prisma/fragments/payments.prisma",
+      "docs/modules/payments/**",
+      "tests/payments/**"
+    ],
+    "database_impact": "Adds tenant-scoped Payment, PaymentAttempt, PaymentLink, Refund, PaymentReconciliation models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Payments; Payment details; Create payment link; Refunds; Reconciliation; Payment provider settings.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/payments, /api/payment-links, /api/refunds, /api/payment-reconciliation.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "sales",
+      "pos"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 15,
+    "id": "documents",
+    "name": "Receipt, Bill, Invoice & Document Designer",
+    "category": "platform",
+    "purpose": "Deliver receipt, bill, invoice & document designer as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "sales",
+      "pos"
+    ],
+    "outputs": [
+      "documents module manifest",
+      "Template list page",
+      "Template editor page",
+      "Receipt preview page",
+      "Invoice preview page",
+      "Print queue page",
+      "Email / PDF delivery page",
+      "/api/document-templates API",
+      "/api/documents/render API",
+      "/api/print-jobs API",
+      "documents schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/documents/module.json",
+      "apps/web/src/app/erp/documents/**",
+      "apps/api/src/modules/documents/**",
+      "packages/db/prisma/fragments/documents.prisma",
+      "docs/modules/documents/**",
+      "tests/documents/**"
+    ],
+    "database_impact": "Adds tenant-scoped DocumentTemplate, DocumentField, GeneratedDocument, PrintJob models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Template list; Template editor; Receipt preview; Invoice preview; Print queue; Email / PDF delivery.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/document-templates, /api/documents/render, /api/print-jobs.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "sales",
+      "pos"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 16,
+    "id": "suppliers",
+    "name": "Supplier / Vendor Management",
+    "category": "procurement",
+    "purpose": "Deliver supplier / vendor management as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "company",
+      "catalog"
+    ],
+    "outputs": [
+      "suppliers module manifest",
+      "Supplier list page",
+      "Create supplier page",
+      "Supplier 360 page",
+      "Supplier items page",
+      "Contracts page",
+      "Performance page",
+      "/api/suppliers API",
+      "/api/supplier-items API",
+      "/api/supplier-performance API",
+      "suppliers schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/suppliers/module.json",
+      "apps/web/src/app/erp/suppliers/**",
+      "apps/api/src/modules/suppliers/**",
+      "packages/db/prisma/fragments/suppliers.prisma",
+      "docs/modules/suppliers/**",
+      "tests/suppliers/**"
+    ],
+    "database_impact": "Adds tenant-scoped Supplier, SupplierAddress, SupplierItem, SupplierContract, SupplierScore models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Supplier list; Create supplier; Supplier 360; Supplier items; Contracts; Performance.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/suppliers, /api/supplier-items, /api/supplier-performance.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "company",
+      "catalog"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 17,
+    "id": "procurement",
+    "name": "Procurement, RFQ, Purchase Orders & Goods Receipt",
+    "category": "procurement",
+    "purpose": "Deliver procurement, rfq, purchase orders & goods receipt as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "suppliers",
+      "inventory"
+    ],
+    "outputs": [
+      "procurement module manifest",
+      "Purchase requests page",
+      "RFQs page",
+      "Quote comparison page",
+      "Purchase orders page",
+      "PO details page",
+      "Goods receipt page",
+      "Three-way match page",
+      "/api/purchase-requests API",
+      "/api/rfqs API",
+      "/api/purchase-orders API",
+      "/api/goods-receipts API",
+      "/api/three-way-match API",
+      "procurement schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/procurement/module.json",
+      "apps/web/src/app/erp/procurement/**",
+      "apps/api/src/modules/procurement/**",
+      "packages/db/prisma/fragments/procurement.prisma",
+      "docs/modules/procurement/**",
+      "tests/procurement/**"
+    ],
+    "database_impact": "Adds tenant-scoped PurchaseRequest, RFQ, SupplierQuote, PurchaseOrder, PurchaseOrderLine, GoodsReceipt, MatchResult models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Purchase requests; RFQs; Quote comparison; Purchase orders; PO details; Goods receipt; Three-way match.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/purchase-requests, /api/rfqs, /api/purchase-orders, /api/goods-receipts, /api/three-way-match.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "suppliers",
+      "inventory"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 18,
+    "id": "accounting",
+    "name": "Accounting & Finance",
+    "category": "finance",
+    "purpose": "Deliver accounting & finance as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "sales",
+      "procurement",
+      "payments"
+    ],
+    "outputs": [
+      "accounting module manifest",
+      "Finance dashboard page",
+      "Chart of accounts page",
+      "Journal entries page",
+      "Accounts receivable page",
+      "Accounts payable page",
+      "Bank reconciliation page",
+      "Financial statements page",
+      "/api/accounts API",
+      "/api/journals API",
+      "/api/ledger API",
+      "/api/bank-reconciliation API",
+      "/api/financial-reports API",
+      "accounting schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/accounting/module.json",
+      "apps/web/src/app/erp/accounting/**",
+      "apps/api/src/modules/accounting/**",
+      "packages/db/prisma/fragments/accounting.prisma",
+      "docs/modules/accounting/**",
+      "tests/accounting/**"
+    ],
+    "database_impact": "Adds tenant-scoped Account, Journal, JournalEntry, LedgerEntry, BankAccount, BankTransaction, FiscalPeriod models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Finance dashboard; Chart of accounts; Journal entries; Accounts receivable; Accounts payable; Bank reconciliation; Financial statements.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/accounts, /api/journals, /api/ledger, /api/bank-reconciliation, /api/financial-reports.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "sales",
+      "procurement",
+      "payments"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 19,
+    "id": "expenses",
+    "name": "Expense & Reimbursement Management",
+    "category": "finance",
+    "purpose": "Deliver expense & reimbursement management as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "accounting",
+      "access-control"
+    ],
+    "outputs": [
+      "expenses module manifest",
+      "Expenses page",
+      "New expense page",
+      "Receipt capture page",
+      "Reimbursements page",
+      "Expense approvals page",
+      "Expense reports page",
+      "/api/expenses API",
+      "/api/reimbursements API",
+      "/api/expense-approvals API",
+      "expenses schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/expenses/module.json",
+      "apps/web/src/app/erp/expenses/**",
+      "apps/api/src/modules/expenses/**",
+      "packages/db/prisma/fragments/expenses.prisma",
+      "docs/modules/expenses/**",
+      "tests/expenses/**"
+    ],
+    "database_impact": "Adds tenant-scoped Expense, ExpenseReceipt, ExpenseCategory, Reimbursement models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Expenses; New expense; Receipt capture; Reimbursements; Expense approvals; Expense reports.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/expenses, /api/reimbursements, /api/expense-approvals.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "accounting",
+      "access-control"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 20,
+    "id": "workforce",
+    "name": "Employees, Scheduling, Attendance & Time",
+    "category": "workforce",
+    "purpose": "Deliver employees, scheduling, attendance & time as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "access-control",
+      "locations"
+    ],
+    "outputs": [
+      "workforce module manifest",
+      "Employees page",
+      "Employee details page",
+      "Schedule board page",
+      "Clock in/out page",
+      "Timesheets page",
+      "Leave page",
+      "Attendance page",
+      "/api/employees API",
+      "/api/schedules API",
+      "/api/time-entries API",
+      "/api/leave API",
+      "workforce schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/workforce/module.json",
+      "apps/web/src/app/erp/workforce/**",
+      "apps/api/src/modules/workforce/**",
+      "packages/db/prisma/fragments/workforce.prisma",
+      "docs/modules/workforce/**",
+      "tests/workforce/**"
+    ],
+    "database_impact": "Adds tenant-scoped Employee, Shift, TimeEntry, LeaveRequest, AttendanceEvent models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Employees; Employee details; Schedule board; Clock in/out; Timesheets; Leave; Attendance.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/employees, /api/schedules, /api/time-entries, /api/leave.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "access-control",
+      "locations"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 21,
+    "id": "wms",
+    "name": "Warehouse Management System",
+    "category": "operations",
+    "purpose": "Deliver warehouse management system as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "inventory",
+      "locations",
+      "procurement",
+      "sales"
+    ],
+    "outputs": [
+      "wms module manifest",
+      "Receiving page",
+      "Put-away page",
+      "Bin map page",
+      "Pick list page",
+      "Packing page",
+      "Shipping page",
+      "Warehouse tasks page",
+      "/api/wms/receive API",
+      "/api/wms/putaway API",
+      "/api/wms/pick API",
+      "/api/wms/pack API",
+      "/api/shipments API",
+      "wms schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/wms/module.json",
+      "apps/web/src/app/erp/wms/**",
+      "apps/api/src/modules/wms/**",
+      "packages/db/prisma/fragments/wms.prisma",
+      "docs/modules/wms/**",
+      "tests/wms/**"
+    ],
+    "database_impact": "Adds tenant-scoped Bin, WarehouseTask, PickWave, PackJob, Shipment models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Receiving; Put-away; Bin map; Pick list; Packing; Shipping; Warehouse tasks.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/wms/receive, /api/wms/putaway, /api/wms/pick, /api/wms/pack, /api/shipments.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "inventory",
+      "locations",
+      "procurement",
+      "sales"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 22,
+    "id": "restaurant",
+    "name": "Restaurant Industry Pack",
+    "category": "industry-pack",
+    "purpose": "Deliver restaurant industry pack as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "pos",
+      "catalog",
+      "inventory"
+    ],
+    "outputs": [
+      "restaurant module manifest",
+      "Table map page",
+      "Kitchen display page",
+      "Menu modifiers page",
+      "Recipe / ingredients page",
+      "Dine-in order page",
+      "Takeout / delivery page",
+      "Reservations page",
+      "/api/restaurant/tables API",
+      "/api/kitchen/tickets API",
+      "/api/recipes API",
+      "/api/reservations API",
+      "restaurant schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/restaurant/module.json",
+      "apps/web/src/app/erp/restaurant/**",
+      "apps/api/src/modules/restaurant/**",
+      "packages/db/prisma/fragments/restaurant.prisma",
+      "docs/modules/restaurant/**",
+      "tests/restaurant/**"
+    ],
+    "database_impact": "Adds tenant-scoped DiningTable, KitchenTicket, MenuModifier, Recipe, Reservation models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Table map; Kitchen display; Menu modifiers; Recipe / ingredients; Dine-in order; Takeout / delivery; Reservations.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/restaurant/tables, /api/kitchen/tickets, /api/recipes, /api/reservations.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "pos",
+      "catalog",
+      "inventory"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 23,
+    "id": "grocery",
+    "name": "Grocery / Convenience Store Industry Pack",
+    "category": "industry-pack",
+    "purpose": "Deliver grocery / convenience store industry pack as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "pos",
+      "inventory",
+      "catalog-masters"
+    ],
+    "outputs": [
+      "grocery module manifest",
+      "PLU setup page",
+      "Weighted items page",
+      "Age verification rules page",
+      "Expiry watch page",
+      "Shelf label batch page",
+      "Vendor replenishment page",
+      "/api/grocery/plu API",
+      "/api/grocery/age-rules API",
+      "/api/grocery/replenishment API",
+      "grocery schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/grocery/module.json",
+      "apps/web/src/app/erp/grocery/**",
+      "apps/api/src/modules/grocery/**",
+      "packages/db/prisma/fragments/grocery.prisma",
+      "docs/modules/grocery/**",
+      "tests/grocery/**"
+    ],
+    "database_impact": "Adds tenant-scoped Plu, WeightedBarcodeRule, AgeRestriction, ShelfLabelBatch models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: PLU setup; Weighted items; Age verification rules; Expiry watch; Shelf label batch; Vendor replenishment.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/grocery/plu, /api/grocery/age-rules, /api/grocery/replenishment.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "pos",
+      "inventory",
+      "catalog-masters"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 24,
+    "id": "manufacturing",
+    "name": "Manufacturing / MRP Industry Pack",
+    "category": "industry-pack",
+    "purpose": "Deliver manufacturing / mrp industry pack as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "inventory",
+      "catalog",
+      "procurement"
+    ],
+    "outputs": [
+      "manufacturing module manifest",
+      "BOMs page",
+      "Work centers page",
+      "Routings page",
+      "Production orders page",
+      "Material planning page",
+      "Production reporting page",
+      "Scrap / rework page",
+      "/api/mrp/boms API",
+      "/api/mrp/work-centers API",
+      "/api/mrp/production-orders API",
+      "/api/mrp/plan API",
+      "manufacturing schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/manufacturing/module.json",
+      "apps/web/src/app/erp/manufacturing/**",
+      "apps/api/src/modules/manufacturing/**",
+      "packages/db/prisma/fragments/manufacturing.prisma",
+      "docs/modules/manufacturing/**",
+      "tests/manufacturing/**"
+    ],
+    "database_impact": "Adds tenant-scoped BillOfMaterial, BomLine, WorkCenter, Routing, ProductionOrder, MaterialRequirement, ProductionEvent models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: BOMs; Work centers; Routings; Production orders; Material planning; Production reporting; Scrap / rework.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/mrp/boms, /api/mrp/work-centers, /api/mrp/production-orders, /api/mrp/plan.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "inventory",
+      "catalog",
+      "procurement"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 25,
+    "id": "services",
+    "name": "Service Business / Work Order Pack",
+    "category": "industry-pack",
+    "purpose": "Deliver service business / work order pack as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "customers",
+      "sales",
+      "workforce"
+    ],
+    "outputs": [
+      "services module manifest",
+      "Appointments page",
+      "Work orders page",
+      "Technician board page",
+      "Estimate page",
+      "Service history page",
+      "Customer signature page",
+      "/api/appointments API",
+      "/api/work-orders API",
+      "/api/technician-board API",
+      "services schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/services/module.json",
+      "apps/web/src/app/erp/services/**",
+      "apps/api/src/modules/services/**",
+      "packages/db/prisma/fragments/services.prisma",
+      "docs/modules/services/**",
+      "tests/services/**"
+    ],
+    "database_impact": "Adds tenant-scoped Appointment, WorkOrder, WorkOrderLine, TechnicianAssignment, ServiceSignature models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Appointments; Work orders; Technician board; Estimate; Service history; Customer signature.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/appointments, /api/work-orders, /api/technician-board.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "customers",
+      "sales",
+      "workforce"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 26,
+    "id": "oms",
+    "name": "Omnichannel Order Management",
+    "category": "commerce",
+    "purpose": "Deliver omnichannel order management as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "sales",
+      "locations"
+    ],
+    "outputs": [
+      "oms module manifest",
+      "Order inbox page",
+      "Channel orders page",
+      "Routing rules page",
+      "Backorders page",
+      "Store pickup page",
+      "Order exceptions page",
+      "/api/oms/orders API",
+      "/api/oms/routing API",
+      "/api/oms/exceptions API",
+      "oms schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/oms/module.json",
+      "apps/web/src/app/erp/oms/**",
+      "apps/api/src/modules/oms/**",
+      "packages/db/prisma/fragments/oms.prisma",
+      "docs/modules/oms/**",
+      "tests/oms/**"
+    ],
+    "database_impact": "Adds tenant-scoped Channel, ChannelOrder, OrderRoutingRule, OrderException models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Order inbox; Channel orders; Routing rules; Backorders; Store pickup; Order exceptions.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/oms/orders, /api/oms/routing, /api/oms/exceptions.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "sales",
+      "locations"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 27,
+    "id": "ecommerce",
+    "name": "Ecommerce & Marketplace Integrations",
+    "category": "integration",
+    "purpose": "Deliver ecommerce & marketplace integrations as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "oms",
+      "catalog",
+      "inventory"
+    ],
+    "outputs": [
+      "ecommerce module manifest",
+      "Channels page",
+      "Connect store page",
+      "Product sync page",
+      "Inventory sync page",
+      "Order sync page",
+      "Integration logs page",
+      "/api/commerce/connections API",
+      "/api/commerce/sync API",
+      "/api/commerce/logs API",
+      "ecommerce schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/ecommerce/module.json",
+      "apps/web/src/app/erp/ecommerce/**",
+      "apps/api/src/modules/ecommerce/**",
+      "packages/db/prisma/fragments/ecommerce.prisma",
+      "docs/modules/ecommerce/**",
+      "tests/ecommerce/**"
+    ],
+    "database_impact": "Adds tenant-scoped CommerceConnection, SyncJob, ExternalProductMap, ExternalOrderMap models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Channels; Connect store; Product sync; Inventory sync; Order sync; Integration logs.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/commerce/connections, /api/commerce/sync, /api/commerce/logs.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "oms",
+      "catalog",
+      "inventory"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 28,
+    "id": "logistics",
+    "name": "Delivery, Dispatch & Logistics",
+    "category": "operations",
+    "purpose": "Deliver delivery, dispatch & logistics as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "sales",
+      "workforce"
+    ],
+    "outputs": [
+      "logistics module manifest",
+      "Deliveries page",
+      "Dispatch board page",
+      "Drivers page",
+      "Routes page",
+      "Delivery details page",
+      "Proof of delivery page",
+      "/api/deliveries API",
+      "/api/dispatch API",
+      "/api/routes API",
+      "/api/proof-of-delivery API",
+      "logistics schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/logistics/module.json",
+      "apps/web/src/app/erp/logistics/**",
+      "apps/api/src/modules/logistics/**",
+      "packages/db/prisma/fragments/logistics.prisma",
+      "docs/modules/logistics/**",
+      "tests/logistics/**"
+    ],
+    "database_impact": "Adds tenant-scoped Delivery, Driver, Route, RouteStop, ProofOfDelivery models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Deliveries; Dispatch board; Drivers; Routes; Delivery details; Proof of delivery.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/deliveries, /api/dispatch, /api/routes, /api/proof-of-delivery.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "sales",
+      "workforce"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 29,
+    "id": "assets",
+    "name": "Asset & Maintenance Management",
+    "category": "operations",
+    "purpose": "Deliver asset & maintenance management as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "accounting",
+      "workforce"
+    ],
+    "outputs": [
+      "assets module manifest",
+      "Assets page",
+      "Asset details page",
+      "Maintenance schedule page",
+      "Maintenance work order page",
+      "Warranty page",
+      "Depreciation link page",
+      "/api/assets API",
+      "/api/maintenance-plans API",
+      "/api/maintenance-work-orders API",
+      "assets schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/assets/module.json",
+      "apps/web/src/app/erp/assets/**",
+      "apps/api/src/modules/assets/**",
+      "packages/db/prisma/fragments/assets.prisma",
+      "docs/modules/assets/**",
+      "tests/assets/**"
+    ],
+    "database_impact": "Adds tenant-scoped Asset, MaintenancePlan, MaintenanceWorkOrder, Warranty models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Assets; Asset details; Maintenance schedule; Maintenance work order; Warranty; Depreciation link.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/assets, /api/maintenance-plans, /api/maintenance-work-orders.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "accounting",
+      "workforce"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 30,
+    "id": "quality",
+    "name": "Quality, Inspection, Recall & Corrective Action",
+    "category": "operations",
+    "purpose": "Deliver quality, inspection, recall & corrective action as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "inventory",
+      "suppliers",
+      "manufacturing"
+    ],
+    "outputs": [
+      "quality module manifest",
+      "Inspections page",
+      "Inspection template page",
+      "Failed inspections page",
+      "Corrective actions page",
+      "Lot holds page",
+      "Recall management page",
+      "/api/quality/inspections API",
+      "/api/quality/corrective-actions API",
+      "/api/quality/recalls API",
+      "quality schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/quality/module.json",
+      "apps/web/src/app/erp/quality/**",
+      "apps/api/src/modules/quality/**",
+      "packages/db/prisma/fragments/quality.prisma",
+      "docs/modules/quality/**",
+      "tests/quality/**"
+    ],
+    "database_impact": "Adds tenant-scoped Inspection, InspectionResult, CorrectiveAction, InventoryHold, Recall models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Inspections; Inspection template; Failed inspections; Corrective actions; Lot holds; Recall management.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/quality/inspections, /api/quality/corrective-actions, /api/quality/recalls.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "inventory",
+      "suppliers",
+      "manufacturing"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 31,
+    "id": "returns",
+    "name": "Returns, Exchanges, RMA & Warranty Claims",
+    "category": "commerce",
+    "purpose": "Deliver returns, exchanges, rma & warranty claims as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "sales",
+      "inventory",
+      "suppliers",
+      "payments"
+    ],
+    "outputs": [
+      "returns module manifest",
+      "Returns page",
+      "Create return page",
+      "RMA details page",
+      "Exchange page",
+      "Vendor return page",
+      "Warranty claim page",
+      "/api/returns API",
+      "/api/rma API",
+      "/api/vendor-returns API",
+      "/api/warranty-claims API",
+      "returns schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/returns/module.json",
+      "apps/web/src/app/erp/returns/**",
+      "apps/api/src/modules/returns/**",
+      "packages/db/prisma/fragments/returns.prisma",
+      "docs/modules/returns/**",
+      "tests/returns/**"
+    ],
+    "database_impact": "Adds tenant-scoped Return, ReturnLine, Rma, VendorReturn, WarrantyClaim models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Returns; Create return; RMA details; Exchange; Vendor return; Warranty claim.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/returns, /api/rma, /api/vendor-returns, /api/warranty-claims.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "sales",
+      "inventory",
+      "suppliers",
+      "payments"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 32,
+    "id": "notifications",
+    "name": "Notifications & Communication Hub",
+    "category": "platform",
+    "purpose": "Deliver notifications & communication hub as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "identity"
+    ],
+    "outputs": [
+      "notifications module manifest",
+      "Notification center page",
+      "Templates page",
+      "Rules page",
+      "Delivery history page",
+      "User preferences page",
+      "/api/notifications API",
+      "/api/notification-rules API",
+      "/api/notification-preferences API",
+      "notifications schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/notifications/module.json",
+      "apps/web/src/app/erp/notifications/**",
+      "apps/api/src/modules/notifications/**",
+      "packages/db/prisma/fragments/notifications.prisma",
+      "docs/modules/notifications/**",
+      "tests/notifications/**"
+    ],
+    "database_impact": "Adds tenant-scoped Notification, NotificationTemplate, NotificationRule, DeliveryAttempt models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Notification center; Templates; Rules; Delivery history; User preferences.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/notifications, /api/notification-rules, /api/notification-preferences.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "identity"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 33,
+    "id": "workflow",
+    "name": "Workflow, Approvals & Automation",
+    "category": "platform",
+    "purpose": "Deliver workflow, approvals & automation as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "access-control",
+      "notifications"
+    ],
+    "outputs": [
+      "workflow module manifest",
+      "Workflow list page",
+      "Workflow builder page",
+      "Approval inbox page",
+      "Automation history page",
+      "Rule tester page",
+      "/api/workflows API",
+      "/api/workflow-runs API",
+      "/api/approvals API",
+      "workflow schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/workflow/module.json",
+      "apps/web/src/app/erp/workflow/**",
+      "apps/api/src/modules/workflow/**",
+      "packages/db/prisma/fragments/workflow.prisma",
+      "docs/modules/workflow/**",
+      "tests/workflow/**"
+    ],
+    "database_impact": "Adds tenant-scoped Workflow, WorkflowStep, WorkflowRun, ApprovalRequest, ApprovalDecision models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Workflow list; Workflow builder; Approval inbox; Automation history; Rule tester.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/workflows, /api/workflow-runs, /api/approvals.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "access-control",
+      "notifications"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 34,
+    "id": "reporting",
+    "name": "Reporting, Analytics & BI",
+    "category": "analytics",
+    "purpose": "Deliver reporting, analytics & bi as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "foundation"
+    ],
+    "outputs": [
+      "reporting module manifest",
+      "Executive dashboard page",
+      "Sales reports page",
+      "Inventory reports page",
+      "Financial reports page",
+      "Custom report builder page",
+      "Export center page",
+      "/api/reports API",
+      "/api/dashboards API",
+      "/api/exports API",
+      "reporting schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/reporting/module.json",
+      "apps/web/src/app/erp/reporting/**",
+      "apps/api/src/modules/reporting/**",
+      "packages/db/prisma/fragments/reporting.prisma",
+      "docs/modules/reporting/**",
+      "tests/reporting/**"
+    ],
+    "database_impact": "Adds tenant-scoped ReportDefinition, Dashboard, DashboardWidget, ReportRun models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Executive dashboard; Sales reports; Inventory reports; Financial reports; Custom report builder; Export center.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/reports, /api/dashboards, /api/exports.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "foundation"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 35,
+    "id": "ai",
+    "name": "Inbuilt AI Assistant & Business Agents",
+    "category": "ai",
+    "purpose": "Deliver inbuilt ai assistant & business agents as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "workflow",
+      "reporting",
+      "access-control"
+    ],
+    "outputs": [
+      "ai module manifest",
+      "AI assistant page",
+      "AI action approval page",
+      "AI insights page",
+      "AI history page",
+      "AI settings page",
+      "/api/ai/chat API",
+      "/api/ai/actions API",
+      "/api/ai/insights API",
+      "ai schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/ai/module.json",
+      "apps/web/src/app/erp/ai/**",
+      "apps/api/src/modules/ai/**",
+      "packages/db/prisma/fragments/ai.prisma",
+      "docs/modules/ai/**",
+      "tests/ai/**"
+    ],
+    "database_impact": "Adds tenant-scoped AiConversation, AiMessage, AiAction, AiApproval, AiInsight models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: AI assistant; AI action approval; AI insights; AI history; AI settings.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/ai/chat, /api/ai/actions, /api/ai/insights.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "workflow",
+      "reporting",
+      "access-control"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 36,
+    "id": "i18n",
+    "name": "Languages, Currency, Locale & Globalization",
+    "category": "localization",
+    "purpose": "Deliver languages, currency, locale & globalization as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "company"
+    ],
+    "outputs": [
+      "i18n module manifest",
+      "Language settings page",
+      "Currency settings page",
+      "Locale settings page",
+      "Translation overrides page",
+      "Regional formats page",
+      "/api/locales API",
+      "/api/currencies API",
+      "/api/exchange-rates API",
+      "i18n schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/i18n/module.json",
+      "apps/web/src/app/erp/i18n/**",
+      "apps/api/src/modules/i18n/**",
+      "packages/db/prisma/fragments/i18n.prisma",
+      "docs/modules/i18n/**",
+      "tests/i18n/**"
+    ],
+    "database_impact": "Adds tenant-scoped Locale, Currency, ExchangeRate, TranslationOverride models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Language settings; Currency settings; Locale settings; Translation overrides; Regional formats.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/locales, /api/currencies, /api/exchange-rates.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "company"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 37,
+    "id": "saas-admin",
+    "name": "Tenant Subscription, Plans & SaaS Billing",
+    "category": "platform",
+    "purpose": "Deliver tenant subscription, plans & saas billing as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "foundation",
+      "payments"
+    ],
+    "outputs": [
+      "saas-admin module manifest",
+      "Subscription page",
+      "Plans page",
+      "Usage page",
+      "Invoices page",
+      "Module entitlements page",
+      "Tenant settings page",
+      "/api/saas/plans API",
+      "/api/saas/subscriptions API",
+      "/api/saas/usage API",
+      "saas-admin schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/saas-admin/module.json",
+      "apps/web/src/app/erp/saas-admin/**",
+      "apps/api/src/modules/saas-admin/**",
+      "packages/db/prisma/fragments/saas-admin.prisma",
+      "docs/modules/saas-admin/**",
+      "tests/saas-admin/**"
+    ],
+    "database_impact": "Adds tenant-scoped SubscriptionPlan, TenantSubscription, UsageRecord, ModuleEntitlement models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Subscription; Plans; Usage; Invoices; Module entitlements; Tenant settings.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/saas/plans, /api/saas/subscriptions, /api/saas/usage.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "foundation",
+      "payments"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 38,
+    "id": "support",
+    "name": "Helpdesk, Knowledge Base & Guided Onboarding",
+    "category": "support",
+    "purpose": "Deliver helpdesk, knowledge base & guided onboarding as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "identity",
+      "notifications"
+    ],
+    "outputs": [
+      "support module manifest",
+      "Support tickets page",
+      "Ticket details page",
+      "Knowledge base page",
+      "Onboarding checklist page",
+      "Diagnostic bundle page",
+      "/api/support/tickets API",
+      "/api/knowledge API",
+      "/api/onboarding API",
+      "support schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/support/module.json",
+      "apps/web/src/app/erp/support/**",
+      "apps/api/src/modules/support/**",
+      "packages/db/prisma/fragments/support.prisma",
+      "docs/modules/support/**",
+      "tests/support/**"
+    ],
+    "database_impact": "Adds tenant-scoped SupportTicket, SupportMessage, KnowledgeArticle, OnboardingTask models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Support tickets; Ticket details; Knowledge base; Onboarding checklist; Diagnostic bundle.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/support/tickets, /api/knowledge, /api/onboarding.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "identity",
+      "notifications"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 39,
+    "id": "integrations",
+    "name": "Integration Hub, API Keys & Webhooks",
+    "category": "integration",
+    "purpose": "Deliver integration hub, api keys & webhooks as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "identity",
+      "company"
+    ],
+    "outputs": [
+      "integrations module manifest",
+      "Integrations page",
+      "API keys page",
+      "Webhook endpoints page",
+      "Webhook history page",
+      "Integration logs page",
+      "/api/integrations API",
+      "/api/api-keys API",
+      "/api/webhooks API",
+      "integrations schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/integrations/module.json",
+      "apps/web/src/app/erp/integrations/**",
+      "apps/api/src/modules/integrations/**",
+      "packages/db/prisma/fragments/integrations.prisma",
+      "docs/modules/integrations/**",
+      "tests/integrations/**"
+    ],
+    "database_impact": "Adds tenant-scoped Integration, ApiKey, WebhookEndpoint, WebhookDelivery, IntegrationLog models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Integrations; API keys; Webhook endpoints; Webhook history; Integration logs.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/integrations, /api/api-keys, /api/webhooks.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "identity",
+      "company"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 40,
+    "id": "security",
+    "name": "Security, Audit, Data Retention & Compliance Controls",
+    "category": "security",
+    "purpose": "Deliver security, audit, data retention & compliance controls as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "identity",
+      "access-control"
+    ],
+    "outputs": [
+      "security module manifest",
+      "Audit log page",
+      "Security events page",
+      "Device sessions page",
+      "Data retention page",
+      "Backup status page",
+      "Access review page",
+      "/api/audit API",
+      "/api/security/events API",
+      "/api/security/devices API",
+      "/api/security/access-review API",
+      "security schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/security/module.json",
+      "apps/web/src/app/erp/security/**",
+      "apps/api/src/modules/security/**",
+      "packages/db/prisma/fragments/security.prisma",
+      "docs/modules/security/**",
+      "tests/security/**"
+    ],
+    "database_impact": "Adds tenant-scoped AuditLog, SecurityEvent, DeviceTrust, RetentionPolicy, AccessReview models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Audit log; Security events; Device sessions; Data retention; Backup status; Access review.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/audit, /api/security/events, /api/security/devices, /api/security/access-review.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "identity",
+      "access-control"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  },
+  {
+    "sequence": 41,
+    "id": "founder-console",
+    "name": "Founder Platform Console",
+    "category": "platform",
+    "purpose": "Deliver founder platform console as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "saas-admin",
+      "security"
+    ],
+    "outputs": [
+      "founder-console module manifest",
+      "Tenant directory page",
+      "Tenant health page",
+      "Feature flags page",
+      "Module control page",
+      "Platform usage page",
+      "Security events page",
+      "Support access approvals page",
+      "/api/platform/tenants API",
+      "/api/platform/features API",
+      "/api/platform/health API",
+      "/api/platform/support-access API",
+      "founder-console schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/founder-console/module.json",
+      "apps/web/src/app/erp/founder-console/**",
+      "apps/api/src/modules/founder-console/**",
+      "packages/db/prisma/fragments/founder-console.prisma",
+      "docs/modules/founder-console/**",
+      "tests/founder-console/**"
+    ],
+    "database_impact": "Adds tenant-scoped FeatureFlag, TenantHealthSnapshot, SupportAccessGrant, PlatformEvent models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: Tenant directory; Tenant health; Feature flags; Module control; Platform usage; Security events; Support access approvals.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/platform/tenants, /api/platform/features, /api/platform/health, /api/platform/support-access.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "saas-admin",
+      "security"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "future"
+  },
+  {
+    "sequence": 42,
+    "id": "release",
+    "name": "Final Integration, QA, Build & Release",
+    "category": "release",
+    "purpose": "Deliver final integration, qa, build & release as an independently verifiable, tenant-scoped RPOS capability.",
+    "prerequisites": [
+      "foundation",
+      "identity",
+      "company",
+      "locations",
+      "access-control",
+      "catalog",
+      "catalog-masters",
+      "inventory",
+      "pricing",
+      "tax",
+      "register",
+      "pos",
+      "customers",
+      "sales",
+      "payments",
+      "documents",
+      "suppliers",
+      "procurement",
+      "accounting",
+      "expenses",
+      "workforce",
+      "wms",
+      "restaurant",
+      "grocery",
+      "manufacturing",
+      "services",
+      "oms",
+      "ecommerce",
+      "logistics",
+      "assets",
+      "quality",
+      "returns",
+      "notifications",
+      "workflow",
+      "reporting",
+      "ai",
+      "i18n",
+      "saas-admin",
+      "founder-console",
+      "support",
+      "integrations",
+      "security"
+    ],
+    "outputs": [
+      "release module manifest",
+      "System health page",
+      "Module verification page",
+      "Release checklist page",
+      "Migration status page",
+      "Deployment status page",
+      "/api/system/modules API",
+      "/api/system/release API",
+      "/api/system/migrations API",
+      "release schema fragment",
+      "module documentation and tests"
+    ],
+    "owned_paths": [
+      "modules/release/module.json",
+      "apps/web/src/app/erp/release/**",
+      "apps/api/src/modules/release/**",
+      "packages/db/prisma/fragments/release.prisma",
+      "docs/modules/release/**",
+      "tests/release/**"
+    ],
+    "database_impact": "Adds tenant-scoped ReleaseRecord, MigrationRecord, BuildRecord models with relations, indexes, constraints, timestamps, and migration.",
+    "frontend_impact": "Adds: System health; Module verification; Release checklist; Migration status; Deployment status.",
+    "backend_impact": "Adds authenticated services and endpoints for /api/system/modules, /api/system/release, /api/system/migrations.",
+    "security_impact": "Derive tenant identity server-side; enforce least-privilege permissions; validate input; audit sensitive mutations; deny cross-tenant access.",
+    "integration_points": [
+      "foundation",
+      "identity",
+      "company",
+      "locations",
+      "access-control",
+      "catalog",
+      "catalog-masters",
+      "inventory",
+      "pricing",
+      "tax",
+      "register",
+      "pos",
+      "customers",
+      "sales",
+      "payments",
+      "documents",
+      "suppliers",
+      "procurement",
+      "accounting",
+      "expenses",
+      "workforce",
+      "wms",
+      "restaurant",
+      "grocery",
+      "manufacturing",
+      "services",
+      "oms",
+      "ecommerce",
+      "logistics",
+      "assets",
+      "quality",
+      "returns",
+      "notifications",
+      "workflow",
+      "reporting",
+      "ai",
+      "i18n",
+      "saas-admin",
+      "founder-console",
+      "support",
+      "integrations",
+      "security"
+    ],
+    "completion_criteria": [
+      "All listed pages and APIs exist and are functional",
+      "Schema composition and migration validation pass",
+      "Authorization and tenant-isolation denial tests pass",
+      "Unit, integration, lint, typecheck, and build gates pass",
+      "Manifest and durable project state are updated"
+    ],
+    "release_scope": "initial"
+  }
+]

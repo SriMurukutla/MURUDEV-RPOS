@@ -1,0 +1,28 @@
+{
+  "slug": "register",
+  "displayName": "POS Registers, Cash Drawer & Shifts",
+  "version": "0.1.0",
+  "status": "complete",
+  "frontendRoutes": [
+    "/erp/register"
+  ],
+  "apiRoutes": [
+    "/api/shifts"
+  ],
+  "prismaFragments": [
+    "packages/db/prisma/fragments/register.prisma"
+  ],
+  "permissions": [
+    "register.manage"
+  ],
+  "tests": [
+    "tests/domain.test.ts",
+    "tests/e2e/sale.test.ts"
+  ],
+  "dependencies": [
+    "locations",
+    "access-control"
+  ],
+  "lastVerified": "2026-08-11",
+  "notes": "Runtime schema is enforced by src/lib/db.ts; fragment documents module ownership."
+}

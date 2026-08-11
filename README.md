@@ -1,0 +1,35 @@
+# RPOS 0.1.0
+
+RPOS is a tenant-isolated retail operations and point-of-sale vertical slice. It includes the approved modules 000–011: foundation, secure sessions, organization/location scope, RBAC, catalog masters, inventory ledger, integer pricing/tax, registers/shifts, and idempotent POS checkout.
+
+## Run locally
+
+Requirements: Node.js 22+ and npm 10+.
+
+```bash
+cp .env.example .env
+npm install
+npm run dev
+```
+
+Open http://localhost:3000 and sign in with `admin@rpos.local` / `RposDemo!2026`. Local data is created at `data/rpos.db`. Set a strong `SESSION_SECRET` for any shared deployment; never commit `.env`.
+
+## Verify
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run test:e2e
+npm run build
+```
+
+Or run all checks with `npm run check`. Production preview: `npm run build && npm start`.
+
+## Architecture and limits
+
+Next.js supplies the accessible responsive UI and route handlers. SQLite/libSQL is the local relational store. Every business query uses tenant scope derived from an HTTP-only revocable session. Money uses integer minor units. Checkout uses a tenant-unique idempotency key, an atomic transaction, unique stock-ledger constraints, and append-oriented audit events.
+
+RPOS 0.1.0 records a clearly identified non-provider tender and renders a basic receipt. It does not process real funds, provide fiscal certification, offer offline operation, or include deferred modules 012–042. The demo credentials are seed data, not a secret or production account. Independent human review remains required before release.
+
+For module details see `docs/modules/`; recovery state is in `docs/CURRENT_PROJECT_STATE.md` and `docs/RESUME_PROMPT.md`.

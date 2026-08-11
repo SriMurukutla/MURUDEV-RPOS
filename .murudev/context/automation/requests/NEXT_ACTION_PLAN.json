@@ -1,0 +1,10 @@
+{
+  "type": "GENERATE_NEXT_ACTION_PLAN",
+  "project": "RPOS",
+  "created": "2026-08-11T20:08:46.839508+00:00",
+  "status": "NEXT_PLAN_READY_FOR_REVIEW",
+  "autoProcess": true,
+  "nextAction": "HUMAN_BATCH_APPROVAL",
+  "updated": "2026-08-11T20:11:25.143954+00:00",
+  "moduleCount": 1
+}

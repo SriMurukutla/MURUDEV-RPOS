@@ -1,0 +1,134 @@
+schema_version: 1
+release:
+  product: RPOS
+  proposed_version: 0.1.0
+  status: proposed
+  human_approval_required: true
+build:
+  - id: BUILD-001
+    criterion: Repository-declared clean build succeeds from the lockfile in an isolated test environment.
+    required: true
+  - id: BUILD-002
+    criterion: Generated module registry and composed Prisma schema are deterministic and contain only enabled release modules.
+    required: true
+  - id: BUILD-003
+    criterion: Database schema and approved forward migrations validate against empty and upgrade fixtures.
+    required: true
+tests:
+  - id: TEST-001
+    criterion: Typecheck, lint, unit, API, integration, end-to-end, and smoke suites pass with no hidden failures.
+    required: true
+  - id: TEST-002
+    criterion: Tenant-isolation and permission-denial tests pass for every included module.
+    required: true
+  - id: TEST-003
+    criterion: Retried sale requests do not duplicate sale, tender, audit, or stock-ledger effects.
+    required: true
+  - id: TEST-004
+    criterion: Backup and restore rehearsal recovers an accepted fixture without data-integrity errors.
+    required: true
+security:
+  - id: SEC-001
+    criterion: Authentication, MFA path, session rotation or renewal, revocation, logout, and rate limiting pass security tests.
+    required: true
+  - id: SEC-002
+    criterion: Server derives and enforces tenant, company, and location scope; browser identifiers cannot bypass scope.
+    required: true
+  - id: SEC-003
+    criterion: Secret scan, dependency vulnerability review, and static security checks have no unresolved critical or high release blocker.
+    required: true
+  - id: SEC-004
+    criterion: Audit and application logs exclude credentials, session secrets, and sensitive payment data.
+    required: true
+quality:
+  - id: QUAL-001
+    criterion: All included pages provide applicable loading, empty, success, validation, denied, and failure states.
+    required: true
+  - id: QUAL-002
+    criterion: Critical inventory and money calculations use deterministic precision, concurrency controls, and documented invariants.
+    required: true
+  - id: QUAL-003
+    criterion: No deferred or incomplete route is presented as enabled functionality.
+    required: true
+  - id: QUAL-004
+    criterion: Accessibility baseline and approved browser/device smoke matrix pass.
+    required: true
+required_features:
+  - id: FEATURE-000
+    module: "foundation"
+    criterion: "Platform Foundation & Recovery System is complete, integrated, documented, and passes its module Definition of Done."
+    required: true
+  - id: FEATURE-001
+    module: "identity"
+    criterion: "Authentication, Login & Session Security is complete, integrated, documented, and passes its module Definition of Done."
+    required: true
+  - id: FEATURE-002
+    module: "company"
+    criterion: "Company & Legal Entity Management is complete, integrated, documented, and passes its module Definition of Done."
+    required: true
+  - id: FEATURE-003
+    module: "locations"
+    criterion: "Stores, Branches, Warehouses & Business Units is complete, integrated, documented, and passes its module Definition of Done."
+    required: true
+  - id: FEATURE-004
+    module: "access-control"
+    criterion: "Users, Employees, Roles & Permissions is complete, integrated, documented, and passes its module Definition of Done."
+    required: true
+  - id: FEATURE-005
+    module: "catalog"
+    criterion: "Product, Goods & Services Master is complete, integrated, documented, and passes its module Definition of Done."
+    required: true
+  - id: FEATURE-006
+    module: "catalog-masters"
+    criterion: "Categories, Brands, UOM, SKU & Barcode is complete, integrated, documented, and passes its module Definition of Done."
+    required: true
+  - id: FEATURE-007
+    module: "inventory"
+    criterion: "Inventory & Stock Ledger is complete, integrated, documented, and passes its module Definition of Done."
+    required: true
+  - id: FEATURE-008
+    module: "pricing"
+    criterion: "Pricing, Discounts, Promotions & Loyalty is complete, integrated, documented, and passes its module Definition of Done."
+    required: true
+  - id: FEATURE-009
+    module: "tax"
+    criterion: "Worldwide Tax Configuration & Calculation Adapter is complete, integrated, documented, and passes its module Definition of Done."
+    required: true
+  - id: FEATURE-010
+    module: "register"
+    criterion: "POS Registers, Cash Drawer & Shifts is complete, integrated, documented, and passes its module Definition of Done."
+    required: true
+  - id: FEATURE-011
+    module: "pos"
+    criterion: "Point of Sale is complete, integrated, documented, and passes its module Definition of Done."
+    required: true
+  - id: FEATURE-E2E-SALE
+    module: pos
+    criterion: Authorized end-to-end sale applies price and tax, records a tender stub, decrements stock exactly once, emits audit records, and produces a basic receipt representation.
+    required: true
+documentation:
+  - id: DOC-001
+    criterion: Architecture, setup, environment template, data model, API contracts, permissions, audit events, operations, backup/restore, and troubleshooting documentation are current.
+    required: true
+  - id: DOC-002
+    criterion: CURRENT_PROJECT_STATE and RESUME_PROMPT are regenerated and match manifests and Git state.
+    required: true
+  - id: DOC-003
+    criterion: Release notes explicitly identify tender and receipt limitations and all deferred capabilities.
+    required: true
+release_readiness:
+  - id: READY-001
+    criterion: Modules 000 through 011 satisfy all completion criteria and manifests report complete.
+    required: true
+  - id: READY-002
+    criterion: Release evidence is retained and independently reviewed; no implementing agent approves its own work.
+    required: true
+  - id: READY-003
+    criterion: All human decisions marked release-blocking are resolved or explicitly accepted by the accountable human.
+    required: true
+  - id: READY-004
+    criterion: Health checks, observability, backup/restore, deployment configuration, and safe rollback or roll-forward procedure are validated for the approved target environment.
+    required: true
+  - id: READY-005
+    criterion: Independent human release approval is recorded.
+    required: true

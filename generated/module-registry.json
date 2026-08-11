@@ -1,0 +1,334 @@
+{
+  "generatedAt": "deterministic",
+  "modules": [
+    {
+      "slug": "access-control",
+      "displayName": "Users, Employees, Roles & Permissions",
+      "version": "0.1.0",
+      "status": "complete",
+      "frontendRoutes": [
+        "/erp/team"
+      ],
+      "apiRoutes": [
+        "/api/admin/users"
+      ],
+      "prismaFragments": [
+        "packages/db/prisma/fragments/access-control.prisma"
+      ],
+      "permissions": [
+        "admin.manage"
+      ],
+      "tests": [
+        "tests/domain.test.ts",
+        "tests/e2e/sale.test.ts"
+      ],
+      "dependencies": [
+        "identity",
+        "company"
+      ],
+      "lastVerified": "2026-08-11",
+      "notes": "Runtime schema is enforced by src/lib/db.ts; fragment documents module ownership."
+    },
+    {
+      "slug": "catalog",
+      "displayName": "Product, Goods & Services Master",
+      "version": "0.1.0",
+      "status": "complete",
+      "frontendRoutes": [
+        "/erp/catalog"
+      ],
+      "apiRoutes": [
+        "/api/items"
+      ],
+      "prismaFragments": [
+        "packages/db/prisma/fragments/catalog.prisma"
+      ],
+      "permissions": [
+        "catalog.manage"
+      ],
+      "tests": [
+        "tests/domain.test.ts",
+        "tests/e2e/sale.test.ts"
+      ],
+      "dependencies": [
+        "company"
+      ],
+      "lastVerified": "2026-08-11",
+      "notes": "Runtime schema is enforced by src/lib/db.ts; fragment documents module ownership."
+    },
+    {
+      "slug": "catalog-masters",
+      "displayName": "Categories, Brands, UOM, SKU & Barcode",
+      "version": "0.1.0",
+      "status": "complete",
+      "frontendRoutes": [
+        "/erp/catalog"
+      ],
+      "apiRoutes": [
+        "/api/admin/categories"
+      ],
+      "prismaFragments": [
+        "packages/db/prisma/fragments/catalog-masters.prisma"
+      ],
+      "permissions": [
+        "catalog.manage"
+      ],
+      "tests": [
+        "tests/domain.test.ts",
+        "tests/e2e/sale.test.ts"
+      ],
+      "dependencies": [
+        "catalog"
+      ],
+      "lastVerified": "2026-08-11",
+      "notes": "Runtime schema is enforced by src/lib/db.ts; fragment documents module ownership."
+    },
+    {
+      "slug": "company",
+      "displayName": "Company & Legal Entity Management",
+      "version": "0.1.0",
+      "status": "complete",
+      "frontendRoutes": [
+        "/erp/organization"
+      ],
+      "apiRoutes": [
+        "/api/admin/companies"
+      ],
+      "prismaFragments": [
+        "packages/db/prisma/fragments/company.prisma"
+      ],
+      "permissions": [
+        "admin.manage"
+      ],
+      "tests": [
+        "tests/domain.test.ts",
+        "tests/e2e/sale.test.ts"
+      ],
+      "dependencies": [
+        "foundation",
+        "identity"
+      ],
+      "lastVerified": "2026-08-11",
+      "notes": "Runtime schema is enforced by src/lib/db.ts; fragment documents module ownership."
+    },
+    {
+      "slug": "foundation",
+      "displayName": "Platform Foundation & Recovery System",
+      "version": "0.1.0",
+      "status": "complete",
+      "frontendRoutes": [
+        "/erp"
+      ],
+      "apiRoutes": [
+        "/api/health",
+        "/api/system-info"
+      ],
+      "prismaFragments": [
+        "packages/db/prisma/fragments/foundation.prisma"
+      ],
+      "permissions": [
+        "admin.manage"
+      ],
+      "tests": [
+        "tests/domain.test.ts",
+        "tests/e2e/sale.test.ts"
+      ],
+      "dependencies": [],
+      "lastVerified": "2026-08-11",
+      "notes": "Runtime schema is enforced by src/lib/db.ts; fragment documents module ownership."
+    },
+    {
+      "slug": "identity",
+      "displayName": "Authentication, Login & Session Security",
+      "version": "0.1.0",
+      "status": "complete",
+      "frontendRoutes": [
+        "/login"
+      ],
+      "apiRoutes": [
+        "/api/auth/login",
+        "/api/auth/logout",
+        "/api/auth/sessions"
+      ],
+      "prismaFragments": [
+        "packages/db/prisma/fragments/identity.prisma"
+      ],
+      "permissions": [
+        "admin.manage"
+      ],
+      "tests": [
+        "tests/domain.test.ts",
+        "tests/e2e/sale.test.ts"
+      ],
+      "dependencies": [
+        "foundation"
+      ],
+      "lastVerified": "2026-08-11",
+      "notes": "Runtime schema is enforced by src/lib/db.ts; fragment documents module ownership."
+    },
+    {
+      "slug": "inventory",
+      "displayName": "Inventory & Stock Ledger",
+      "version": "0.1.0",
+      "status": "complete",
+      "frontendRoutes": [
+        "/erp/inventory"
+      ],
+      "apiRoutes": [
+        "/api/admin/inventory"
+      ],
+      "prismaFragments": [
+        "packages/db/prisma/fragments/inventory.prisma"
+      ],
+      "permissions": [
+        "inventory.manage"
+      ],
+      "tests": [
+        "tests/domain.test.ts",
+        "tests/e2e/sale.test.ts"
+      ],
+      "dependencies": [
+        "catalog-masters",
+        "locations"
+      ],
+      "lastVerified": "2026-08-11",
+      "notes": "Runtime schema is enforced by src/lib/db.ts; fragment documents module ownership."
+    },
+    {
+      "slug": "locations",
+      "displayName": "Stores, Branches, Warehouses & Business Units",
+      "version": "0.1.0",
+      "status": "complete",
+      "frontendRoutes": [
+        "/erp/organization"
+      ],
+      "apiRoutes": [
+        "/api/admin/locations"
+      ],
+      "prismaFragments": [
+        "packages/db/prisma/fragments/locations.prisma"
+      ],
+      "permissions": [
+        "admin.manage"
+      ],
+      "tests": [
+        "tests/domain.test.ts",
+        "tests/e2e/sale.test.ts"
+      ],
+      "dependencies": [
+        "company"
+      ],
+      "lastVerified": "2026-08-11",
+      "notes": "Runtime schema is enforced by src/lib/db.ts; fragment documents module ownership."
+    },
+    {
+      "slug": "pos",
+      "displayName": "Point of Sale",
+      "version": "0.1.0",
+      "status": "complete",
+      "frontendRoutes": [
+        "/erp/pos"
+      ],
+      "apiRoutes": [
+        "/api/checkout"
+      ],
+      "prismaFragments": [
+        "packages/db/prisma/fragments/pos.prisma"
+      ],
+      "permissions": [
+        "pos.sell"
+      ],
+      "tests": [
+        "tests/domain.test.ts",
+        "tests/e2e/sale.test.ts"
+      ],
+      "dependencies": [
+        "inventory",
+        "pricing",
+        "tax",
+        "register"
+      ],
+      "lastVerified": "2026-08-11",
+      "notes": "Runtime schema is enforced by src/lib/db.ts; fragment documents module ownership."
+    },
+    {
+      "slug": "pricing",
+      "displayName": "Pricing, Discounts, Promotions & Loyalty",
+      "version": "0.1.0",
+      "status": "complete",
+      "frontendRoutes": [
+        "/erp/catalog"
+      ],
+      "apiRoutes": [],
+      "prismaFragments": [
+        "packages/db/prisma/fragments/pricing.prisma"
+      ],
+      "permissions": [
+        "catalog.manage"
+      ],
+      "tests": [
+        "tests/domain.test.ts",
+        "tests/e2e/sale.test.ts"
+      ],
+      "dependencies": [
+        "catalog"
+      ],
+      "lastVerified": "2026-08-11",
+      "notes": "Runtime schema is enforced by src/lib/db.ts; fragment documents module ownership."
+    },
+    {
+      "slug": "register",
+      "displayName": "POS Registers, Cash Drawer & Shifts",
+      "version": "0.1.0",
+      "status": "complete",
+      "frontendRoutes": [
+        "/erp/register"
+      ],
+      "apiRoutes": [
+        "/api/shifts"
+      ],
+      "prismaFragments": [
+        "packages/db/prisma/fragments/register.prisma"
+      ],
+      "permissions": [
+        "register.manage"
+      ],
+      "tests": [
+        "tests/domain.test.ts",
+        "tests/e2e/sale.test.ts"
+      ],
+      "dependencies": [
+        "locations",
+        "access-control"
+      ],
+      "lastVerified": "2026-08-11",
+      "notes": "Runtime schema is enforced by src/lib/db.ts; fragment documents module ownership."
+    },
+    {
+      "slug": "tax",
+      "displayName": "Worldwide Tax Configuration & Calculation Adapter",
+      "version": "0.1.0",
+      "status": "complete",
+      "frontendRoutes": [
+        "/erp/catalog"
+      ],
+      "apiRoutes": [],
+      "prismaFragments": [
+        "packages/db/prisma/fragments/tax.prisma"
+      ],
+      "permissions": [
+        "catalog.manage"
+      ],
+      "tests": [
+        "tests/domain.test.ts",
+        "tests/e2e/sale.test.ts"
+      ],
+      "dependencies": [
+        "pricing",
+        "company"
+      ],
+      "lastVerified": "2026-08-11",
+      "notes": "Runtime schema is enforced by src/lib/db.ts; fragment documents module ownership."
+    }
+  ]
+}
