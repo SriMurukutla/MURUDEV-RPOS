@@ -1,5 +1,8 @@
 node_modules
 .next
+.next-browser-test
+test-results
+playwright-report
 data/*.db*
 .env
 !.env.example

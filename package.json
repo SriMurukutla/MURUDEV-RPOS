@@ -10,7 +10,8 @@
     "lint": "node tools/lint.mjs",
     "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
     "test": "node --test --experimental-strip-types tests/*.test.ts",
-    "test:e2e": "node --test --experimental-strip-types tests/e2e/*.test.ts",
+    "test:e2e": "node --test --experimental-strip-types tests/e2e/*.test.ts && playwright test",
+    "test:e2e:browser": "playwright test",
     "check": "npm run typecheck && npm run lint && npm test && npm run test:e2e && npm run build"
   },
   "dependencies": {
@@ -23,6 +24,7 @@
     "zod": "4.4.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.55.0",
     "@types/node": "26.2.0",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.4",
