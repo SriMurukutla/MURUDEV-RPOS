@@ -2,13 +2,13 @@
 import type {OperatingScope} from "@/lib/auth";
 import type {SessionUser} from "@/lib/domain";
 import type {FeatureKey} from "@/lib/features";
-import {BarChart3,Boxes,Building2,Landmark,LayoutDashboard,LogOut,Menu,MessageCircle,PackageSearch,RotateCcw,Settings,ShieldCheck,ShoppingCart,Store,Truck,Users,X} from "lucide-react";
+import {BarChart3,Boxes,Building2,FileStack,Landmark,LayoutDashboard,LogOut,Menu,MessageCircle,PackageSearch,RotateCcw,Settings,ShieldCheck,ShoppingCart,Store,Truck,Users,X} from "lucide-react";
 import Link from "next/link";
 import {usePathname,useRouter} from "next/navigation";
 import {useState} from "react";
 
-const featureByPath:Record<string,FeatureKey>={"/erp/pos":"pos","/erp/register":"pos","/erp/returns":"returns","/erp/orders":"orders","/erp/catalog":"catalog","/erp/inventory":"inventory","/erp/procurement":"procurement","/erp/accounting":"accounting","/erp/customers":"customers","/erp/reports":"reports"};
-const nav=[{href:"/erp",label:"Overview",icon:LayoutDashboard},{href:"/erp/pos",label:"Point of sale",icon:ShoppingCart},{href:"/erp/returns",label:"Returns & refunds",icon:RotateCcw},{href:"/erp/orders",label:"Order requests",icon:MessageCircle},{href:"/erp/catalog",label:"Catalog",icon:PackageSearch},{href:"/erp/inventory",label:"Inventory",icon:Boxes},{href:"/erp/procurement",label:"Procurement",icon:Truck},{href:"/erp/accounting",label:"Accounting",icon:Landmark},{href:"/erp/register",label:"Registers",icon:Store},{href:"/erp/organization",label:"Organization",icon:Building2},{href:"/erp/team",label:"Team & access",icon:Users},{href:"/erp/audit",label:"Audit trail",icon:ShieldCheck},{href:"/erp/reports",label:"Reports",icon:BarChart3}];
+const featureByPath:Record<string,FeatureKey>={"/erp/pos":"pos","/erp/register":"pos","/erp/returns":"returns","/erp/orders":"orders","/erp/catalog":"catalog","/erp/inventory":"inventory","/erp/procurement":"procurement","/erp/accounting":"accounting","/erp/customers":"customers","/erp/reports":"reports","/erp/office":"office"};
+const nav=[{href:"/erp",label:"Overview",icon:LayoutDashboard},{href:"/erp/pos",label:"Point of sale",icon:ShoppingCart},{href:"/erp/returns",label:"Returns & refunds",icon:RotateCcw},{href:"/erp/orders",label:"Order requests",icon:MessageCircle},{href:"/erp/catalog",label:"Catalog",icon:PackageSearch},{href:"/erp/inventory",label:"Inventory",icon:Boxes},{href:"/erp/procurement",label:"Procurement",icon:Truck},{href:"/erp/accounting",label:"Accounting",icon:Landmark},{href:"/erp/register",label:"Registers",icon:Store},{href:"/erp/office",label:"Office workspace",icon:FileStack},{href:"/erp/organization",label:"Organization",icon:Building2},{href:"/erp/team",label:"Team & access",icon:Users},{href:"/erp/audit",label:"Audit trail",icon:ShieldCheck},{href:"/erp/reports",label:"Reports",icon:BarChart3}];
 
 export function AppShell({user,scopes,enabledFeatures,subscriptionStatus,children}:{user:SessionUser;scopes:OperatingScope[];enabledFeatures:FeatureKey[];subscriptionStatus:string;children:React.ReactNode}){
   const path=usePathname(),router=useRouter(),[open,setOpen]=useState(false),[switching,setSwitching]=useState(false),current=scopes.find(x=>x.locationId===user.locationId),visibleNav=nav.filter(item=>!featureByPath[item.href]||enabledFeatures.includes(featureByPath[item.href]));

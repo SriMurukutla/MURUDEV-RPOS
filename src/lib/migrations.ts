@@ -1,6 +1,6 @@
 import type {Client} from "./db.ts";
 
-export const LATEST_SCHEMA_VERSION=20;
+export const LATEST_SCHEMA_VERSION=21;
 
 type Migration={version:number;name:string;statements:string[]};
 
@@ -119,6 +119,10 @@ const migrations:Migration[]=[
   {version:20,name:"user-lifecycle-timestamps",statements:[
     "ALTER TABLE users ADD COLUMN created_at TEXT",
     "UPDATE users SET created_at=datetime('now') WHERE created_at IS NULL"
+  ]},
+  {version:21,name:"native-office-documents",statements:[
+    "CREATE TABLE office_documents(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,location_id TEXT NOT NULL,type TEXT NOT NULL CHECK(type IN ('document','spreadsheet','presentation')),title TEXT NOT NULL,content TEXT NOT NULL,version INTEGER NOT NULL DEFAULT 1 CHECK(version>0),created_by TEXT NOT NULL,updated_by TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,FOREIGN KEY(tenant_id) REFERENCES tenants(id),FOREIGN KEY(location_id) REFERENCES locations(id))",
+    "CREATE INDEX office_documents_workspace ON office_documents(tenant_id,location_id,type,updated_at)"
   ]}
 ];
 
@@ -151,6 +155,7 @@ export async function migrate(client:Client){
     if(has("table","tenant_subscriptions")&&has("table","tenant_features")&&has("index","tenant_features_enabled"))legacyVersions.push(18);
     if(columns("users").has("is_platform_admin"))legacyVersions.push(19);
     if(columns("users").has("created_at"))legacyVersions.push(20);
+    if(has("table","office_documents")&&has("index","office_documents_workspace"))legacyVersions.push(21);
     const baseline=client.raw.transaction(()=>{for(const version of legacyVersions){const migration=migrations.find(item=>item.version===version)!;client.raw.prepare("INSERT INTO schema_migrations VALUES(?,?,?)").run(version,migration.name,new Date().toISOString());}});
     baseline();
   }

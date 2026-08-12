@@ -12,6 +12,7 @@ export const FEATURE_CATALOG=[
   {key:"accounting",label:"Accounting",description:"Operational journals and finance views",path:"/erp/accounting"},
   {key:"customers",label:"Customers",description:"Customer profiles and sales history",path:"/erp/customers"},
   {key:"reports",label:"Reports",description:"Location-scoped operational reporting",path:"/erp/reports"},
+  {key:"office",label:"Office workspace",description:"Native documents, spreadsheets, and presentations",path:"/erp/office"},
 ] as const;
 export type FeatureKey=(typeof FEATURE_CATALOG)[number]["key"];
 export type TenantAccessSummary=Awaited<ReturnType<typeof tenantAccess>> & {tenantId:string;tenantName:string};
