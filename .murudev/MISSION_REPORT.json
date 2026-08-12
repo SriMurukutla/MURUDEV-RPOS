@@ -1,15 +1,11 @@
 {
-  "summary":"Implemented a practical drag-and-drop POS workflow: in-stock product cards can be dragged into the current sale while retaining click/touch controls, with clear drop feedback, stock-capped quantities, responsive styling, and a Playwright regression test for the real cashier workflow.",
-  "current_product_assessment":"RPOS has a strong tenant-scoped POS/ERP vertical slice with CRM, procurement, accounting, inventory, cash shifts, tax, tender recording, and receipts. The requested interaction is now present, but the broader mission still needs supplier communications, barcode/label printing, real payment-provider adapters, configurable tax administration, and industry-specific workflows.",
-  "next_action":"Build barcode and label generation with printable templates and a tenant-scoped print queue, because it connects the existing catalog, inventory, receiving, and POS workflows without requiring external credentials.",
+  "summary":"Implemented managed tenant-scoped tax profile selection for catalog items. Added a forward database migration with Standard and Tax Exempt profiles, migrated existing items, made the server resolve tax rates from active profiles instead of trusting arbitrary browser percentages, updated the catalog UI to require a tax treatment selection and display its name, extended migration and security-oriented catalog tests, documented tax behavior and preserved compatibility for explicit item inserts.",
+  "current_product_assessment":"RPOS is a runnable and increasingly practical ERP/POS vertical slice with interactive login, drag-and-drop POS, payment recording, cash drawer shifts, CRM, procurement, accounting, inventory controls, and now managed tax selection. Core unit/API/integration coverage and the production build pass. The browser suite is currently impeded by an environment file-descriptor exhaustion loop in the Next.js development watcher, so this cycle is not a final release candidate.",
+  "next_action":"Add tenant-admin tax profile management and assignment editing, including effective dates and jurisdiction metadata, then harden the browser-test web server to avoid development-watcher EMFILE failures and rerun the complete quality gate.",
   "completion_claim":false,
   "requires_owner":false,
   "blockers":[],
   "assets_needed":[],
-  "tests_run":[
-    "npm run typecheck (passed)",
-    "npm run lint (passed)",
-    "npx playwright test --config=playwright.murudev.config.ts tests/browser/pos-drag-drop.spec.ts (environment blocked: EMFILE watcher exhaustion repeatedly deleted the Next test build directory before the browser ran)"
-  ],
+  "tests_run":["npm run typecheck (passed)","npm run lint (passed within quality gate)","npm test (47/47 passed)","node --test --experimental-strip-types tests/e2e/*.test.ts (6/6 passed)","npm run build (passed)","npm run check (unit and API stages passed; browser stage could not start because the Next.js watcher exhausted open file descriptors and repeatedly restarted)"],
   "confidence":0.9
 }
