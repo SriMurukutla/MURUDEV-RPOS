@@ -1206,6 +1206,12 @@ p {
 .po-line-number { align-self: center; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #e5f1ed; color: var(--green); font-weight: 800; }
 .po-line .icon-button { height: 42px; }
 .po-line .icon-button svg { width: 17px; }
+.replenishment-alert { display:flex; align-items:center; gap:14px; padding:16px 20px; margin-bottom:16px; border-left:4px solid #d49017; }
+.replenishment-alert > svg { color:#b16b00; width:25px; }
+.replenishment-alert p { color:var(--muted); margin-top:3px; }
+.inventory-table .stock-low { background:#fff9eb; }
+.inventory-table .stock-low > strong { color:#a85f00; }
+.inventory-table .stock-low > strong small { display:block; color:#a85f00; text-transform:uppercase; font-size:9px; letter-spacing:.06em; }
 @media (max-width: 760px) {
   .po-line { grid-template-columns: 28px 1fr 36px; }
   .po-line label { grid-column: 2; }

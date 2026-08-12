@@ -1,6 +1,6 @@
 import type {Client} from "./db.ts";
 
-export const LATEST_SCHEMA_VERSION=7;
+export const LATEST_SCHEMA_VERSION=8;
 
 type Migration={version:number;name:string;statements:string[]};
 
@@ -54,6 +54,11 @@ const migrations:Migration[]=[
   {version:7,name:"cash-drawer-movements",statements:[
     "CREATE TABLE cash_drawer_movements(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,shift_id TEXT NOT NULL,user_id TEXT NOT NULL,type TEXT NOT NULL CHECK(type IN ('pay_in','pay_out')),amount_cents INTEGER NOT NULL CHECK(amount_cents>0),reason TEXT NOT NULL,created_at TEXT NOT NULL)",
     "CREATE INDEX cash_drawer_movements_shift ON cash_drawer_movements(tenant_id,shift_id,created_at)"
+  ]},
+  {version:8,name:"inventory-replenishment-policies",statements:[
+    "ALTER TABLE inventory ADD COLUMN reorder_point INTEGER NOT NULL DEFAULT 0 CHECK(reorder_point>=0)",
+    "ALTER TABLE inventory ADD COLUMN reorder_quantity INTEGER NOT NULL DEFAULT 0 CHECK(reorder_quantity>=0)",
+    "CREATE INDEX inventory_replenishment_queue ON inventory(tenant_id,location_id,reorder_point,on_hand)"
   ]}
 ];
 
@@ -73,6 +78,7 @@ export async function migrate(client:Client){
     if(has("table","tax_profiles")&&columns("items").has("tax_profile_id"))legacyVersions.push(5);
     if(has("index","tenders_tenant_sale")&&has("index","tenders_tenant_shift"))legacyVersions.push(6);
     if(has("table","cash_drawer_movements")&&has("index","cash_drawer_movements_shift"))legacyVersions.push(7);
+    if(columns("inventory").has("reorder_point")&&columns("inventory").has("reorder_quantity")&&has("index","inventory_replenishment_queue"))legacyVersions.push(8);
     const baseline=client.raw.transaction(()=>{for(const version of legacyVersions){const migration=migrations.find(item=>item.version===version)!;client.raw.prepare("INSERT INTO schema_migrations VALUES(?,?,?)").run(version,migration.name,new Date().toISOString());}});
     baseline();
   }
