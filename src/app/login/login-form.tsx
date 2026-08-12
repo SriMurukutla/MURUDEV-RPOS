@@ -1,2 +1,61 @@
-"use client";import {useState} from "react";import {useRouter} from "next/navigation";import {ArrowLeft,ArrowRight,Eye,EyeOff,KeyRound,LockKeyhole,Mail} from "lucide-react";
-export function LoginForm(){const [show,setShow]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState(""),[challenge,setChallenge]=useState("");const router=useRouter();async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setBusy(true);setError("");const f=new FormData(e.currentTarget),body=challenge?{challengeToken:challenge,code:f.get("code")}:{email:f.get("email"),password:f.get("password")};try{const r=await fetch("/api/auth/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)}),j=await r.json();if(!r.ok){setError(j.error.message);return;}if(j.mfaRequired){setChallenge(j.challengeToken);return;}router.push("/erp");router.refresh();}catch{setError("Unable to reach RPOS. Check your connection and try again.");}finally{setBusy(false);}}if(challenge)return <form onSubmit={submit} className="login-form"><div><span className="eyebrow">SECURITY CHECK</span><h3>Verify it’s you</h3><p className="muted">Enter the six-digit code from your authenticator, or one unused recovery code.</p></div><label>Authentication code<div className="input-wrap"><KeyRound/><input name="code" autoComplete="one-time-code" placeholder="000000" autoFocus required/></div></label>{error&&<div role="alert" className="error">{error}</div>}<button className="primary wide" disabled={busy}>{busy?"Verifying…":"Verify and sign in"}<ArrowRight/></button><button type="button" className="text-button" onClick={()=>{setChallenge("");setError("")}}><ArrowLeft/> Back to password</button></form>;return <form onSubmit={submit} className="login-form"><label>Email address<div className="input-wrap"><Mail/><input name="email" type="email" autoComplete="email" defaultValue="admin@rpos.local" required/></div></label><label>Password<div className="input-wrap"><LockKeyhole/><input name="password" type={show?"text":"password"} autoComplete="current-password" defaultValue="RposDemo!2026" required/><button type="button" className="icon-button" onClick={()=>setShow(!show)} aria-label={show?"Hide password":"Show password"}>{show?<EyeOff/>:<Eye/>}</button></div></label>{error&&<div role="alert" className="error">{error}</div>}<button className="primary wide" disabled={busy}>{busy?"Signing in…":"Sign in"}<ArrowRight/></button><button type="button" className="text-button">Forgot password?</button></form>}
+"use client";
+
+import { ArrowLeft, ArrowRight, Eye, EyeOff, KeyRound, LockKeyhole, Mail } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+
+type LoginResponse = { error?: { message?: string }; mfaRequired?: boolean; challengeToken?: string };
+
+async function readLoginResponse(response: Response): Promise<LoginResponse> {
+  if (!(response.headers.get("content-type") ?? "").includes("application/json")) return {};
+  return (await response.json().catch(() => ({}))) as LoginResponse;
+}
+
+export function LoginForm() {
+  const [show, setShow] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [challenge, setChallenge] = useState("");
+  const router = useRouter();
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy) return;
+    setBusy(true);
+    setError("");
+    const form = new FormData(event.currentTarget);
+    const body = challenge
+      ? { challengeToken: challenge, code: form.get("code") }
+      : { email: form.get("email"), password: form.get("password") };
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const result = await readLoginResponse(response);
+      if (!response.ok) {
+        setError(result.error?.message ?? "Sign-in failed. Please try again.");
+        return;
+      }
+      if (result.mfaRequired) {
+        if (!result.challengeToken) {
+          setError("The security challenge could not be started. Please try again.");
+          return;
+        }
+        setChallenge(result.challengeToken);
+        return;
+      }
+      router.replace("/erp");
+      router.refresh();
+    } catch {
+      setError("Unable to reach RPOS. Check your connection and try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (challenge) return <form onSubmit={submit} className="login-form" aria-busy={busy}><div><span className="eyebrow">SECURITY CHECK</span><h3>Verify it’s you</h3><p className="muted">Enter the six-digit code from your authenticator, or one unused recovery code.</p></div><label>Authentication code<div className="input-wrap"><KeyRound/><input name="code" autoComplete="one-time-code" inputMode="numeric" placeholder="000000" autoFocus required disabled={busy}/></div></label>{error&&<div role="alert" className="error">{error}</div>}<button type="submit" className="primary wide" disabled={busy}>{busy?"Verifying…":"Verify and sign in"}<ArrowRight/></button><button type="button" className="text-button" disabled={busy} onClick={()=>{setChallenge("");setError("")}}><ArrowLeft/> Back to password</button></form>;
+
+  return <form onSubmit={submit} className="login-form" aria-busy={busy}><label>Email address<div className="input-wrap"><Mail/><input name="email" type="email" autoComplete="email" defaultValue="admin@rpos.local" required disabled={busy}/></div></label><label>Password<div className="input-wrap"><LockKeyhole/><input name="password" type={show?"text":"password"} autoComplete="current-password" defaultValue="RposDemo!2026" required disabled={busy}/><button type="button" className="icon-button" onClick={()=>setShow(!show)} aria-label={show?"Hide password":"Show password"} disabled={busy}>{show?<EyeOff/>:<Eye/>}</button></div></label>{error&&<div role="alert" className="error">{error}</div>}<button type="submit" className="primary wide" disabled={busy}>{busy?"Signing in…":"Sign in"}<ArrowRight/></button></form>;
+}

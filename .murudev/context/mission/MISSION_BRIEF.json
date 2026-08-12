@@ -1,12 +1,12 @@
 {
   "project_id": "RPOS",
   "display_name": "RPOS Global ERP",
-  "vision": "make this fully real world adaptable erp system with all the features i want you to search web to get the available resources and pick the best way to build it it should also have everything built in that are requred for a business from a to z",
+  "vision": "lets update to the final candidate in 15 cycles",
   "target": "",
   "constraints": "",
-  "allow_web_research": true,
-  "allow_ai_assets": true,
-  "created": "2026-08-11T21:33:52.957016+00:00",
+  "allow_web_research": false,
+  "allow_ai_assets": false,
+  "created": "2026-08-12T01:51:22.678084+00:00",
   "mode": "autonomous-self-planning",
   "owner_approval_policy": "No approval for normal implementation; stop only for destructive/high-risk blockers."
 }
