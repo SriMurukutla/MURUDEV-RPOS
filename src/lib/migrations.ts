@@ -1,6 +1,6 @@
 import type {Client} from "./db.ts";
 
-export const LATEST_SCHEMA_VERSION=19;
+export const LATEST_SCHEMA_VERSION=20;
 
 type Migration={version:number;name:string;statements:string[]};
 
@@ -115,6 +115,10 @@ const migrations:Migration[]=[
   {version:19,name:"platform-administrator-boundary",statements:[
     "ALTER TABLE users ADD COLUMN is_platform_admin INTEGER NOT NULL DEFAULT 0 CHECK(is_platform_admin IN (0,1))",
     "UPDATE users SET is_platform_admin=1 WHERE id='user-admin' AND email='admin@rpos.local'"
+  ]},
+  {version:20,name:"user-lifecycle-timestamps",statements:[
+    "ALTER TABLE users ADD COLUMN created_at TEXT",
+    "UPDATE users SET created_at=datetime('now') WHERE created_at IS NULL"
   ]}
 ];
 
@@ -146,6 +150,7 @@ export async function migrate(client:Client){
     if(has("index","goods_receipts_purchase_order"))legacyVersions.push(17);
     if(has("table","tenant_subscriptions")&&has("table","tenant_features")&&has("index","tenant_features_enabled"))legacyVersions.push(18);
     if(columns("users").has("is_platform_admin"))legacyVersions.push(19);
+    if(columns("users").has("created_at"))legacyVersions.push(20);
     const baseline=client.raw.transaction(()=>{for(const version of legacyVersions){const migration=migrations.find(item=>item.version===version)!;client.raw.prepare("INSERT INTO schema_migrations VALUES(?,?,?)").run(version,migration.name,new Date().toISOString());}});
     baseline();
   }

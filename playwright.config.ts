@@ -1,16 +1,7 @@
 import { defineConfig } from "@playwright/test";
-import { existsSync } from "node:fs";
 
 const port = 31877;
 const managedBrowser = process.env.PLAYWRIGHT_EXECUTABLE_PATH;
-const systemBrowserCandidates = process.platform === "darwin"
-  ? [
-      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-      "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
-      "/Applications/Chromium.app/Contents/MacOS/Chromium",
-    ]
-  : [];
-const executablePath = managedBrowser ?? systemBrowserCandidates.find(existsSync);
 
 export default defineConfig({
   testDir: "./tests/browser",
@@ -21,7 +12,10 @@ export default defineConfig({
   use: {
     baseURL: `http://127.0.0.1:${port}`,
     trace: "retain-on-failure",
-    launchOptions: executablePath ? { executablePath } : undefined,
+    // Playwright's bundled browser is version-matched to the test runner.
+    // A managed executable remains supported, but an arbitrary system Chrome
+    // can be incompatible with Playwright and abort before creating a page.
+    launchOptions: managedBrowser ? { executablePath: managedBrowser } : undefined,
   },
   webServer: {
     command: `npm run build && HOSTNAME=127.0.0.1 PORT=${port} node .next-browser-test/standalone/server.js`,

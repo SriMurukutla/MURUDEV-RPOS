@@ -3,9 +3,9 @@ import baseConfig from "./playwright.config";
 
 // Keep mission validation production-like. Running `next dev` here creates a
 // large filesystem watcher and shares mutable compiler output with the test
-// runner, which can exhaust file descriptors and make the browser suite delete
-// the directory that the server is actively using. The base configuration
-// builds into an isolated dist directory and serves the standalone artifact.
+// runner, which can exhaust file descriptors. Build into the isolated dist
+// directory supplied by the base config, then use Next's supported standalone
+// production server.
 const inheritedWebServer = Array.isArray(baseConfig.webServer)
   ? {}
   : (baseConfig.webServer ?? {});

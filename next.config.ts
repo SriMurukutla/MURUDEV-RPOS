@@ -12,6 +12,12 @@ const previewOrigins=(process.env.RPOS_DEV_ORIGINS ?? "127.0.0.1,192.168.1.93")
   .filter(Boolean);
 const config: NextConfig = {
   output: "standalone",
+  // Next 16's standalone server imports this internal module at runtime, but
+  // its output trace can omit it. Keep the complete logger module in the
+  // deployable artifact so the generated server can always boot.
+  outputFileTracingIncludes: {
+    "/*": ["node_modules/next/dist/build/output/**/*"],
+  },
   distDir: process.env.RPOS_NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   // The managed preview is bound to 0.0.0.0 and is opened through loopback or
