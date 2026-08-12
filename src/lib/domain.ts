@@ -3,7 +3,7 @@ export type SessionUser = {id:string; tenantId:string; name:string; email:string
 export type CartLine = {itemId:string; quantity:number};
 export type TenderMethod = "cash"|"card_manual"|"other";
 export type PaymentEntry = {method:TenderMethod;amountCents:number;reference?:string|null;connectorId?:string|null};
-export type CheckoutInput = {idempotencyKey:string; lines:CartLine[]; payments:PaymentEntry[]; customerId?:string|null};
+export type CheckoutInput = {idempotencyKey:string; lines:CartLine[]; payments:PaymentEntry[]; customerId?:string|null; salesOrderId?:string|null};
 export type Receipt = {saleId:string; receiptNumber:string; createdAt:string; subtotalCents:number; taxCents:number; totalCents:number;tenderedCents:number;changeCents:number;payments:Array<{method:TenderMethod;amountCents:number;reference:string|null}>; customer:{id:string;name:string;customerNumber:string}|null; lines:Array<{name:string;sku:string;quantity:number;unitPriceCents:number;taxCents:number;totalCents:number}>};
 
 export const money = (cents:number, currency="USD") => new Intl.NumberFormat("en-US", {style:"currency",currency}).format(cents/100);

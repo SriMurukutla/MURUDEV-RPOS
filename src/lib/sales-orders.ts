@@ -11,6 +11,13 @@ export async function listSalesOrders(user:SessionUser){
     WHERE o.tenant_id=? AND o.location_id=? GROUP BY o.id ORDER BY o.created_at DESC`,args:[user.tenantId,user.locationId]})).rows;
 }
 
+export async function getSalesOrderForCheckout(user:SessionUser,id:string){
+  const c=await db(),order=(await c.execute({sql:"SELECT id,order_number,status,customer_id FROM sales_orders WHERE id=? AND tenant_id=? AND location_id=?",args:[id,user.tenantId,user.locationId]})).rows[0];
+  if(!order||order.status!=="confirmed")return null;
+  const lines=(await c.execute({sql:"SELECT item_id itemId,quantity FROM sales_order_lines WHERE tenant_id=? AND sales_order_id=? ORDER BY id",args:[user.tenantId,id]})).rows.map(line=>({itemId:String(line.itemId),quantity:Number(line.quantity)}));
+  return {id:String(order.id),orderNumber:String(order.order_number),customerId:order.customer_id?String(order.customer_id):null,lines};
+}
+
 export async function createSalesOrder(user:SessionUser,input:{orderRequestId:string;customerId?:string|null;note?:string;lines:SalesOrderLineInput[]}){
   const c=await db(),request=(await c.execute({sql:"SELECT id,status,customer_id FROM order_requests WHERE id=? AND tenant_id=? AND location_id=?",args:[input.orderRequestId,user.tenantId,user.locationId]})).rows[0];
   if(!request)throw Object.assign(new Error("Order request was not found"),{status:404});

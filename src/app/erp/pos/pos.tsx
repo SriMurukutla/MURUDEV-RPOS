@@ -40,25 +40,28 @@ type Customer = {
   email: string | null;
 };
 type Connector = {id:string;name:string;provider:string;mode:string};
+type OrderPreset={id:string;orderNumber:string;customerId:string|null;lines:Array<{itemId:string;quantity:number}>}|null;
 export function POS({
   initialItems,
   initialCustomers,
   initialConnectors,
   hasShift: initialShift,
+  initialOrder,
 }: {
   initialItems: Item[];
   initialCustomers: Customer[];
   initialConnectors: Connector[];
   hasShift: boolean;
+  initialOrder: OrderPreset;
 }) {
   const [query, setQuery] = useState(""),
     [category, setCategory] = useState("All"),
-    [cart, setCart] = useState<Record<string, number>>({}),
+    [cart, setCart] = useState<Record<string, number>>(()=>Object.fromEntries(initialOrder?.lines.map(line=>[line.itemId,line.quantity])??[])),
     [hasShift, setHasShift] = useState(initialShift),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [receipt, setReceipt] = useState<Receipt | null>(null),
-    [customerId, setCustomerId] = useState(""),
+    [customerId, setCustomerId] = useState(initialOrder?.customerId??""),
     [paymentOpen, setPaymentOpen] = useState(false),
     [tenderMethod, setTenderMethod] = useState<TenderMethod>("cash"),
     [tendered, setTendered] = useState(""),
@@ -134,6 +137,7 @@ export function POS({
       lines: lines.map((l) => ({ itemId: l.item.id, quantity: l.q })),
       payments,
       customerId: customerId || null,
+      salesOrderId: initialOrder?.id ?? null,
     });
     if (pending.current?.fingerprint !== fingerprint)
       pending.current = { fingerprint, idempotencyKey: crypto.randomUUID() };
@@ -247,6 +251,7 @@ export function POS({
             ● {hasShift ? "Shift open" : "Shift closed"}
           </div>
         </header>
+        {initialOrder&&<div className="notice success">Fulfilling confirmed order <b>{initialOrder.orderNumber}</b>. Checkout validates its exact products and customer before recording payment.</div>}
         <div className="search-large">
           <Search />
           <input

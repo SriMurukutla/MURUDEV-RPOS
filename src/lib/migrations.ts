@@ -1,6 +1,6 @@
 import type {Client} from "./db.ts";
 
-export const LATEST_SCHEMA_VERSION=13;
+export const LATEST_SCHEMA_VERSION=14;
 
 type Migration={version:number;name:string;statements:string[]};
 
@@ -82,6 +82,10 @@ const migrations:Migration[]=[
     "CREATE TABLE purchase_order_deliveries(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,location_id TEXT NOT NULL,purchase_order_id TEXT NOT NULL,channel TEXT NOT NULL CHECK(channel IN ('email','whatsapp','telegram')),destination TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'queued' CHECK(status IN ('queued','sent','acknowledged','failed')),message TEXT NOT NULL,external_reference TEXT,failure_reason TEXT,created_by TEXT NOT NULL,created_at TEXT NOT NULL,sent_at TEXT,acknowledged_at TEXT,updated_at TEXT NOT NULL,FOREIGN KEY(purchase_order_id) REFERENCES purchase_orders(id))",
     "CREATE UNIQUE INDEX purchase_order_active_delivery ON purchase_order_deliveries(tenant_id,purchase_order_id,channel) WHERE status IN ('queued','sent','acknowledged')",
     "CREATE INDEX purchase_order_delivery_outbox ON purchase_order_deliveries(tenant_id,location_id,status,created_at)"
+  ]},
+  {version:14,name:"sales-order-fulfillment",statements:[
+    "ALTER TABLE sales ADD COLUMN sales_order_id TEXT",
+    "CREATE UNIQUE INDEX sales_order_sale ON sales(tenant_id,sales_order_id) WHERE sales_order_id IS NOT NULL"
   ]}
 ];
 
@@ -107,6 +111,7 @@ export async function migrate(client:Client){
     if(has("table","payment_connectors")&&has("index","payment_connectors_scope"))legacyVersions.push(11);
     if(has("table","sales_orders")&&has("table","sales_order_lines")&&has("index","sales_orders_queue"))legacyVersions.push(12);
     if(has("table","purchase_order_deliveries")&&has("index","purchase_order_active_delivery")&&has("index","purchase_order_delivery_outbox"))legacyVersions.push(13);
+    if(columns("sales").has("sales_order_id")&&has("index","sales_order_sale"))legacyVersions.push(14);
     const baseline=client.raw.transaction(()=>{for(const version of legacyVersions){const migration=migrations.find(item=>item.version===version)!;client.raw.prepare("INSERT INTO schema_migrations VALUES(?,?,?)").run(version,migration.name,new Date().toISOString());}});
     baseline();
   }
