@@ -1,0 +1,4 @@
+import test from "node:test";import assert from "node:assert/strict";import {cellPosition,columnName,evaluateCell} from "../src/lib/spreadsheet.ts";
+test("spreadsheet addresses columns beyond Z",()=>{assert.equal(columnName(0),"A");assert.equal(columnName(26),"AA");assert.deepEqual(cellPosition("AA12"),{row:11,column:26})});
+test("spreadsheet calculates references, arithmetic, and aggregates",()=>{const cells=[["Price","Qty","Total"],[12.5,2,"=A2*B2"],[5,3,"=A3*B3"],["Grand total","","=SUM(C2:C3)"],["Average","","=AVERAGE(C2:C3)"]];assert.equal(evaluateCell(cells,1,2),25);assert.equal(evaluateCell(cells,3,2),40);assert.equal(evaluateCell(cells,4,2),20)});
+test("spreadsheet rejects unsafe and circular expressions",()=>{assert.equal(evaluateCell([["=globalThis"]],0,0),"#ERROR!");assert.equal(evaluateCell([["=B1","=A1"]],0,0),"#CYCLE!")});
