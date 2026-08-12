@@ -4,7 +4,7 @@ import {mkdtemp,rm} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {db,resetForTests} from "../src/lib/db.ts";
-import {checkout,closeShift,openShift} from "../src/lib/operations.ts";
+import {checkout,closeShift,openShift,recordDrawerMovement} from "../src/lib/operations.ts";
 import type {SessionUser} from "../src/lib/domain.ts";
 
 const user:SessionUser={id:"user-admin",tenantId:"tenant-demo",name:"Avery",email:"admin@rpos.local",role:"Administrator",permissions:["register.manage","pos.sell"],companyId:"company-main",locationId:"location-downtown"};
@@ -42,5 +42,18 @@ test("cash reconciliation counts sale total rather than cash handed over",async(
     const closed=await closeShift(user,10_622);
     assert.equal(closed.salesCents,622);
     assert.equal(closed.varianceCents,0);
+  }finally{await resetForTests();await rm(dir,{recursive:true,force:true});}
+});
+
+test("paid-in and paid-out drawer movements are audited and included in reconciliation",async()=>{
+  const dir=await mkdtemp(join(tmpdir(),"rpos-drawer-movement-"));process.env.DATABASE_URL=`file:${join(dir,"test.db")}`;await resetForTests();
+  try{
+    await openShift(user,10_000);
+    await recordDrawerMovement(user,"pay_in",2_000,"Additional change float");
+    await recordDrawerMovement(user,"pay_out",750,"Petty cash supplies");
+    const closed=await closeShift(user,11_250);
+    assert.equal(closed.movementCents,1_250);assert.equal(closed.expectedCents,11_250);assert.equal(closed.varianceCents,0);
+    const c=await db();assert.equal(Number((await c.execute("SELECT count(*) n FROM cash_drawer_movements")).rows[0].n),2);
+    assert.deepEqual((await c.execute("SELECT action FROM audit_events WHERE action LIKE 'drawer.%' ORDER BY created_at")).rows.map(row=>row.action),["drawer.pay_in","drawer.pay_out"]);
   }finally{await resetForTests();await rm(dir,{recursive:true,force:true});}
 });

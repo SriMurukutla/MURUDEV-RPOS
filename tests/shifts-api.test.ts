@@ -21,5 +21,6 @@ test("register snapshot is location scoped and exposes the signed-in user's acti
     assert.equal(snapshot.registers.length,1);
     assert.equal(snapshot.registers[0].id,"register-front");
     assert.equal(snapshot.activeShift?.opening_cents,12_500);
+    assert.deepEqual(snapshot.movements,[]);
   }finally{await resetForTests();await rm(dir,{recursive:true,force:true});}
 });
