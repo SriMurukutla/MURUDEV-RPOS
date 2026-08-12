@@ -1325,6 +1325,17 @@ p {
   align-items: start;
 }
 .tax-settings-card { margin-bottom: 20px; padding: 22px; }
+.integration-create { display: flex; align-items: end; gap: 12px; margin-bottom: 16px; }
+.integration-create label { flex: 1; }
+.credential-reveal { display: flex; align-items: flex-start; gap: 12px; padding: 14px; margin-bottom: 16px; border: 1px solid #a9d5c0; border-radius: 12px; background: #effaf4; }
+.credential-reveal > span { display: grid; flex: 1; gap: 4px; min-width: 0; }
+.credential-reveal code { overflow-wrap: anywhere; }
+.integration-list { display: grid; border-top: 1px solid var(--line); }
+.integration-list > div:not(.empty) { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.integration-list span:first-child { display: grid; gap: 3px; }
+.integration-list small, .integration-help { color: var(--muted); }
+.integration-help { display: block; margin-top: 14px; }
+@media (max-width: 720px) { .integration-create { align-items: stretch; flex-direction: column; } .integration-list > div:not(.empty) { grid-template-columns: 1fr auto; } .integration-list button { grid-column: 1 / -1; } .credential-reveal { flex-wrap: wrap; } }
 .tax-settings-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
 .tax-settings-head h2 { margin: 0 0 4px; }
 .tax-settings-head p { margin: 0; color: var(--muted); }

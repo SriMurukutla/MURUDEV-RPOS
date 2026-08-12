@@ -1,6 +1,6 @@
 import type {Client} from "./db.ts";
 
-export const LATEST_SCHEMA_VERSION=9;
+export const LATEST_SCHEMA_VERSION=10;
 
 type Migration={version:number;name:string;statements:string[]};
 
@@ -64,6 +64,10 @@ const migrations:Migration[]=[
     "CREATE TABLE order_requests(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,location_id TEXT NOT NULL,customer_id TEXT,channel TEXT NOT NULL CHECK(channel IN ('manual','email','whatsapp','telegram')),external_reference TEXT,contact_name TEXT NOT NULL,contact_value TEXT,request_text TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'new' CHECK(status IN ('new','reviewing','accepted','declined')),assigned_to TEXT,created_by TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL)",
     "CREATE UNIQUE INDEX order_requests_external_dedupe ON order_requests(tenant_id,channel,external_reference) WHERE external_reference IS NOT NULL",
     "CREATE INDEX order_requests_queue ON order_requests(tenant_id,location_id,status,created_at)"
+  ]},
+  {version:10,name:"order-request-integration-credentials",statements:[
+    "CREATE TABLE integration_credentials(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,location_id TEXT NOT NULL,name TEXT NOT NULL,token_hash TEXT NOT NULL UNIQUE,created_by TEXT NOT NULL,created_at TEXT NOT NULL,last_used_at TEXT,revoked_at TEXT,UNIQUE(tenant_id,location_id,name))",
+    "CREATE INDEX integration_credentials_scope ON integration_credentials(tenant_id,location_id,revoked_at)"
   ]}
 ];
 
@@ -85,6 +89,7 @@ export async function migrate(client:Client){
     if(has("table","cash_drawer_movements")&&has("index","cash_drawer_movements_shift"))legacyVersions.push(7);
     if(columns("inventory").has("reorder_point")&&columns("inventory").has("reorder_quantity")&&has("index","inventory_replenishment_queue"))legacyVersions.push(8);
     if(has("table","order_requests")&&has("index","order_requests_external_dedupe")&&has("index","order_requests_queue"))legacyVersions.push(9);
+    if(has("table","integration_credentials")&&has("index","integration_credentials_scope"))legacyVersions.push(10);
     const baseline=client.raw.transaction(()=>{for(const version of legacyVersions){const migration=migrations.find(item=>item.version===version)!;client.raw.prepare("INSERT INTO schema_migrations VALUES(?,?,?)").run(version,migration.name,new Date().toISOString());}});
     baseline();
   }

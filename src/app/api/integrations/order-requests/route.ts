@@ -1,0 +1,5 @@
+import {ingestOrderRequest} from "@/lib/integrations";
+import {z} from "zod";
+const optional=z.string().trim().max(254).transform(value=>value||null);
+const body=z.object({channel:z.enum(["email","whatsapp","telegram"]),externalReference:z.string().trim().min(1).max(254),contactName:z.string().trim().min(2).max(120),contactValue:optional.optional(),requestText:z.string().trim().min(3).max(2000)}).strict();
+export async function POST(request:Request){try{const authorization=request.headers.get("authorization")??"",token=authorization.startsWith("Bearer ")?authorization.slice(7):"",input=body.parse(await request.json());return Response.json({data:await ingestOrderRequest(token,input)},{status:201,headers:{"Cache-Control":"no-store"}});}catch(error){const value=error as Error&{status?:number},status=error instanceof z.ZodError?400:value.status??500;return Response.json({error:{code:status===401?"UNAUTHENTICATED":status===409?"DUPLICATE_REQUEST":"INGESTION_ERROR",message:status>=500?"Order request ingestion failed":error instanceof z.ZodError?error.issues[0]?.message:value.message}},{status,headers:{"Cache-Control":"no-store"}})}}
