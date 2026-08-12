@@ -26,6 +26,10 @@ npm run build
 
 Or run all checks with `npm run check`. Production preview: `npm run build && npm start`.
 
+The browser suite uses Playwright's bundled Chromium by default. On a workstation
+that provides a managed browser instead, set `PLAYWRIGHT_EXECUTABLE_PATH` to its
+executable before running `npm run test:e2e:browser`.
+
 ## Architecture and limits
 
 Next.js supplies the accessible responsive UI and route handlers. SQLite/libSQL is the local relational store. Every business query uses tenant scope derived from an HTTP-only revocable session. Money uses integer minor units. Checkout uses a tenant-unique idempotency key, an atomic transaction, unique stock-ledger constraints, and append-oriented audit events.
