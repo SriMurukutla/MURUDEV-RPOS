@@ -1,6 +1,6 @@
 import type {Client} from "./db.ts";
 
-export const LATEST_SCHEMA_VERSION=10;
+export const LATEST_SCHEMA_VERSION=11;
 
 type Migration={version:number;name:string;statements:string[]};
 
@@ -68,6 +68,10 @@ const migrations:Migration[]=[
   {version:10,name:"order-request-integration-credentials",statements:[
     "CREATE TABLE integration_credentials(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,location_id TEXT NOT NULL,name TEXT NOT NULL,token_hash TEXT NOT NULL UNIQUE,created_by TEXT NOT NULL,created_at TEXT NOT NULL,last_used_at TEXT,revoked_at TEXT,UNIQUE(tenant_id,location_id,name))",
     "CREATE INDEX integration_credentials_scope ON integration_credentials(tenant_id,location_id,revoked_at)"
+  ]},
+  {version:11,name:"payment-connectors",statements:[
+    "CREATE TABLE payment_connectors(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,location_id TEXT NOT NULL,name TEXT NOT NULL,provider TEXT NOT NULL CHECK(provider IN ('stripe_terminal','square','adyen','other')),mode TEXT NOT NULL CHECK(mode IN ('test','live')),external_account_ref TEXT,active INTEGER NOT NULL DEFAULT 1,created_by TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,UNIQUE(tenant_id,location_id,name))",
+    "CREATE INDEX payment_connectors_scope ON payment_connectors(tenant_id,location_id,active,name)"
   ]}
 ];
 
@@ -90,6 +94,7 @@ export async function migrate(client:Client){
     if(columns("inventory").has("reorder_point")&&columns("inventory").has("reorder_quantity")&&has("index","inventory_replenishment_queue"))legacyVersions.push(8);
     if(has("table","order_requests")&&has("index","order_requests_external_dedupe")&&has("index","order_requests_queue"))legacyVersions.push(9);
     if(has("table","integration_credentials")&&has("index","integration_credentials_scope"))legacyVersions.push(10);
+    if(has("table","payment_connectors")&&has("index","payment_connectors_scope"))legacyVersions.push(11);
     const baseline=client.raw.transaction(()=>{for(const version of legacyVersions){const migration=migrations.find(item=>item.version===version)!;client.raw.prepare("INSERT INTO schema_migrations VALUES(?,?,?)").run(version,migration.name,new Date().toISOString());}});
     baseline();
   }

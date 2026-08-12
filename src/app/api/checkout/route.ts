@@ -4,7 +4,7 @@ import {z} from "zod";
 
 const body=z.object({
   idempotencyKey:z.string().regex(/^[a-zA-Z0-9_-]{8,80}$/),
-  payments:z.array(z.object({method:z.enum(["cash","card_manual","other"]),amountCents:z.number().int().positive().max(100_000_000),reference:z.string().trim().max(80).nullable().optional()}).strict()).min(1).max(3),
+  payments:z.array(z.object({method:z.enum(["cash","card_manual","other"]),amountCents:z.number().int().positive().max(100_000_000),reference:z.string().trim().max(80).nullable().optional(),connectorId:z.string().uuid().nullable().optional()}).strict()).min(1).max(3),
   customerId:z.string().uuid().nullable().optional(),
   lines:z.array(z.object({itemId:z.string().uuid(),quantity:z.number().int().min(1).max(99)})).min(1).max(100)
 }).strict();

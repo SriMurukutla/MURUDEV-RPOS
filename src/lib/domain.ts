@@ -2,7 +2,7 @@ export type Permission = "admin.manage"|"catalog.manage"|"inventory.manage"|"reg
 export type SessionUser = {id:string; tenantId:string; name:string; email:string; role:string; permissions:Permission[]; companyId:string; locationId:string};
 export type CartLine = {itemId:string; quantity:number};
 export type TenderMethod = "cash"|"card_manual"|"other";
-export type PaymentEntry = {method:TenderMethod;amountCents:number;reference?:string|null};
+export type PaymentEntry = {method:TenderMethod;amountCents:number;reference?:string|null;connectorId?:string|null};
 export type CheckoutInput = {idempotencyKey:string; lines:CartLine[]; payments:PaymentEntry[]; customerId?:string|null};
 export type Receipt = {saleId:string; receiptNumber:string; createdAt:string; subtotalCents:number; taxCents:number; totalCents:number;tenderedCents:number;changeCents:number;payments:Array<{method:TenderMethod;amountCents:number;reference:string|null}>; customer:{id:string;name:string;customerNumber:string}|null; lines:Array<{name:string;sku:string;quantity:number;unitPriceCents:number;taxCents:number;totalCents:number}>};
 

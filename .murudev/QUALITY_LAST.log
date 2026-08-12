@@ -38,85 +38,86 @@ Lint and static security checks passed.
 > rpos@0.1.0 test
 > node --test --experimental-strip-types tests/*.test.ts
 
-✔ sale posts one balanced, idempotent journal entry (805.092476ms)
-✔ goods receipt posts inventory and uninvoiced liability exactly once (779.769713ms)
-✔ accounting queries remain tenant isolated (903.708459ms)
-✔ valid credentials create a usable opaque session (1618.34644ms)
-✔ sign-in starts only in an assigned scope and assignment removal revokes access (1558.357148ms)
-✔ an account without an assigned operating scope cannot create a session (830.922152ms)
-✔ five failed attempts durably throttle an email without creating sessions (2199.466258ms)
-✔ a successful sign-in resets the rolling failure counter (4111.28984ms)
-✔ unknown and known accounts receive the same invalid result (1135.666445ms)
-✔ an email shared by multiple tenants fails closed instead of selecting an account (761.457925ms)
-✔ a user can revoke every other active session without ending the current one (1152.557379ms)
-✔ refresh atomically rotates a session and leaves an audit trail (642.950832ms)
-✔ sessions fail closed when account, tenant, or organization scope is no longer valid (1120.001051ms)
-✔ MFA-enabled login creates a session only after a valid one-time challenge (613.313172ms)
-✔ an MFA recovery code is consumed once (843.49616ms)
-✔ backup and restore rehearsal preserves an accepted fixture (797.992331ms)
-✔ Code 128B emits the documented start, checksum, and stop widths (2.608899ms)
-✔ barcode encoder rejects values that cannot be represented safely (0.571159ms)
-✔ catalog creation atomically provisions location stock, ledger, and audit evidence (813.614177ms)
-✔ duplicate identifiers fail without partial inventory or audit effects (767.862641ms)
-✔ catalog tax selection is server-owned and tenant scoped (909.310349ms)
-✔ inventory adjustment is versioned, tenant scoped, non-negative, and audited (645.846784ms)
-✔ replenishment policies are location scoped and audited (547.616805ms)
-✔ inventory transfer atomically moves stock only between assigned company locations (309.992405ms)
-✔ checkout links a tenant-safe customer and exposes purchase history (819.642972ms)
-✔ checkout rejects a customer outside the authenticated tenant (777.094043ms)
-✔ customer records are atomic, unique, and tenant isolated (862.119201ms)
-✔ money and tax arithmetic stays integer and deterministic (2.055111ms)
-✔ rounding remains deterministic (0.25443ms)
-✔ mixed-rate carts use each line's configured tax (0.265496ms)
-✔ scoped credentials ingest deduplicated order requests without storing plaintext tokens (792.092052ms)
-✔ revoked and invalid integration credentials fail closed (788.328339ms)
-✔ login API returns a visible, cache-safe invalid-credentials error (1643.558109ms)
-✔ login API explains when an account has no operating scope (1454.751815ms)
-✔ TOTP accepts the current time window and rejects malformed or stale codes (87.138896ms)
-✔ MFA enrollment material is authenticator compatible and recovery codes are unique (1.074574ms)
-✔ database provisions durable MFA enrollment storage (771.591949ms)
-✔ database provisions server-owned expiring MFA enrollment storage (787.303982ms)
-✔ a clean database applies every migration and passes integrity checks (795.580217ms)
-✔ an unversioned legacy database is baselined without losing data (838.112918ms)
-✔ order request intake is location scoped, deduplicated, and audited (794.559152ms)
-✔ order requests cannot link customers from another tenant (812.305327ms)
-✔ goods receipt posts inventory and audit exactly once (827.073554ms)
-✔ procurement rejects cross-tenant suppliers and items (806.862609ms)
-✔ multi-line orders preserve each product and calculate the exact total (699.746917ms)
-✔ shift lifecycle is location scoped, exclusive, and fully audited (854.143028ms)
-✔ cash reconciliation counts sale total rather than cash handed over (805.51147ms)
-✔ paid-in and paid-out drawer movements are audited and included in reconciliation (691.441719ms)
-✔ dashboard reporting cannot leak another location's sales or shifts (840.001918ms)
-✔ safe methods do not require origin metadata (1.149406ms)
-✔ same-origin mutations are accepted (0.210005ms)
-✔ cross-site browser mutations are rejected even without Origin (0.153272ms)
-✔ foreign and malformed origins are rejected (0.211549ms)
-✔ non-browser clients can omit browser metadata (0.175121ms)
-✔ the addressed host determines origin behind wildcard and forwarded bindings (83.57047ms)
-✔ operating scope is assignment-bound, audited, and rotates the session (1528.412258ms)
-✔ register snapshot is location scoped and exposes the signed-in user's active shift (840.093529ms)
-✔ tax profiles are tenant scoped, unique, and audited (761.443968ms)
-✔ assigned profiles fail closed when disabled (620.652524ms)
-✔ one tenant cannot mutate another tenant's tax profile (351.968006ms)
-ℹ tests 60
+✔ sale posts one balanced, idempotent journal entry (914.321196ms)
+✔ goods receipt posts inventory and uninvoiced liability exactly once (715.286065ms)
+✔ accounting queries remain tenant isolated (840.174954ms)
+✔ valid credentials create a usable opaque session (1616.847971ms)
+✔ sign-in starts only in an assigned scope and assignment removal revokes access (1376.867769ms)
+✔ an account without an assigned operating scope cannot create a session (685.821174ms)
+✔ five failed attempts durably throttle an email without creating sessions (1669.151952ms)
+✔ a successful sign-in resets the rolling failure counter (3096.986287ms)
+✔ unknown and known accounts receive the same invalid result (875.731591ms)
+✔ an email shared by multiple tenants fails closed instead of selecting an account (567.950796ms)
+✔ a user can revoke every other active session without ending the current one (1005.609739ms)
+✔ refresh atomically rotates a session and leaves an audit trail (589.986705ms)
+✔ sessions fail closed when account, tenant, or organization scope is no longer valid (1333.904875ms)
+✔ MFA-enabled login creates a session only after a valid one-time challenge (688.007748ms)
+✔ an MFA recovery code is consumed once (839.690668ms)
+✔ backup and restore rehearsal preserves an accepted fixture (916.442192ms)
+✔ Code 128B emits the documented start, checksum, and stop widths (2.516195ms)
+✔ barcode encoder rejects values that cannot be represented safely (0.445683ms)
+✔ catalog creation atomically provisions location stock, ledger, and audit evidence (907.136212ms)
+✔ duplicate identifiers fail without partial inventory or audit effects (733.994918ms)
+✔ catalog tax selection is server-owned and tenant scoped (814.095342ms)
+✔ inventory adjustment is versioned, tenant scoped, non-negative, and audited (581.701156ms)
+✔ replenishment policies are location scoped and audited (363.188302ms)
+✔ inventory transfer atomically moves stock only between assigned company locations (299.289583ms)
+✔ checkout links a tenant-safe customer and exposes purchase history (914.192015ms)
+✔ checkout rejects a customer outside the authenticated tenant (718.56106ms)
+✔ customer records are atomic, unique, and tenant isolated (908.862201ms)
+✔ money and tax arithmetic stays integer and deterministic (1.975442ms)
+✔ rounding remains deterministic (0.256867ms)
+✔ mixed-rate carts use each line's configured tax (0.278819ms)
+✔ scoped credentials ingest deduplicated order requests without storing plaintext tokens (896.374878ms)
+✔ revoked and invalid integration credentials fail closed (746.295852ms)
+✔ login API returns a visible, cache-safe invalid-credentials error (1675.509864ms)
+✔ login API explains when an account has no operating scope (1222.220822ms)
+✔ TOTP accepts the current time window and rejects malformed or stale codes (7.904429ms)
+✔ MFA enrollment material is authenticator compatible and recovery codes are unique (1.551418ms)
+✔ database provisions durable MFA enrollment storage (877.385693ms)
+✔ database provisions server-owned expiring MFA enrollment storage (736.476637ms)
+✔ a clean database applies every migration and passes integrity checks (840.767367ms)
+✔ an unversioned legacy database is baselined without losing data (798.217488ms)
+✔ order request intake is location scoped, deduplicated, and audited (797.662904ms)
+✔ order requests cannot link customers from another tenant (845.197946ms)
+✔ payment connectors are location scoped, auditable, and fail closed when disabled (826.714184ms)
+✔ goods receipt posts inventory and audit exactly once (915.932591ms)
+✔ procurement rejects cross-tenant suppliers and items (652.582234ms)
+✔ multi-line orders preserve each product and calculate the exact total (526.425047ms)
+✔ shift lifecycle is location scoped, exclusive, and fully audited (735.749635ms)
+✔ cash reconciliation counts sale total rather than cash handed over (556.52735ms)
+✔ paid-in and paid-out drawer movements are audited and included in reconciliation (312.350905ms)
+✔ dashboard reporting cannot leak another location's sales or shifts (761.616323ms)
+✔ safe methods do not require origin metadata (1.183645ms)
+✔ same-origin mutations are accepted (0.202064ms)
+✔ cross-site browser mutations are rejected even without Origin (0.159542ms)
+✔ foreign and malformed origins are rejected (0.206686ms)
+✔ non-browser clients can omit browser metadata (0.183441ms)
+✔ the addressed host determines origin behind wildcard and forwarded bindings (73.198176ms)
+✔ operating scope is assignment-bound, audited, and rotates the session (1124.223585ms)
+✔ register snapshot is location scoped and exposes the signed-in user's active shift (703.946787ms)
+✔ tax profiles are tenant scoped, unique, and audited (662.975621ms)
+✔ assigned profiles fail closed when disabled (453.50563ms)
+✔ one tenant cannot mutate another tenant's tax profile (299.728422ms)
+ℹ tests 61
 ℹ suites 0
-ℹ pass 60
+ℹ pass 61
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 17043.035075
+ℹ duration_ms 14827.340185
 
 > rpos@0.1.0 test:e2e:inner
 > node --test --experimental-strip-types tests/e2e/*.test.ts && playwright test --config=playwright.murudev.config.ts
 
-✔ checkout is tenant scoped and idempotent with one stock and tender effect (313.762404ms)
-✔ conditional stock writes fail atomically when inventory changed (291.825282ms)
-✔ a browser-supplied item id cannot cross tenant scope (290.382162ms)
-✔ an idempotency key cannot silently replay a different sale (292.478869ms)
-✔ checkout requires the open shift to belong to the selected location (290.012916ms)
-✔ external card tender records only a safe reference and does not affect cash drawer (321.055249ms)
-✔ split tender is atomic, idempotent, and sends only cash to the drawer (387.757561ms)
+✔ checkout is tenant scoped and idempotent with one stock and tender effect (316.578903ms)
+✔ conditional stock writes fail atomically when inventory changed (290.703796ms)
+✔ a browser-supplied item id cannot cross tenant scope (292.272782ms)
+✔ an idempotency key cannot silently replay a different sale (286.174191ms)
+✔ checkout requires the open shift to belong to the selected location (291.290587ms)
+✔ external card tender records only a safe reference and does not affect cash drawer (327.02935ms)
+✔ split tender is atomic, idempotent, and sends only cash to the drawer (285.723987ms)
 ℹ tests 7
 ℹ suites 0
 ℹ pass 7
@@ -124,7 +125,7 @@ Lint and static security checks passed.
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2341.753963
+ℹ duration_ms 2237.199829
 
 Running 3 tests using 1 worker
 
@@ -137,18 +138,18 @@ Running 3 tests using 1 worker
 > next build
 
 ▲ Next.js 16.3.0 (Turbopack)
-✓ Running next.config.ts took 36ms
+✓ Running next.config.ts took 33ms
 
   Creating an optimized production build ...
-✓ Compiled successfully in 4.9s
+✓ Compiled successfully in 5.6s
   Running TypeScript ...
-  Finished TypeScript in 3.8s ...
+  Finished TypeScript in 5.0s ...
   Collecting page data using 11 workers ...
-  Generating static pages using 11 workers (0/37) ...
-  Generating static pages using 11 workers (9/37) 
-  Generating static pages using 11 workers (18/37) 
-  Generating static pages using 11 workers (27/37) 
-✓ Generating static pages using 11 workers (37/37) in 215ms
+  Generating static pages using 11 workers (0/38) ...
+  Generating static pages using 11 workers (9/38) 
+  Generating static pages using 11 workers (18/38) 
+  Generating static pages using 11 workers (28/38) 
+✓ Generating static pages using 11 workers (38/38) in 378ms
   Finalizing page optimization ...
 
 Route (app)
@@ -174,6 +175,7 @@ Route (app)
 ├ ƒ /api/inventory/transfers
 ├ ƒ /api/items
 ├ ƒ /api/order-requests
+├ ƒ /api/payment-connectors
 ├ ƒ /api/procurement
 ├ ƒ /api/shifts
 ├ ƒ /api/system-info
@@ -202,6 +204,6 @@ Route (app)
 [PASS] Quality operation completed.
 
 === MURUDEV: RESTORE DEVELOPMENT RUNTIME ===
-{"pid": 50930, "command": "npm run dev -- --hostname 0.0.0.0 --port 3000", "cwd": "/Users/srimurukutla/.murukutla_group_dev/workspaces/RPOS", "port": 3000, "local_url": "http://127.0.0.1:3000", "lan_url": "http://192.168.1.93:3000", "started": "2026-08-12T05:41:19.482222+00:00"}
+{"pid": 53416, "command": "npm run dev -- --hostname 0.0.0.0 --port 3000", "cwd": "/Users/srimurukutla/.murukutla_group_dev/workspaces/RPOS", "port": 3000, "local_url": "http://127.0.0.1:3000", "lan_url": "http://192.168.1.93:3000", "started": "2026-08-12T05:48:10.617826+00:00"}
 [PASS] RPOS development runtime restored.
-{"status":"healthy","service":"rpos","version":"0.1.0","time":"2026-08-12T05:41:25.172Z"}
+{"status":"healthy","service":"rpos","version":"0.1.0","time":"2026-08-12T05:48:17.720Z"}

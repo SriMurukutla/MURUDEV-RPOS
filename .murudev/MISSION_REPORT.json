@@ -1,11 +1,11 @@
 {
-  "summary":"Implemented secure external order-intake integration foundations: administrators can create and revoke location-scoped adapter credentials, credentials are shown once and stored only as hashes, and email/WhatsApp/Telegram adapters can submit deduplicated normalized customer requests into the existing audited inbox. Added settings UI, migration v10, API routes, operator documentation, and regression coverage.",
-  "current_product_assessment":"RPOS is a runnable, tenant-isolated POS/ERP operations build with tax selection, split/manual payment entry, cash drawer control, barcode/receipt printing, inventory transfers and replenishment, CRM customers, procurement, accounting, drag-and-drop POS, and now a secure integration boundary for customer order ingestion. It still needs real provider adapters and broader sales-order fulfillment before the full mission vision is reached.",
-  "next_action":"Build a structured quote and sales-order workflow that converts accepted customer requests into itemized, priced, tax-calculated orders with fulfillment status and inventory reservation.",
+  "summary":"Added location-scoped payment connector administration for Stripe Terminal, Square, Adyen, and other gateways; connected enabled terminals to POS card entry; enforced server-side connector scope and active status; added schema migration, audit events, API validation, responsive settings UI, and regression coverage.",
+  "current_product_assessment":"RPOS now covers practical tax, split tender, cash drawer, inventory/procurement, CRM, omnichannel order intake, barcode printing, and safe gateway-terminal configuration. Payment connectors deliberately store no secrets or card data and card transactions remain externally approved references rather than direct provider charges.",
+  "next_action":"Implement a provider adapter contract plus webhook/idempotent payment-attempt lifecycle for one test-mode gateway, then add refund and reconciliation workflows.",
   "completion_claim":false,
   "requires_owner":false,
   "blockers":[],
   "assets_needed":[],
-  "tests_run":["npm run typecheck","node --test --experimental-strip-types tests/integrations.test.ts tests/order-requests.test.ts tests/migrations.test.ts (6 passed)","npm run check (60 unit/API tests, 7 checkout E2E tests, 3 Playwright browser tests, lint/static security, typecheck, and production build all passed)","GET http://127.0.0.1:3000/api/health (200 healthy)","git diff --check"],
-  "confidence":0.96
+  "tests_run":["npm run typecheck (passed)","npm run lint (passed)","npm test: 61 passed","node e2e sale tests: 7 passed","npm run build (passed, 38 routes)","Playwright browser suite attempted: 3 infrastructure launch failures because installed Chrome aborted with SIGABRT/EPERM"],
+  "confidence":0.9
 }

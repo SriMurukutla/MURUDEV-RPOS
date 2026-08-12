@@ -39,13 +39,16 @@ type Customer = {
   number: string;
   email: string | null;
 };
+type Connector = {id:string;name:string;provider:string;mode:string};
 export function POS({
   initialItems,
   initialCustomers,
+  initialConnectors,
   hasShift: initialShift,
 }: {
   initialItems: Item[];
   initialCustomers: Customer[];
+  initialConnectors: Connector[];
   hasShift: boolean;
 }) {
   const [query, setQuery] = useState(""),
@@ -60,6 +63,7 @@ export function POS({
     [tenderMethod, setTenderMethod] = useState<TenderMethod>("cash"),
     [tendered, setTendered] = useState(""),
     [paymentReference, setPaymentReference] = useState(""),
+    [connectorId,setConnectorId]=useState(""),
     [splitPayment, setSplitPayment] = useState(false),
     [cashPart, setCashPart] = useState(""),
     [draggingId, setDraggingId] = useState<string | null>(null),
@@ -120,7 +124,7 @@ export function POS({
     const cashCents = splitPayment ? Math.round(Number(cashPart) * 100) : Math.round(Number(tendered) * 100);
     const payments = splitPayment
       ? [{ method: "cash" as const, amountCents: cashCents }, { method: "card_manual" as const, amountCents: total - cashCents, reference: paymentReference.trim() }]
-      : [{ method: tenderMethod, amountCents: tenderMethod === "cash" ? cashCents : total, reference: paymentReference.trim() || null }];
+      : [{ method: tenderMethod, amountCents: tenderMethod === "cash" ? cashCents : total, reference: paymentReference.trim() || null, connectorId:tenderMethod==="card_manual"?connectorId||null:null }];
     if (payments.some((payment) => !Number.isSafeInteger(payment.amountCents) || payment.amountCents <= 0) || (tenderMethod === "cash" && !splitPayment && cashCents < total)) {
       setError(splitPayment ? "Enter a cash portion between zero and the sale total." : "Cash received must cover the sale total.");
       setBusy(false);
@@ -520,6 +524,7 @@ export function POS({
                 {tenderMethod === "card_manual"
                   ? "Terminal / gateway reference"
                   : "Payment reference (optional)"}
+                {tenderMethod === "card_manual" && <select aria-label="Payment connector" value={connectorId} onChange={e=>setConnectorId(e.target.value)}><option value="">Unconfigured external terminal</option>{initialConnectors.map(connector=><option key={connector.id} value={connector.id}>{connector.name} · {connector.provider.replace("_"," ")} ({connector.mode})</option>)}</select>}
                 <input
                   value={paymentReference}
                   onChange={(e) => setPaymentReference(e.target.value)}
