@@ -1,0 +1,5 @@
+import {requirePermission,session} from "@/lib/auth";
+import {transferInventory} from "@/lib/operations";
+import {z} from "zod";
+const body=z.object({itemId:z.string().uuid(),destinationLocationId:z.string().min(1).max(80),quantity:z.number().int().min(1).max(1_000_000),expectedVersion:z.number().int().min(0),note:z.string().trim().min(3).max(120)}).strict();
+export async function POST(req:Request){try{const u=requirePermission(await session(),"inventory.manage"),parsed=body.safeParse(await req.json().catch(()=>null));if(!parsed.success)return Response.json({error:{code:"VALIDATION",message:parsed.error.issues[0]?.message??"Enter a valid transfer"}},{status:400});return Response.json({data:await transferInventory(u,parsed.data.itemId,parsed.data.destinationLocationId,parsed.data.quantity,parsed.data.expectedVersion,parsed.data.note)});}catch(error){const failure=error as Error&{status?:number},status=failure.status??500;return Response.json({error:{code:status===401?"UNAUTHORIZED":status===403?"DENIED":"TRANSFER_ERROR",message:status>=500?"Inventory transfer could not be completed":failure.message}},{status});}}

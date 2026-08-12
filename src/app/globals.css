@@ -1313,6 +1313,7 @@ p {
   background: var(--pale);
   color: var(--green);
 }
+.success,
 .security-success,
 .session-summary {
   display: flex;
