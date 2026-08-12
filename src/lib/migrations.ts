@@ -1,6 +1,6 @@
 import type {Client} from "./db.ts";
 
-export const LATEST_SCHEMA_VERSION=12;
+export const LATEST_SCHEMA_VERSION=13;
 
 type Migration={version:number;name:string;statements:string[]};
 
@@ -77,6 +77,11 @@ const migrations:Migration[]=[
     "CREATE TABLE sales_orders(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,location_id TEXT NOT NULL,customer_id TEXT,order_request_id TEXT,order_number TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'confirmed' CHECK(status IN ('confirmed','fulfilled','cancelled')),subtotal_cents INTEGER NOT NULL CHECK(subtotal_cents>=0),tax_cents INTEGER NOT NULL CHECK(tax_cents>=0),total_cents INTEGER NOT NULL CHECK(total_cents>=0),note TEXT NOT NULL DEFAULT '',created_by TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,UNIQUE(tenant_id,order_number),UNIQUE(tenant_id,order_request_id))",
     "CREATE TABLE sales_order_lines(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,sales_order_id TEXT NOT NULL,item_id TEXT NOT NULL,name TEXT NOT NULL,sku TEXT NOT NULL,quantity INTEGER NOT NULL CHECK(quantity>0),unit_price_cents INTEGER NOT NULL CHECK(unit_price_cents>=0),tax_cents INTEGER NOT NULL CHECK(tax_cents>=0),total_cents INTEGER NOT NULL CHECK(total_cents>=0),UNIQUE(tenant_id,sales_order_id,item_id),FOREIGN KEY(sales_order_id) REFERENCES sales_orders(id))",
     "CREATE INDEX sales_orders_queue ON sales_orders(tenant_id,location_id,status,created_at)"
+  ]},
+  {version:13,name:"purchase-order-vendor-deliveries",statements:[
+    "CREATE TABLE purchase_order_deliveries(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,location_id TEXT NOT NULL,purchase_order_id TEXT NOT NULL,channel TEXT NOT NULL CHECK(channel IN ('email','whatsapp','telegram')),destination TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'queued' CHECK(status IN ('queued','sent','acknowledged','failed')),message TEXT NOT NULL,external_reference TEXT,failure_reason TEXT,created_by TEXT NOT NULL,created_at TEXT NOT NULL,sent_at TEXT,acknowledged_at TEXT,updated_at TEXT NOT NULL,FOREIGN KEY(purchase_order_id) REFERENCES purchase_orders(id))",
+    "CREATE UNIQUE INDEX purchase_order_active_delivery ON purchase_order_deliveries(tenant_id,purchase_order_id,channel) WHERE status IN ('queued','sent','acknowledged')",
+    "CREATE INDEX purchase_order_delivery_outbox ON purchase_order_deliveries(tenant_id,location_id,status,created_at)"
   ]}
 ];
 
@@ -101,6 +106,7 @@ export async function migrate(client:Client){
     if(has("table","integration_credentials")&&has("index","integration_credentials_scope"))legacyVersions.push(10);
     if(has("table","payment_connectors")&&has("index","payment_connectors_scope"))legacyVersions.push(11);
     if(has("table","sales_orders")&&has("table","sales_order_lines")&&has("index","sales_orders_queue"))legacyVersions.push(12);
+    if(has("table","purchase_order_deliveries")&&has("index","purchase_order_active_delivery")&&has("index","purchase_order_delivery_outbox"))legacyVersions.push(13);
     const baseline=client.raw.transaction(()=>{for(const version of legacyVersions){const migration=migrations.find(item=>item.version===version)!;client.raw.prepare("INSERT INTO schema_migrations VALUES(?,?,?)").run(version,migration.name,new Date().toISOString());}});
     baseline();
   }

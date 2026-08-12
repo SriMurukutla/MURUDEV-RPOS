@@ -44,5 +44,7 @@ RPOS 0.1.0 records a clearly identified non-provider tender and renders a basic 
 
 The practical operations build also includes a location-scoped order-request inbox. Staff can capture email, WhatsApp, Telegram, phone, or in-person requests with an external source reference, link a CRM customer, and move the request through review, acceptance, or decline. Administrators can issue revocable, location-scoped adapter credentials in Settings; email, WhatsApp, and Telegram bridges submit normalized requests through `/api/integrations/order-requests`. Credentials are shown once, stored only as hashes, and provider secrets remain outside RPOS.
 
+Procurement includes the reverse communication path: a vendor outbox can queue purchase orders for email, WhatsApp, or Telegram and track queued, sent, failed, and acknowledged states. Provider dispatch remains adapter-owned, so credentials and provider secrets are not stored in RPOS.
+
 For module details see `docs/modules/`; recovery state is in `docs/CURRENT_PROJECT_STATE.md` and `docs/RESUME_PROMPT.md`.
 Database recovery procedures are documented in `docs/operations/backup-restore.md` and continuously rehearsed by the test suite.
