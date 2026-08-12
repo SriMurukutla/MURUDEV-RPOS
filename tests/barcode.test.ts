@@ -1,0 +1,3 @@
+import assert from "node:assert/strict";import test from "node:test";import {code128Runs,code128Width} from "../src/lib/barcode.ts";
+test("Code 128B emits the documented start, checksum, and stop widths",()=>{const runs=code128Runs("AB");assert.deepEqual(runs.slice(0,6).map(run=>run.width),[2,1,1,2,1,4]);assert.deepEqual(runs.slice(-7).map(run=>run.width),[2,3,3,1,1,1,2]);assert.equal(code128Width("AB"),57);assert.equal(runs[0].black,true)});
+test("barcode encoder rejects values that cannot be represented safely",()=>{assert.throws(()=>code128Runs(""));assert.throws(()=>code128Runs("line\nbreak"));assert.throws(()=>code128Runs("x".repeat(49)))});
