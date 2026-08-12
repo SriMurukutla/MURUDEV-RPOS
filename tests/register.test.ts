@@ -36,7 +36,7 @@ test("cash reconciliation counts sale total rather than cash handed over",async(
   await resetForTests();
   try{
     await openShift(user,10_000);
-    const sale=await checkout(user,{idempotencyKey:"cash-change-001",tenderedCents: 1_000,tenderMethod:"cash",lines:[{itemId:"item-1",quantity:1}]});
+    const sale=await checkout(user,{idempotencyKey:"cash-change-001",payments:[{method:"cash",amountCents:1_000}],lines:[{itemId:"item-1",quantity:1}]});
     assert.equal(sale.totalCents,622);
     assert.equal(sale.changeCents,378);
     const closed=await closeShift(user,10_622);

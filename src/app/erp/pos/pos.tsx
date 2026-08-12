@@ -60,6 +60,8 @@ export function POS({
     [tenderMethod, setTenderMethod] = useState<TenderMethod>("cash"),
     [tendered, setTendered] = useState(""),
     [paymentReference, setPaymentReference] = useState(""),
+    [splitPayment, setSplitPayment] = useState(false),
+    [cashPart, setCashPart] = useState(""),
     [draggingId, setDraggingId] = useState<string | null>(null),
     [dropActive, setDropActive] = useState(false);
   const pending = useRef<{
@@ -115,18 +117,18 @@ export function POS({
   async function pay() {
     setBusy(true);
     setError("");
-    const tenderedCents =
-      tenderMethod === "cash" ? Math.round(Number(tendered) * 100) : total;
-    if (!Number.isSafeInteger(tenderedCents) || tenderedCents < total) {
-      setError("Cash received must cover the sale total.");
+    const cashCents = splitPayment ? Math.round(Number(cashPart) * 100) : Math.round(Number(tendered) * 100);
+    const payments = splitPayment
+      ? [{ method: "cash" as const, amountCents: cashCents }, { method: "card_manual" as const, amountCents: total - cashCents, reference: paymentReference.trim() }]
+      : [{ method: tenderMethod, amountCents: tenderMethod === "cash" ? cashCents : total, reference: paymentReference.trim() || null }];
+    if (payments.some((payment) => !Number.isSafeInteger(payment.amountCents) || payment.amountCents <= 0) || (tenderMethod === "cash" && !splitPayment && cashCents < total)) {
+      setError(splitPayment ? "Enter a cash portion between zero and the sale total." : "Cash received must cover the sale total.");
       setBusy(false);
       return;
     }
     const fingerprint = JSON.stringify({
       lines: lines.map((l) => ({ itemId: l.item.id, quantity: l.q })),
-      tenderedCents,
-      tenderMethod,
-      paymentReference: paymentReference.trim() || null,
+      payments,
       customerId: customerId || null,
     });
     if (pending.current?.fingerprint !== fingerprint)
@@ -196,11 +198,7 @@ export function POS({
             <div>
               <span>Payment</span>
               <b>
-                {receipt.tenderMethod === "cash"
-                  ? "Cash"
-                  : receipt.tenderMethod === "card_manual"
-                    ? "Card terminal"
-                    : "Other"}
+                {receipt.payments.length > 1 ? "Split payment" : receipt.payments[0].method === "cash" ? "Cash" : receipt.payments[0].method === "card_manual" ? "Card terminal" : "Other"}
               </b>
             </div>
             <div>
@@ -213,12 +211,7 @@ export function POS({
                 <b>{money(receipt.changeCents)}</b>
               </div>
             )}
-            {receipt.paymentReference && (
-              <div>
-                <span>Reference</span>
-                <b>{receipt.paymentReference}</b>
-              </div>
-            )}
+            {receipt.payments.map((payment, index) => <div key={`${payment.method}-${index}`}><span>{payment.method === "cash" ? "Cash" : payment.method === "card_manual" ? "Card terminal" : "Other"}{payment.reference ? ` · ${payment.reference}` : ""}</span><b>{money(payment.amountCents)}</b></div>)}
           </div>
           <small>
             External tenders record a reference only; RPOS does not collect card
@@ -441,6 +434,8 @@ export function POS({
               onClick={() => {
                 setError("");
                 setTendered((total / 100).toFixed(2));
+                setSplitPayment(false);
+                setCashPart((total / 200).toFixed(2));
                 setPaymentOpen(true);
               }}
             >
@@ -492,7 +487,13 @@ export function POS({
                 </button>
               ))}
             </div>
-            {tenderMethod === "cash" ? (
+            <label className="split-toggle"><input type="checkbox" checked={splitPayment} onChange={(event) => { setSplitPayment(event.target.checked); setError(""); }} /> Split between cash and card terminal</label>
+            {splitPayment ? (
+              <div className="split-payment-fields">
+                <label className="payment-field">Cash portion<div className="money-input"><span>$</span><input aria-label="Cash portion" inputMode="decimal" value={cashPart} onChange={(event) => setCashPart(event.target.value)} /></div><small>Card portion: {money(Math.max(0,total-Math.round(Number(cashPart||0)*100)))}</small></label>
+                <label className="payment-field">Terminal / gateway reference<input aria-label="Split card reference" value={paymentReference} onChange={(event)=>setPaymentReference(event.target.value)} maxLength={80} placeholder="Approval or transaction ID" /></label>
+              </div>
+            ) : tenderMethod === "cash" ? (
               <label className="payment-field">
                 Cash received
                 <div className="money-input">
@@ -546,7 +547,7 @@ export function POS({
                 className="primary"
                 disabled={
                   busy ||
-                  (tenderMethod === "card_manual" && !paymentReference.trim())
+                  ((tenderMethod === "card_manual" || splitPayment) && !paymentReference.trim())
                 }
                 onClick={pay}
               >

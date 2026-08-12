@@ -1,6 +1,6 @@
 import type {Client} from "./db.ts";
 
-export const LATEST_SCHEMA_VERSION=5;
+export const LATEST_SCHEMA_VERSION=6;
 
 type Migration={version:number;name:string;statements:string[]};
 
@@ -42,6 +42,14 @@ const migrations:Migration[]=[
     "INSERT INTO tax_profiles(id,tenant_id,name,code,rate_bps,description,active,created_at) SELECT 'tax-standard-'||id,id,'Standard','STANDARD',825,'Default taxable rate',1,datetime('now') FROM tenants",
     "INSERT INTO tax_profiles(id,tenant_id,name,code,rate_bps,description,active,created_at) SELECT 'tax-exempt-'||id,id,'Tax exempt','EXEMPT',0,'Non-taxable goods and services',1,datetime('now') FROM tenants",
     "UPDATE items SET tax_profile_id=(SELECT CASE WHEN items.tax_bps=0 THEN 'tax-exempt-'||items.tenant_id ELSE 'tax-standard-'||items.tenant_id END)"
+  ]},
+  {version:6,name:"split-tenders",statements:[
+    "ALTER TABLE tenders RENAME TO tenders_single",
+    "CREATE TABLE tenders(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,sale_id TEXT NOT NULL,shift_id TEXT NOT NULL,method TEXT NOT NULL,amount_cents INTEGER NOT NULL CHECK(amount_cents>0),provider_reference TEXT,created_at TEXT NOT NULL)",
+    "INSERT INTO tenders SELECT * FROM tenders_single",
+    "DROP TABLE tenders_single",
+    "CREATE INDEX tenders_tenant_sale ON tenders(tenant_id,sale_id)",
+    "CREATE INDEX tenders_tenant_shift ON tenders(tenant_id,shift_id,method)"
   ]}
 ];
 
@@ -59,6 +67,7 @@ export async function migrate(client:Client){
     if(["suppliers","purchase_orders","purchase_order_lines","goods_receipts","accounts","journal_entries","journal_lines"].every(name=>has("table",name))&&has("index","journal_lines_tenant_entry"))legacyVersions.push(3);
     if(has("table","user_location_access"))legacyVersions.push(4);
     if(has("table","tax_profiles")&&columns("items").has("tax_profile_id"))legacyVersions.push(5);
+    if(has("index","tenders_tenant_sale")&&has("index","tenders_tenant_shift"))legacyVersions.push(6);
     const baseline=client.raw.transaction(()=>{for(const version of legacyVersions){const migration=migrations.find(item=>item.version===version)!;client.raw.prepare("INSERT INTO schema_migrations VALUES(?,?,?)").run(version,migration.name,new Date().toISOString());}});
     baseline();
   }

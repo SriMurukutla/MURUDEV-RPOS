@@ -1,17 +1,11 @@
 {
-  "summary":"Implemented a production-oriented barcode label workflow: tenant-scoped catalog label selection, standards-based Code 128B SVG generation with checksums, copy controls, responsive previews, and print-specific layouts for browser-connected laser or thermal printers. Added a catalog entry point and focused encoder regression tests.",
-  "current_product_assessment":"RPOS now has practical CRM customer linking, procurement replenishment and goods receipt, accounting journals, tax-profile selection, cash drawer shifts, drag-and-drop POS, external tender recording, receipts, and barcode printing. The core remains runnable and well tested, but live payment gateways, channel order ingestion, configurable industry packs, partial purchasing, and broader SCM workflows are still incomplete, so it is not a final mission candidate.",
-  "next_action":"Build an integration hub with secure connector configuration and a normalized inbound order-request inbox, beginning with email/Telegram/WhatsApp webhook adapters and explicit human review before customer orders are created.",
+  "summary":"Implemented production-oriented split payment entry across POS UI, checkout API, persistence, receipts, cash drawer reconciliation, and accounting. Cash plus external card allocations are validated atomically, idempotent replays compare the full allocation, card references remain non-sensitive, cash change does not inflate drawer totals, and schema migration 6 safely upgrades existing tenders for multiple entries per sale. Added split-tender regression coverage and updated POS/accounting documentation.",
+  "current_product_assessment":"RPOS now has a credible tenant-scoped vertical slice covering catalog tax selection, barcode labels and printing, inventory, CRM customers, supplier replenishment, registers, split tender entry, receipts, and balanced accounting. It remains an evolving ERP rather than a final production release: live payment providers, refunds, order ingestion from email or messaging, restaurant workflows, and broader SCM/CRM automation are still absent, while independent release review remains required.",
+  "next_action":"Implement sales orders and omnichannel order intake as a provider-neutral workflow: normalized customer order requests, review/approval, stock reservation, conversion to POS fulfillment, and connector interfaces for email, WhatsApp, and Telegram without storing provider secrets.",
   "completion_claim":false,
   "requires_owner":false,
-  "blockers":[],
+  "blockers":["The full browser suite is currently blocked by the host file-descriptor limit (EMFILE) while Next.js watches files; unit/integration/e2e service tests and the production build pass."],
   "assets_needed":[],
-  "tests_run":[
-    "npm run typecheck (passed)",
-    "npm run lint (passed)",
-    "node --test --experimental-strip-types tests/barcode.test.ts (2 passed)",
-    "npm run build (passed, including /erp/catalog/labels)",
-    "npm run check (47 unit/integration and 6 API E2E tests passed; browser phase could not start because the host exhausted file watchers with EMFILE, so the aggregate command exited 1)"
-  ],
-  "confidence":0.91
+  "tests_run":["npm run typecheck (passed)","node --test --experimental-strip-types tests/migrations.test.ts tests/accounting.test.ts tests/register.test.ts tests/e2e/sale.test.ts (14 passed)","npm run check: unit suite 49 passed; service e2e suite 7 passed; browser stage blocked by host EMFILE", "npm run build (passed)"],
+  "confidence":0.93
 }

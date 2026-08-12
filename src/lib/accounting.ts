@@ -7,6 +7,7 @@ export type PostingLine={accountCode:string;debitCents:number;creditCents:number
 
 const defaultAccounts=[
   ["1000","Cash and cash equivalents","asset"],
+  ["1100","Card and other tender clearing","asset"],
   ["1200","Inventory","asset"],
   ["2100","Goods received not invoiced","liability"],
   ["2200","Sales tax payable","liability"],

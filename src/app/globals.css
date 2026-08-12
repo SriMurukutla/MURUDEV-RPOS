@@ -1466,6 +1466,10 @@ p {
   color: var(--muted);
   font-weight: 400;
 }
+.split-toggle{display:flex;align-items:center;gap:8px;margin:-4px 0 18px;font-weight:700;color:var(--ink)}
+.split-toggle input{width:18px;height:18px;accent-color:var(--green)}
+.split-payment-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.split-payment-fields{grid-template-columns:1fr}}
 .payment-modal footer {
   display: flex;
   justify-content: flex-end;
