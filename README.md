@@ -26,9 +26,9 @@ npm run build
 
 Or run all checks with `npm run check`. Production preview: `npm run build && npm start`.
 
-The browser suite uses Playwright's bundled Chromium by default. On a workstation
-that provides a managed browser instead, set `PLAYWRIGHT_EXECUTABLE_PATH` to its
-executable before running `npm run test:e2e:browser`.
+The browser suite uses `PLAYWRIGHT_EXECUTABLE_PATH` when set, automatically uses
+a common system Chrome/Edge/Chromium installation on macOS, and otherwise uses
+Playwright's bundled Chromium.
 
 ## Architecture and limits
 
