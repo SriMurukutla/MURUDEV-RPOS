@@ -1318,6 +1318,19 @@ p {
   gap: 20px;
   align-items: start;
 }
+.tax-settings-card { margin-bottom: 20px; padding: 22px; }
+.tax-settings-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.tax-settings-head h2 { margin: 0 0 4px; }
+.tax-settings-head p { margin: 0; color: var(--muted); }
+.tax-settings-head .primary { margin-left: auto; }
+.tax-profile-list { display: grid; gap: 8px; }
+.tax-profile-list > div { display: grid; grid-template-columns: 86px minmax(180px,1fr) auto auto 40px; gap: 14px; align-items: center; padding: 13px 14px; border: 1px solid var(--border); border-radius: 12px; }
+.tax-profile-list > div.inactive { opacity: .62; background: var(--surface-subtle); }
+.tax-profile-list small { display: block; color: var(--muted); margin-top: 3px; }
+.tax-rate { font-weight: 800; font-size: 1.05rem; }
+.tax-usage { color: var(--muted); font-size: .86rem; }
+.tax-active { color: var(--success); width: 20px; }
+@media (max-width: 720px) { .tax-settings-head { align-items: flex-start; flex-wrap: wrap; } .tax-settings-head .primary { margin-left: 0; width: 100%; } .tax-profile-list > div { grid-template-columns: 70px 1fr 40px; } .tax-usage, .tax-profile-list .security-status { grid-column: 2; } }
 .security-card {
   display: grid;
   gap: 20px;
