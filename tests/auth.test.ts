@@ -11,6 +11,28 @@ async function fixture(name:string,run:()=>Promise<void>){const dir=await mkdtem
 
 test("valid credentials create a usable opaque session",()=>fixture("auth-success",async()=>{const result=await login(" ADMIN@RPOS.LOCAL ","RposDemo!2026");assert.equal(result.status,"success");if(result.status!=="success")return;assert.ok(result.token.length>=40);const user=await session(result.token);assert.equal(user?.tenantId,"tenant-demo");assert.equal(user?.email,"admin@rpos.local");}));
 
+test("sign-in starts only in an assigned scope and assignment removal revokes access",()=>fixture("auth-assigned-scope",async()=>{
+  const c=await db(),now=new Date().toISOString();
+  await c.batch([
+    {sql:"INSERT INTO locations VALUES(?,?,?,?,?,?)",args:["location-a-unassigned","tenant-demo","company-main","A unassigned branch","store","1 First Street"]},
+    {sql:"INSERT INTO locations VALUES(?,?,?,?,?,?)",args:["location-z-assigned","tenant-demo","company-main","Z assigned branch","store","9 Last Street"]},
+    {sql:"DELETE FROM user_location_access WHERE tenant_id=? AND user_id=?",args:["tenant-demo","user-admin"]},
+    {sql:"INSERT INTO user_location_access VALUES(?,?,?,?,?)",args:["tenant-demo","user-admin","company-main","location-z-assigned",now]}
+  ],"write");
+  const result=await login("admin@rpos.local","RposDemo!2026");
+  assert.equal(result.status,"success");if(result.status!=="success")return;
+  assert.equal((await session(result.token))?.locationId,"location-z-assigned");
+  await c.execute({sql:"DELETE FROM user_location_access WHERE tenant_id=? AND user_id=? AND location_id=?",args:["tenant-demo","user-admin","location-z-assigned"]});
+  assert.equal(await session(result.token),null);
+}));
+
+test("an account without an assigned operating scope cannot create a session",()=>fixture("auth-no-scope",async()=>{
+  const c=await db();
+  await c.execute({sql:"DELETE FROM user_location_access WHERE tenant_id=? AND user_id=?",args:["tenant-demo","user-admin"]});
+  await assert.rejects(login("admin@rpos.local","RposDemo!2026"),error=>(error as {status?:number}).status===403);
+  assert.equal(Number((await c.execute("SELECT count(*) n FROM sessions")).rows[0].n),0);
+}));
+
 test("five failed attempts durably throttle an email without creating sessions",()=>fixture("auth-limit",async()=>{for(let attempt=0;attempt<5;attempt++)assert.equal((await login("admin@rpos.local","incorrect-password")).status,"invalid");const blocked=await login("ADMIN@RPOS.LOCAL","RposDemo!2026");assert.equal(blocked.status,"limited");if(blocked.status==="limited")assert.ok(blocked.retryAfterSeconds>0&&blocked.retryAfterSeconds<=900);const c=await db();assert.equal(Number((await c.execute("SELECT count(*) n FROM sessions")).rows[0].n),0);assert.equal(Number((await c.execute("SELECT count(*) n FROM login_events WHERE outcome='denied'")).rows[0].n),5);assert.equal(Number((await c.execute("SELECT count(*) n FROM login_events WHERE outcome='limited'")).rows[0].n),1);}));
 
 test("a successful sign-in resets the rolling failure counter",()=>fixture("auth-limit-reset",async()=>{for(let attempt=0;attempt<4;attempt++)assert.equal((await login("admin@rpos.local","incorrect-password")).status,"invalid");assert.equal((await login("admin@rpos.local","RposDemo!2026")).status,"success");for(let attempt=0;attempt<4;attempt++)assert.equal((await login("admin@rpos.local","incorrect-password")).status,"invalid");assert.equal((await login("admin@rpos.local","RposDemo!2026")).status,"success");const c=await db();assert.equal(Number((await c.execute("SELECT count(*) n FROM login_events WHERE outcome='limited'")).rows[0].n),0);}));

@@ -13,7 +13,20 @@ const digest=(value:string)=>createHash("sha256").update(value).digest("hex");
 export type OperatingScope={companyId:string;companyName:string;locationId:string;locationName:string};
 export type LoginResult={status:"success";token:string}|{status:"mfa_required";challengeToken:string}|{status:"invalid"}|{status:"limited";retryAfterSeconds:number};
 
-async function createSession(row:Record<string,unknown>,nowDate=new Date()){const c=await db(),token=randomBytes(32).toString("base64url"),now=nowDate.toISOString(),scope=(await c.execute({sql:"SELECT c.id company_id,l.id location_id FROM companies c JOIN locations l ON l.company_id=c.id WHERE c.tenant_id=? LIMIT 1",args:[String(row.tenant_id)]})).rows[0];await c.batch([{sql:"INSERT INTO sessions VALUES(?,?,?,?,?,?,?,?,?)",args:[randomUUID(),row.tenant_id,row.id,digest(token),scope.company_id,scope.location_id,new Date(nowDate.getTime()+8*3600e3).toISOString(),null,now]},{sql:"INSERT INTO login_events VALUES(?,?,?,?,?)",args:[randomUUID(),row.tenant_id,row.email,"success",now]}],"write");return token;}
+async function createSession(row:Record<string,unknown>,nowDate=new Date()){
+  const c=await db(),token=randomBytes(32).toString("base64url"),now=nowDate.toISOString();
+  // Operating scope is an authorization decision, not a UI preference. Start
+  // only in a location explicitly assigned to this user and fail closed when
+  // an account has no valid assignment.
+  const scope=(await c.execute({sql:`SELECT a.company_id,a.location_id
+    FROM user_location_access a
+    JOIN companies co ON co.id=a.company_id AND co.tenant_id=a.tenant_id
+    JOIN locations l ON l.id=a.location_id AND l.tenant_id=a.tenant_id AND l.company_id=a.company_id
+    WHERE a.tenant_id=? AND a.user_id=?
+    ORDER BY co.name,l.name,a.location_id LIMIT 1`,args:[String(row.tenant_id),String(row.id)]})).rows[0];
+  if(!scope)throw Object.assign(new Error("Account has no authorized operating location"),{status:403});
+  await c.batch([{sql:"INSERT INTO sessions VALUES(?,?,?,?,?,?,?,?,?)",args:[randomUUID(),row.tenant_id,row.id,digest(token),scope.company_id,scope.location_id,new Date(nowDate.getTime()+8*3600e3).toISOString(),null,now]},{sql:"INSERT INTO login_events VALUES(?,?,?,?,?)",args:[randomUUID(),row.tenant_id,row.email,"success",now]}],"write");return token;
+}
 
 export async function login(email:string,password:string):Promise<LoginResult>{const c=await db(),normalized=email.trim().toLowerCase(),nowDate=new Date(),now=nowDate.toISOString(),since=new Date(nowDate.getTime()-LOGIN_WINDOW_MS).toISOString();const attempts=(await c.execute({sql:`SELECT count(*) failures,min(created_at) first_failure FROM login_events WHERE lower(email)=? AND outcome='denied' AND created_at>=? AND created_at>COALESCE((SELECT max(created_at) FROM login_events WHERE lower(email)=? AND outcome='success'),'')`,args:[normalized,since,normalized]})).rows[0],failures=Number(attempts.failures);if(failures>=MAX_LOGIN_FAILURES){const retryAfterSeconds=Math.max(1,Math.ceil((new Date(String(attempts.first_failure)).getTime()+LOGIN_WINDOW_MS-nowDate.getTime())/1000));await c.execute({sql:"INSERT INTO login_events VALUES(?,?,?,?,?)",args:[randomUUID(),null,normalized,"limited",now]});return {status:"limited",retryAfterSeconds};}const matches=(await c.execute({sql:"SELECT * FROM users WHERE lower(email)=? AND active=1 ORDER BY tenant_id LIMIT 2",args:[normalized]})).rows,row=matches.length===1?matches[0]:undefined,passwordMatches=await compare(password,row?String(row.password_hash):DUMMY_PASSWORD_HASH);if(!row||!passwordMatches){await c.execute({sql:"INSERT INTO login_events VALUES(?,?,?,?,?)",args:[randomUUID(),row?.tenant_id??null,normalized,"denied",now]});return {status:"invalid"};}if(Number(row.mfa_enabled)){const challengeToken=randomBytes(32).toString("base64url");await c.execute({sql:"INSERT INTO mfa_challenges VALUES(?,?,?,?,?,?,?,?)",args:[randomUUID(),row.tenant_id,row.id,digest(challengeToken),new Date(nowDate.getTime()+5*60_000).toISOString(),0,null,now]});return {status:"mfa_required",challengeToken};}return {status:"success",token:await createSession(row,nowDate)};}
 
@@ -29,6 +42,7 @@ export async function refreshSession(token:string){
     JOIN tenants t ON t.id=s.tenant_id AND t.status='active'
     JOIN companies co ON co.id=s.company_id AND co.tenant_id=s.tenant_id
     JOIN locations l ON l.id=s.location_id AND l.tenant_id=s.tenant_id AND l.company_id=s.company_id
+    JOIN user_location_access a ON a.tenant_id=s.tenant_id AND a.user_id=s.user_id AND a.company_id=s.company_id AND a.location_id=s.location_id
     WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>?`,args:[digest(token),now]})).rows[0];
   if(!current)return null;
   const replacementId=randomUUID();
@@ -51,6 +65,7 @@ export async function session(tokenOverride?:string):Promise<SessionUser|null>{
       JOIN tenants t ON t.id=s.tenant_id AND t.status='active'
       JOIN companies co ON co.id=s.company_id AND co.tenant_id=s.tenant_id
       JOIN locations l ON l.id=s.location_id AND l.tenant_id=s.tenant_id AND l.company_id=s.company_id
+      JOIN user_location_access a ON a.tenant_id=s.tenant_id AND a.user_id=s.user_id AND a.company_id=s.company_id AND a.location_id=s.location_id
       WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>?`,
     args:[digest(token),new Date().toISOString()]
   })).rows[0];

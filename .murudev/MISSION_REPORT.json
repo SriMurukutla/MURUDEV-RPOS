@@ -1,11 +1,14 @@
 {
-  "summary":"Replaced the dead Registers placeholder with a production-oriented register and shift workspace. Authorized users can now open a shift with a counted float, see location-scoped drawer status and cash totals, close and reconcile against expected cash, and refresh the UI from a secured GET /api/shifts endpoint. Added a shared tenant/location-scoped register snapshot query, responsive modal controls, error/loading states, and regression coverage.",
-  "current_product_assessment":"RPOS is a runnable, well-tested ERP/POS vertical slice with identity, tenant scope, catalog, inventory, POS, customers, procurement, and operational accounting. This cycle closes a critical UI workflow gap: register lifecycle actions already existed in the domain but were previously exposed through a misleading generic page with inert controls. It remains an early vertical slice, not a complete A-to-Z global ERP or release candidate; several generic administration/reporting routes and deferred enterprise modules still need real workflows.",
-  "next_action":"Replace the generic Team & access route with a complete tenant-scoped user lifecycle and role/permission management workflow, including invitations or credential provisioning, activation/deactivation safety, validation, audit events, and authorization-denial tests.",
-  "completion_claim":false,
-  "requires_owner":false,
-  "blockers":[],
-  "assets_needed":[],
-  "tests_run":["npm run check (typecheck, lint/static security checks, 41 unit/integration tests, 5 end-to-end tests, and Next.js production build all passed)"],
-  "confidence":0.94
+  "summary": "Hardened authentication scope enforcement so sessions can only start and remain valid in company/location assignments explicitly granted to the user; updated demo seeding and added regression coverage for unassigned locations, assignment removal, and accounts with no scope.",
+  "current_product_assessment": "The ERP/POS vertical slice is runnable and its full local verification suite passes. Core tenant isolation, POS, inventory, CRM, procurement, and accounting workflows are implemented, but this is not a final real-world A-to-Z ERP: deferred modules, live payments/fiscalization, production deployment validation, dependency review, and independent release approval remain.",
+  "next_action": "Implement a production-grade returns/refunds workflow with idempotent reversal of stock, tender, tax, accounting, and audit effects, then cover tenant and authorization boundaries end to end.",
+  "completion_claim": false,
+  "requires_owner": false,
+  "blockers": [],
+  "assets_needed": [],
+  "tests_run": [
+    "npm run check (passed: typecheck, lint/static security, 43 unit/integration tests, 5 end-to-end tests, production build)",
+    "npm audit --json (not completed: registry network access unavailable in this environment)"
+  ],
+  "confidence": 0.94
 }
