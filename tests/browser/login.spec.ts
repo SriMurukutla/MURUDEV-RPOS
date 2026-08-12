@@ -16,7 +16,10 @@ test("login is interactive, reports errors, establishes a session, and logs out"
 
   await email.fill("admin@rpos.local");
   await password.fill("RposDemo!2026");
-  await submit.click();
+  await Promise.all([
+    page.waitForURL(/\/erp$/),
+    submit.click(),
+  ]);
   await expect(page).toHaveURL(/\/erp$/);
   await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
 

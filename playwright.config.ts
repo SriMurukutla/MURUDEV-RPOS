@@ -13,7 +13,7 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   webServer: {
-    command: `npm run build && npm start -- --hostname 127.0.0.1 --port ${port}`,
+    command: `npm run build && HOSTNAME=127.0.0.1 PORT=${port} node .next-browser-test/standalone/server.js`,
     url: `http://127.0.0.1:${port}/login`,
     reuseExistingServer: false,
     timeout: 120_000,

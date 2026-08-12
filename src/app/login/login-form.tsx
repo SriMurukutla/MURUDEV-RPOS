@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, Eye, EyeOff, KeyRound, LockKeyhole, Mail } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 type LoginResponse = { error?: { message?: string }; mfaRequired?: boolean; challengeToken?: string };
@@ -16,8 +15,6 @@ export function LoginForm() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [challenge, setChallenge] = useState("");
-  const router = useRouter();
-
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
@@ -27,11 +24,16 @@ export function LoginForm() {
     const body = challenge
       ? { challengeToken: challenge, code: form.get("code") }
       : { email: form.get("email"), password: form.get("password") };
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15_000);
     try {
       const response = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
+        cache: "no-store",
+        credentials: "same-origin",
+        signal: controller.signal,
       });
       const result = await readLoginResponse(response);
       if (!response.ok) {
@@ -46,11 +48,17 @@ export function LoginForm() {
         setChallenge(result.challengeToken);
         return;
       }
-      router.replace("/erp");
-      router.refresh();
-    } catch {
-      setError("Unable to reach RPOS. Check your connection and try again.");
+      // A document navigation guarantees the newly-set HTTP-only session
+      // cookie is observed by the protected server layout. It also avoids a
+      // stale prefetched /erp response making a successful sign-in appear to
+      // do nothing.
+      window.location.replace("/erp");
+    } catch (cause) {
+      setError(cause instanceof DOMException && cause.name === "AbortError"
+        ? "Sign-in took too long. Please try again."
+        : "Unable to reach RPOS. Check your connection and try again.");
     } finally {
+      window.clearTimeout(timeout);
       setBusy(false);
     }
   }

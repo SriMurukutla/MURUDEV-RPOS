@@ -1,11 +1,11 @@
 {
-  "summary":"Eliminated the release-blocking Playwright supply-chain advisory by upgrading @playwright/test and its browser runtime from 1.55.0 to 1.55.1, refreshed the lockfile, and confirmed npm audit now reports zero vulnerabilities. Re-ran the complete declared verification pipeline through the browser launch stage.",
-  "current_product_assessment":"RPOS has strong unit, API, integration, security, migration, backup, accounting, inventory, procurement, and idempotent-sale coverage. The login browser regression is wired into the default E2E gate and its production server builds successfully, but this managed macOS sandbox prevents Chromium from registering its Mach rendezvous service, so the final browser interaction cannot be executed here. Independent human release approval and remaining release-readiness evidence still prevent a final-candidate claim.",
-  "next_action":"Run the Playwright login/logout regression on an unrestricted CI or local host, then retain release evidence for accessibility/browser smoke checks and independent review.",
+  "summary":"Hardened the reported unresponsive login workflow: successful authentication now performs a full protected-page navigation so the new HTTP-only session cookie cannot race stale App Router state, login requests have an explicit 15-second timeout with a visible recovery message, and requests are explicitly same-origin/no-store. Strengthened the browser regression to wait for the actual protected navigation and corrected Playwright's production server command for Next.js standalone output.",
+  "current_product_assessment":"The production build, 45 unit/API/security tests, and 5 checkout integration tests pass. Login API behavior, session creation, invalid-credential feedback, rate limiting, MFA, scope enforcement, and logout are covered. The browser workflow test is implemented but this restricted macOS runner prevents Chromium from registering its Mach service, so final browser execution still needs a normal runner.",
+  "next_action":"Run the Playwright login regression in CI or an unrestricted host, then inspect and harden error/loading states in the next critical register-to-checkout workflow.",
   "completion_claim":false,
   "requires_owner":false,
-  "blockers":["The managed macOS sandbox denies Chromium MachPortRendezvous registration (bootstrap_check_in permission denied), preventing the production-browser login test from launching in this environment."],
+  "blockers":["Browser verification cannot execute in this restricted runner: Chromium exits when macOS denies MachPortRendezvousServer registration (bootstrap_check_in permission denied)."],
   "assets_needed":[],
-  "tests_run":["npm audit --json after dependency upgrade (passed: 0 vulnerabilities)","npm run typecheck (passed)","npm run lint (passed)","npm test (passed: 45/45)","Node end-to-end sale suite (passed: 5/5)","Playwright production build/server startup (passed)","Playwright Chromium login/logout test (browser launch blocked by managed sandbox Mach service permission)"],
-  "confidence":0.94
+  "tests_run":["npm run typecheck (passed)","npm run lint (passed)","npm test (45 passed)","node --test --experimental-strip-types tests/e2e/*.test.ts (5 passed)","npm run build (passed)","PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers npx playwright test (runner blocked before test by macOS Chromium sandbox permission)"],
+  "confidence":0.91
 }
