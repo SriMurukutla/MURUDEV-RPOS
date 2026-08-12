@@ -28,7 +28,9 @@ async function tenantAccessForTenant(tenantId:string){
   const enabledRows=(await c.execute({sql:"SELECT feature_key FROM tenant_features WHERE tenant_id=? AND enabled=1",args:[tenantId]})).rows;
   const configured=Number((await c.execute({sql:"SELECT count(*) count FROM tenant_features WHERE tenant_id=?",args:[tenantId]})).rows[0].count)>0;
   const activeUsers=Number((await c.execute({sql:"SELECT count(*) count FROM users WHERE tenant_id=? AND active=1",args:[tenantId]})).rows[0].count);
-  return {subscription:{planName:String(subscription?.plan_name??"Unconfigured"),status:String(subscription?.status??"suspended"),seatLimit:Number(subscription?.seat_limit??0),currentPeriodEnd:subscription?.current_period_end?String(subscription.current_period_end):null,activeUsers},enabledFeatures:configured?enabledRows.map(row=>String(row.feature_key)).filter(isFeatureKey):FEATURE_CATALOG.map(item=>item.key)};
+  const configuredStatus=String(subscription?.status??"suspended"),currentPeriodEnd=subscription?.current_period_end?String(subscription.current_period_end):null;
+  const status=["active","trial"].includes(configuredStatus)&&currentPeriodEnd&&currentPeriodEnd<=new Date().toISOString()?"expired":configuredStatus;
+  return {subscription:{planName:String(subscription?.plan_name??"Unconfigured"),status,configuredStatus,seatLimit:Number(subscription?.seat_limit??0),currentPeriodEnd,activeUsers},enabledFeatures:configured?enabledRows.map(row=>String(row.feature_key)).filter(isFeatureKey):FEATURE_CATALOG.map(item=>item.key)};
 }
 
 export async function listTenantAccess(user:SessionUser):Promise<TenantAccessSummary[]>{
@@ -47,16 +49,16 @@ export async function requireFeaturePage(user:SessionUser,key:FeatureKey){
   }
 }
 
-export async function updateTenantAccess(user:SessionUser,input:{tenantId?:string;seatLimit:number;planName:string;status:"trial"|"active"|"past_due"|"suspended"|"cancelled";enabledFeatures:FeatureKey[]}){
+export async function updateTenantAccess(user:SessionUser,input:{tenantId?:string;seatLimit:number;planName:string;status:"trial"|"active"|"past_due"|"suspended"|"cancelled";currentPeriodEnd?:string|null;enabledFeatures:FeatureKey[]}){
   if(!user.isPlatformAdmin)throw Object.assign(new Error("Platform administrator access required"),{status:403});
   const c=await db(),tenantId=input.tenantId??user.tenantId,tenant=(await c.execute({sql:"SELECT id FROM tenants WHERE id=?",args:[tenantId]})).rows[0];
   if(!tenant)throw Object.assign(new Error("Business workspace not found"),{status:404});
   const now=new Date().toISOString(),enabled=new Set(input.enabledFeatures),activeUsers=Number((await c.execute({sql:"SELECT count(*) count FROM users WHERE tenant_id=? AND active=1",args:[tenantId]})).rows[0].count);
   if(input.seatLimit<activeUsers)throw Object.assign(new Error(`Seat limit cannot be below ${activeUsers} active users`),{status:409});
   await c.batch([
-    {sql:"INSERT INTO tenant_subscriptions(tenant_id,plan_name,status,seat_limit,current_period_end,updated_at) VALUES(?,?,?,?,NULL,?) ON CONFLICT(tenant_id) DO UPDATE SET plan_name=excluded.plan_name,status=excluded.status,seat_limit=excluded.seat_limit,updated_at=excluded.updated_at",args:[tenantId,input.planName,input.status,input.seatLimit,now]},
+    {sql:"INSERT INTO tenant_subscriptions(tenant_id,plan_name,status,seat_limit,current_period_end,updated_at) VALUES(?,?,?,?,?,?) ON CONFLICT(tenant_id) DO UPDATE SET plan_name=excluded.plan_name,status=excluded.status,seat_limit=excluded.seat_limit,current_period_end=excluded.current_period_end,updated_at=excluded.updated_at",args:[tenantId,input.planName,input.status,input.seatLimit,input.currentPeriodEnd??null,now]},
     ...FEATURE_CATALOG.map(feature=>({sql:"INSERT INTO tenant_features(tenant_id,feature_key,enabled,updated_by,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(tenant_id,feature_key) DO UPDATE SET enabled=excluded.enabled,updated_by=excluded.updated_by,updated_at=excluded.updated_at",args:[tenantId,feature.key,enabled.has(feature.key)?1:0,user.id,now]})),
-    {sql:"INSERT INTO audit_events VALUES(?,?,?,?,?,?,?,?,?,?)",args:[randomUUID(),tenantId,user.id,"subscription.access_updated","tenant",tenantId,randomUUID(),"success",JSON.stringify({platformActorTenantId:user.tenantId,planName:input.planName,status:input.status,seatLimit:input.seatLimit,enabledFeatures:[...enabled]}),now]}
+    {sql:"INSERT INTO audit_events VALUES(?,?,?,?,?,?,?,?,?,?)",args:[randomUUID(),tenantId,user.id,"subscription.access_updated","tenant",tenantId,randomUUID(),"success",JSON.stringify({platformActorTenantId:user.tenantId,planName:input.planName,status:input.status,currentPeriodEnd:input.currentPeriodEnd??null,seatLimit:input.seatLimit,enabledFeatures:[...enabled]}),now]}
   ],"write");
   return tenantAccessForTenant(tenantId);
 }

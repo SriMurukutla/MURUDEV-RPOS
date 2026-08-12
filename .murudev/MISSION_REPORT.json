@@ -1,19 +1,18 @@
 {
-  "summary":"Implemented a founder-only cross-tenant subscription console. Platform administrators can now select any business workspace and assign its plan, lifecycle status, purchased user-seat limit, and enabled modules without entering that tenant's operating scope. Updates remain tenant-audited, feature enforcement remains server-side, and business administrators remain unable to change commercial entitlements. Added cross-tenant isolation coverage and updated product documentation.",
-  "current_product_assessment":"RPOS has a strong tested retail operations core with tenant-scoped authentication, POS, inventory, procurement, returns, accounting, reporting, external request adapters, feature entitlements, and seat enforcement. The prior entitlement UI only managed the founder's current tenant; this cycle closed that material SaaS-control gap. Native spreadsheet, document, and presentation applications are still absent, and independent release approval is still required.",
-  "next_action":"Build the native document workspace foundation: tenant-scoped document metadata, revisions, autosave, permissions, and a practical spreadsheet grid with formulas and CSV/XLSX-compatible import-export boundaries before adding word-processing and presentation editors.",
+  "summary":"Implemented enforceable subscription term expiration and closed direct-route feature bypasses for catalog, inventory, accounting, and reports. The founder console can now set an access-through date, expired workspaces fail closed, and entitlement changes retain audit evidence. Added regression coverage for expired and future subscription terms.",
+  "current_product_assessment":"RPOS has a strong tested operational ERP/POS base with tenant-scoped feature controls, founder-only entitlement management, seat enforcement, and subscription status enforcement. This cycle made subscription periods commercially enforceable. The larger mission remains incomplete because native document, spreadsheet, and presentation applications and additional industry packs are not yet implemented.",
+  "next_action":"Build the native document workspace foundation with tenant-scoped documents, folders, autosave/version history, permissions, and a practical word-processing editor before extending the same storage model to spreadsheets and presentations.",
   "completion_claim":false,
   "requires_owner":false,
   "blockers":[],
   "assets_needed":[],
   "tests_run":[
-    "npm run typecheck (passed)",
-    "npm run lint (passed)",
-    "node --test --experimental-strip-types tests/features.test.ts tests/feature-api.test.ts (7 passed)",
-    "npm test within npm run check (82 passed)",
-    "tests/e2e sale suite within npm run check (8 passed)",
-    "npm run build (passed, 45 pages generated)",
-    "Playwright browser suite attempted; browser launch denied by macOS sandbox Mach port permission before any test executed"
+    "npm test: 85 passed",
+    "npm run typecheck: passed",
+    "npm run lint: passed",
+    "npm run build: passed",
+    "checkout E2E node suite: 8 passed",
+    "Playwright browser suite: attempted; Chromium launch blocked by macOS Mach bootstrap permission denial (environmental, before application execution)"
   ],
-  "confidence":0.94
+  "confidence":92
 }
