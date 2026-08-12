@@ -1,11 +1,11 @@
 {
-  "summary":"Implemented practical SCM replenishment controls: location-scoped reorder points and suggested quantities, low-stock alerts, an auditable policy API, schema migration, and one-click purchase-order drafts prefilled from low inventory.",
-  "current_product_assessment":"RPOS now has strong runnable POS, tax, split payment, drawer, CRM, catalog/barcode, inventory transfer, procurement, and accounting foundations. Replenishment now connects inventory policy to purchasing, but external communications/order ingestion, real payment providers, restaurant workflows, and broader supplier lifecycle remain future work.",
-  "next_action":"Build an integration inbox with provider-neutral email, WhatsApp, and Telegram adapters that safely stages inbound customer order requests for review before creating sales orders.",
+  "summary":"Implemented a production-oriented omnichannel order-request inbox: staff can capture manual, email, WhatsApp, and Telegram requests, preserve provider references, link CRM customers, triage lifecycle status, and access the workflow from ERP navigation. Added tenant/location enforcement, input validation, external-reference deduplication, append-oriented audits, schema migration 9, responsive UX, documentation, and domain/migration tests.",
+  "current_product_assessment":"RPOS now has strong practical POS, managed tax, split payment entry, cash drawer, inventory transfer/replenishment, procurement, CRM, accounting, barcode printing, and a secure omnichannel intake foundation. Automatic provider ingestion and outbound supplier messaging still require adapter and credential-management work; real payment gateway processing remains intentionally unimplemented.",
+  "next_action":"Build a secure integration hub with encrypted deployment-supplied connector configuration, signed webhook ingestion, idempotent provider adapters, delivery/retry logs, and conversion of accepted order requests into sales orders before adding live email, WhatsApp, or Telegram credentials.",
   "completion_claim":false,
   "requires_owner":false,
   "blockers":[],
   "assets_needed":[],
-  "tests_run":["npm run typecheck (passed)","npm test (56 passed)","npm run test:e2e:inner API suite (7 passed)","npm run build (passed)","npm run check (unit/API passed; browser phase blocked by local Chrome SIGABRT launch failure)"],
+  "tests_run":["npm run typecheck (passed)","npm run lint (passed)","npm test (58 passed)","node domain E2E suite via npm run check (7 passed)","npm run build (passed, including /api/order-requests and /erp/orders)","Playwright browser suite attempted via npm run check; 3 tests could not launch local Google Chrome because it aborted with SIGABRT/EPERM in the execution environment"],
   "confidence":0.93
 }

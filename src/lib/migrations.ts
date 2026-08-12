@@ -1,6 +1,6 @@
 import type {Client} from "./db.ts";
 
-export const LATEST_SCHEMA_VERSION=8;
+export const LATEST_SCHEMA_VERSION=9;
 
 type Migration={version:number;name:string;statements:string[]};
 
@@ -59,6 +59,11 @@ const migrations:Migration[]=[
     "ALTER TABLE inventory ADD COLUMN reorder_point INTEGER NOT NULL DEFAULT 0 CHECK(reorder_point>=0)",
     "ALTER TABLE inventory ADD COLUMN reorder_quantity INTEGER NOT NULL DEFAULT 0 CHECK(reorder_quantity>=0)",
     "CREATE INDEX inventory_replenishment_queue ON inventory(tenant_id,location_id,reorder_point,on_hand)"
+  ]},
+  {version:9,name:"omnichannel-order-requests",statements:[
+    "CREATE TABLE order_requests(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,location_id TEXT NOT NULL,customer_id TEXT,channel TEXT NOT NULL CHECK(channel IN ('manual','email','whatsapp','telegram')),external_reference TEXT,contact_name TEXT NOT NULL,contact_value TEXT,request_text TEXT NOT NULL,status TEXT NOT NULL DEFAULT 'new' CHECK(status IN ('new','reviewing','accepted','declined')),assigned_to TEXT,created_by TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL)",
+    "CREATE UNIQUE INDEX order_requests_external_dedupe ON order_requests(tenant_id,channel,external_reference) WHERE external_reference IS NOT NULL",
+    "CREATE INDEX order_requests_queue ON order_requests(tenant_id,location_id,status,created_at)"
   ]}
 ];
 
@@ -79,6 +84,7 @@ export async function migrate(client:Client){
     if(has("index","tenders_tenant_sale")&&has("index","tenders_tenant_shift"))legacyVersions.push(6);
     if(has("table","cash_drawer_movements")&&has("index","cash_drawer_movements_shift"))legacyVersions.push(7);
     if(columns("inventory").has("reorder_point")&&columns("inventory").has("reorder_quantity")&&has("index","inventory_replenishment_queue"))legacyVersions.push(8);
+    if(has("table","order_requests")&&has("index","order_requests_external_dedupe")&&has("index","order_requests_queue"))legacyVersions.push(9);
     const baseline=client.raw.transaction(()=>{for(const version of legacyVersions){const migration=migrations.find(item=>item.version===version)!;client.raw.prepare("INSERT INTO schema_migrations VALUES(?,?,?)").run(version,migration.name,new Date().toISOString());}});
     baseline();
   }

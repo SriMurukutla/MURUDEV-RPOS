@@ -42,5 +42,7 @@ Database startup applies ordered, transactional migrations recorded in `schema_m
 
 RPOS 0.1.0 records a clearly identified non-provider tender and renders a basic receipt. It does not process real funds, provide fiscal certification, offer offline operation, or include deferred modules 012–042. The demo credentials are seed data, not a secret or production account. Independent human review remains required before release.
 
+The practical operations build also includes a location-scoped order-request inbox. Staff can capture email, WhatsApp, Telegram, phone, or in-person requests with an external source reference, link a CRM customer, and move the request through review, acceptance, or decline. Provider credentials and automatic mailbox/chat ingestion are intentionally not bundled; adapters can submit into the same validated workflow without storing secrets in the repository.
+
 For module details see `docs/modules/`; recovery state is in `docs/CURRENT_PROJECT_STATE.md` and `docs/RESUME_PROMPT.md`.
 Database recovery procedures are documented in `docs/operations/backup-restore.md` and continuously rehearsed by the test suite.
