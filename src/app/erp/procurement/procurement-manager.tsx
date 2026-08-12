@@ -1,1 +1,81 @@
-"use client";import {CheckCircle2,PackagePlus,Plus,Truck} from "lucide-react";import {useState} from "react";import {money} from "@/lib/domain";type Supplier={id:string;name:string};type Order={id:string;order_number:string;status:string;total_cents:number;supplier_name:string;line_count:number};type Item={id:string;name:string;sku:string};type Data={suppliers:Supplier[];orders:Order[];items:Item[]};export function ProcurementManager({initial,canManage}:{initial:Data;canManage:boolean}){const [data,setData]=useState(initial),[view,setView]=useState<"supplier"|"order"|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState("");async function send(payload:unknown){setBusy(true);setError("");try{const r=await fetch("/api/procurement",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)}),j=await r.json();if(!r.ok)throw new Error(j.error.message);const fresh=await fetch("/api/procurement"),body=await fresh.json();setData(body.data);setView(null);}catch(e){setError(e instanceof Error?e.message:"Operation failed")}finally{setBusy(false)}}async function supplier(f:FormData){await send({action:"supplier",name:String(f.get("name")),email:String(f.get("email")),phone:String(f.get("phone"))})}async function order(f:FormData){await send({action:"order",supplierId:String(f.get("supplierId")),note:String(f.get("note")),lines:[{itemId:String(f.get("itemId")),quantity:Number(f.get("quantity")),unitCostCents:Math.round(Number(f.get("unitCost"))*100)}]})}return <><div className="page-heading"><div><span className="eyebrow">SUPPLY CHAIN</span><h1>Procurement</h1><p>Suppliers, purchase orders, and inventory receiving</p></div>{canManage&&<div className="heading-actions"><button className="secondary" onClick={()=>setView("supplier")}><Plus/>Supplier</button><button className="primary" onClick={()=>setView("order")}><PackagePlus/>Purchase order</button></div>}</div><section className="panel resource-panel"><div className="table-toolbar"><b>Purchase orders</b><span>{data.orders.length} orders · {data.suppliers.length} suppliers</span></div>{data.orders.length?<div className="data-list">{data.orders.map(o=><div key={o.id}><div className="resource-icon"><Truck/></div><div><b>{o.order_number}</b><span>{o.supplier_name} · {o.line_count} line(s)</span></div><strong>{money(o.total_cents)}</strong>{o.status==="ordered"&&canManage?<button className="secondary" disabled={busy} onClick={()=>send({action:"receive",orderId:o.id})}>Receive</button>:<span className="success-text"><CheckCircle2/> Received</span>}</div>)}</div>:<div className="empty"><Truck/><b>No purchase orders</b><p>Add a supplier and place an order to begin replenishment.</p></div>}</section>{view&&<div className="modal-backdrop"><section className="modal" role="dialog" aria-modal="true"><header><h2>{view==="supplier"?"Add supplier":"Create purchase order"}</h2></header><form action={view==="supplier"?supplier:order}>{view==="supplier"?<><label>Name<input name="name" required minLength={2}/></label><label>Email<input name="email" type="email"/></label><label>Phone<input name="phone"/></label></>:<><label>Supplier<select name="supplierId" required defaultValue=""><option value="" disabled>Select supplier</option>{data.suppliers.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select></label><label>Item<select name="itemId" required defaultValue=""><option value="" disabled>Select item</option>{data.items.map(i=><option key={i.id} value={i.id}>{i.name} · {i.sku}</option>)}</select></label><div className="form-grid"><label>Quantity<input name="quantity" type="number" min="1" required/></label><label>Unit cost<input name="unitCost" type="number" min="0" step="0.01" required/></label></div><label>Note<textarea name="note" maxLength={500}/></label></>}{error&&<div className="error">{error}</div>}<footer><button type="button" className="secondary" onClick={()=>setView(null)}>Cancel</button><button className="primary" disabled={busy}>{busy?"Saving…":"Save"}</button></footer></form></section></div>}</>}
+"use client";
+
+import { CheckCircle2, PackagePlus, Plus, Trash2, Truck } from "lucide-react";
+import { useState } from "react";
+import { money } from "@/lib/domain";
+
+type Supplier = { id: string; name: string };
+type Order = { id: string; order_number: string; status: string; total_cents: number; supplier_name: string; line_count: number };
+type Item = { id: string; name: string; sku: string };
+type Data = { suppliers: Supplier[]; orders: Order[]; items: Item[] };
+type DraftLine = { key: string; itemId: string; quantity: string; unitCost: string };
+
+const newLine = (): DraftLine => ({ key: crypto.randomUUID(), itemId: "", quantity: "1", unitCost: "" });
+
+export function ProcurementManager({ initial, canManage }: { initial: Data; canManage: boolean }) {
+  const [data, setData] = useState(initial);
+  const [view, setView] = useState<"supplier" | "order" | null>(null);
+  const [lines, setLines] = useState<DraftLine[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  const estimatedTotal = lines.reduce((total, line) => {
+    const quantity = Number(line.quantity);
+    const cost = Math.round(Number(line.unitCost) * 100);
+    return total + (Number.isSafeInteger(quantity) && Number.isSafeInteger(cost) ? quantity * cost : 0);
+  }, 0);
+
+  function openOrder() {
+    setError("");
+    setLines([newLine()]);
+    setView("order");
+  }
+
+  function updateLine(key: string, field: keyof Omit<DraftLine, "key">, value: string) {
+    setLines((current) => current.map((line) => line.key === key ? { ...line, [field]: value } : line));
+  }
+
+  async function send(payload: unknown) {
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch("/api/procurement", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error?.message ?? "Operation failed");
+      const fresh = await fetch("/api/procurement");
+      const body = await fresh.json();
+      if (!fresh.ok) throw new Error(body.error?.message ?? "Could not refresh procurement data");
+      setData(body.data);
+      setView(null);
+      setLines([]);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Operation failed");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function supplier(form: FormData) {
+    await send({ action: "supplier", name: String(form.get("name")), email: String(form.get("email")), phone: String(form.get("phone")) });
+  }
+
+  async function order(form: FormData) {
+    const chosen = lines.map((line) => line.itemId);
+    if (new Set(chosen).size !== chosen.length) {
+      setError("Each product can appear only once on a purchase order.");
+      return;
+    }
+    const parsedLines = lines.map((line) => ({ itemId: line.itemId, quantity: Number(line.quantity), unitCostCents: Math.round(Number(line.unitCost) * 100) }));
+    if (!parsedLines.length || parsedLines.some((line) => !line.itemId || !Number.isSafeInteger(line.quantity) || line.quantity < 1 || !Number.isSafeInteger(line.unitCostCents) || line.unitCostCents < 0)) {
+      setError("Complete every line with a product, whole-number quantity, and valid unit cost.");
+      return;
+    }
+    await send({ action: "order", supplierId: String(form.get("supplierId")), note: String(form.get("note")), lines: parsedLines });
+  }
+
+  return <>
+    <div className="page-heading"><div><span className="eyebrow">SUPPLY CHAIN</span><h1>Procurement</h1><p>Suppliers, multi-line purchase orders, and inventory receiving</p></div>{canManage && <div className="heading-actions"><button className="secondary" onClick={() => { setError(""); setView("supplier"); }}><Plus />Supplier</button><button className="primary" onClick={openOrder} disabled={!data.suppliers.length || !data.items.length}><PackagePlus />Purchase order</button></div>}</div>
+    <section className="panel resource-panel"><div className="table-toolbar"><b>Purchase orders</b><span>{data.orders.length} orders · {data.suppliers.length} suppliers</span></div>{data.orders.length ? <div className="data-list">{data.orders.map((purchaseOrder) => <div key={purchaseOrder.id}><div className="resource-icon"><Truck /></div><div><b>{purchaseOrder.order_number}</b><span>{purchaseOrder.supplier_name} · {purchaseOrder.line_count} line(s)</span></div><strong>{money(purchaseOrder.total_cents)}</strong>{purchaseOrder.status === "ordered" && canManage ? <button className="secondary" disabled={busy} onClick={() => send({ action: "receive", orderId: purchaseOrder.id })}>Receive</button> : <span className="success-text"><CheckCircle2 /> Received</span>}</div>)}</div> : <div className="empty"><Truck /><b>No purchase orders</b><p>Add a supplier and place an order to begin replenishment.</p></div>}</section>
+    {view && <div className="modal-backdrop"><section className={`modal${view === "order" ? " procurement-modal" : ""}`} role="dialog" aria-modal="true" aria-labelledby="procurement-dialog-title"><header><div><span className="eyebrow">SUPPLY CHAIN</span><h2 id="procurement-dialog-title">{view === "supplier" ? "Add supplier" : "Create purchase order"}</h2>{view === "order" && <p>Build one order with all products required from this supplier.</p>}</div></header><form action={view === "supplier" ? supplier : order}>{view === "supplier" ? <><label>Name<input name="name" required minLength={2} maxLength={120} autoFocus /></label><label>Email<input name="email" type="email" maxLength={254} /></label><label>Phone<input name="phone" maxLength={32} /></label></> : <><label>Supplier<select name="supplierId" required defaultValue="" autoFocus><option value="" disabled>Select supplier</option>{data.suppliers.map((supplier) => <option key={supplier.id} value={supplier.id}>{supplier.name}</option>)}</select></label><div className="po-lines"><div className="po-lines-heading"><b>Order lines</b><span>{lines.length} {lines.length === 1 ? "product" : "products"}</span></div>{lines.map((line, index) => <div className="po-line" key={line.key}><span className="po-line-number">{index + 1}</span><label>Product<select aria-label={`Product ${index + 1}`} required value={line.itemId} onChange={(event) => updateLine(line.key, "itemId", event.target.value)}><option value="" disabled>Select product</option>{data.items.map((item) => <option key={item.id} value={item.id} disabled={lines.some((other) => other.key !== line.key && other.itemId === item.id)}>{item.name} · {item.sku}</option>)}</select></label><label>Quantity<input aria-label={`Quantity ${index + 1}`} type="number" min="1" max="100000" step="1" required value={line.quantity} onChange={(event) => updateLine(line.key, "quantity", event.target.value)} /></label><label>Unit cost<input aria-label={`Unit cost ${index + 1}`} type="number" min="0" max="1000000" step="0.01" required value={line.unitCost} onChange={(event) => updateLine(line.key, "unitCost", event.target.value)} /></label><button type="button" className="icon-button" aria-label={`Remove line ${index + 1}`} disabled={lines.length === 1} onClick={() => setLines((current) => current.filter((item) => item.key !== line.key))}><Trash2 /></button></div>)}<div className="po-lines-footer"><button type="button" className="secondary" onClick={() => setLines((current) => [...current, newLine()])} disabled={lines.length >= Math.min(200, data.items.length)}><Plus />Add product</button><div><span>Estimated order total</span><strong>{money(estimatedTotal)}</strong></div></div></div><label>Supplier note<textarea name="note" maxLength={500} placeholder="Delivery window, contact, or receiving instructions" /></label></>}{error && <div className="error" role="alert">{error}</div>}<footer><button type="button" className="secondary" disabled={busy} onClick={() => { setView(null); setLines([]); setError(""); }}>Cancel</button><button className="primary" disabled={busy}>{busy ? "Saving…" : view === "order" ? `Create order · ${money(estimatedTotal)}` : "Save supplier"}</button></footer></form></section></div>}
+  </>;
+}

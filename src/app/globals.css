@@ -1173,6 +1173,44 @@ p {
   gap: 9px;
   margin-top: 5px;
 }
+.procurement-modal {
+  width: min(900px, calc(100vw - 32px));
+}
+.po-lines {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f8faf9;
+}
+.po-lines-heading, .po-lines-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.po-lines-heading span, .po-lines-footer span { color: var(--muted); font-size: 12px; }
+.po-lines-footer > div { display: grid; text-align: right; }
+.po-lines-footer strong { font-size: 20px; color: var(--green); }
+.po-line {
+  display: grid;
+  grid-template-columns: 28px minmax(220px, 1fr) 110px 130px 36px;
+  gap: 10px;
+  align-items: end;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+}
+.po-line-number { align-self: center; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #e5f1ed; color: var(--green); font-weight: 800; }
+.po-line .icon-button { height: 42px; }
+.po-line .icon-button svg { width: 17px; }
+@media (max-width: 760px) {
+  .po-line { grid-template-columns: 28px 1fr 36px; }
+  .po-line label { grid-column: 2; }
+  .po-line .icon-button { grid-column: 3; grid-row: 1; }
+}
 @media (max-width: 560px) {
   .form-grid,
   .form-grid.three {
