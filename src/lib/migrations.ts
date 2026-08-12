@@ -1,6 +1,6 @@
 import type {Client} from "./db.ts";
 
-export const LATEST_SCHEMA_VERSION=16;
+export const LATEST_SCHEMA_VERSION=17;
 
 type Migration={version:number;name:string;statements:string[]};
 
@@ -98,6 +98,13 @@ const migrations:Migration[]=[
   {version:16,name:"tender-payment-connector-attribution",statements:[
     "ALTER TABLE tenders ADD COLUMN payment_connector_id TEXT",
     "CREATE INDEX tenders_payment_connector ON tenders(tenant_id,payment_connector_id,created_at)"
+  ]},
+  {version:17,name:"partial-goods-receipts",statements:[
+    "ALTER TABLE goods_receipts RENAME TO goods_receipts_single",
+    "CREATE TABLE goods_receipts(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,location_id TEXT NOT NULL,purchase_order_id TEXT NOT NULL,received_by TEXT NOT NULL,created_at TEXT NOT NULL)",
+    "INSERT INTO goods_receipts SELECT * FROM goods_receipts_single",
+    "DROP TABLE goods_receipts_single",
+    "CREATE INDEX goods_receipts_purchase_order ON goods_receipts(tenant_id,purchase_order_id,created_at)"
   ]}
 ];
 
@@ -126,6 +133,7 @@ export async function migrate(client:Client){
     if(columns("sales").has("sales_order_id")&&has("index","sales_order_sale"))legacyVersions.push(14);
     if(has("table","sale_returns")&&has("table","sale_return_lines")&&has("table","refunds")&&has("index","sale_returns_sale")&&has("index","sale_return_lines_sale_line")&&has("index","refunds_sale_method"))legacyVersions.push(15);
     if(columns("tenders").has("payment_connector_id")&&has("index","tenders_payment_connector"))legacyVersions.push(16);
+    if(has("index","goods_receipts_purchase_order"))legacyVersions.push(17);
     const baseline=client.raw.transaction(()=>{for(const version of legacyVersions){const migration=migrations.find(item=>item.version===version)!;client.raw.prepare("INSERT INTO schema_migrations VALUES(?,?,?)").run(version,migration.name,new Date().toISOString());}});
     baseline();
   }

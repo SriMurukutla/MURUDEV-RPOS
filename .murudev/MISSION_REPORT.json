@@ -1,11 +1,16 @@
 {
-  "summary":"Completed payment-gateway attribution across checkout: configured connectors now persist on card tenders, split payments can select a connector, receipts identify the gateway, replay safety includes connector identity, and schema migration 16 upgrades existing databases. Added migration and end-to-end coverage and updated payment limitations documentation.",
-  "current_product_assessment":"RPOS has a strong production-oriented local vertical slice spanning POS, tax, drawers, inventory, CRM, orders, procurement, accounting, returns, barcode printing, and adapter-safe messaging. Payment connector configuration is now tied to actual tender records, but provider authorization/capture and reconciliation ingestion remain intentionally adapter-owned. The application compiles and all 70 unit/integration plus 8 Node end-to-end tests pass; browser execution is currently prevented by the host Chrome process aborting at launch.",
-  "next_action":"Implement an adapter-facing payment authorization/capture contract with webhook idempotency and reconciliation status, without storing cardholder data or provider secrets.",
+  "summary":"Implemented production-grade partial purchase-order receiving: location-scoped receiving detail, validated per-line quantities, multiple goods receipts per order, incremental stock ledger updates, per-receipt balanced accounting postings, completion state only after every line is received, API support, migration 17, and regression coverage.",
+  "current_product_assessment":"RPOS is a strong runnable operations vertical slice with tax profiles, split/external tenders, cash drawer shifts, barcode printing, CRM, omnichannel order intake, procurement, returns, accounting, and reporting. The new partial-receipt domain closes a material real-world SCM integrity gap, though the procurement UI still uses the legacy receive-all action and broader restaurant/service industry packs and live provider adapters remain future work.",
+  "next_action":"Expose the new per-line partial receiving workflow in the Procurement UI with receiving history, discrepancy notes, and browser coverage.",
   "completion_claim":false,
   "requires_owner":false,
-  "blockers":["Playwright browser smoke tests could not launch the installed Google Chrome binary; Chrome exited with SIGABRT before any page opened."],
+  "blockers":[],
   "assets_needed":[],
-  "tests_run":["npm run typecheck (passed)","npm run lint (passed)","npm test: 70 passed", "Node end-to-end checkout suite: 8 passed", "Playwright browser suite: 4 not executed because Chrome aborted at launch", "npm run build (passed, 42 routes generated)"],
+  "tests_run":[
+    "node --test --experimental-strip-types tests/procurement.test.ts tests/migrations.test.ts (8 passed)",
+    "npm run typecheck (passed)",
+    "npm run lint (passed, including static security checks)",
+    "npm run build (passed)"
+  ],
   "confidence":0.93
 }
