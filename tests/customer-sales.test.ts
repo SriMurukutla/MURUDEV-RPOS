@@ -15,7 +15,7 @@ test("checkout links a tenant-safe customer and exposes purchase history",async(
   try{
     const customer=await createCustomer(user,{displayName:"Jamie Rivera",email:"jamie@example.com",phone:null,address:null,marketingEmail:false,marketingSms:false,note:null});
     await openShift(user,0);
-    const sale=await checkout(user,{idempotencyKey:"customer-sale-001",customerId:customer.id,tenderedCents:1000,lines:[{itemId:"item-1",quantity:1}]});
+    const sale=await checkout(user,{idempotencyKey:"customer-sale-001",customerId:customer.id,tenderedCents: 1000,tenderMethod:"cash",lines:[{itemId:"item-1",quantity:1}]});
     assert.equal(sale.customer?.name,"Jamie Rivera");
     const profile=await getCustomer(user,customer.id);
     assert.equal(profile.history.length,1);assert.equal(profile.history[0].receipt_number,sale.receiptNumber);
@@ -28,7 +28,7 @@ test("checkout rejects a customer outside the authenticated tenant",async()=>{
   try{
     const c=await db(),now=new Date().toISOString();await c.execute("CREATE TABLE IF NOT EXISTS customers(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,customer_number TEXT NOT NULL,display_name TEXT NOT NULL,email TEXT,phone TEXT,status TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL)");await c.execute({sql:"INSERT INTO customers VALUES(?,?,?,?,?,?,?,?,?)",args:["outside-customer","other-tenant","CUS-OTHER","Private Customer",null,null,"active",now,now]});
     await openShift(user,0);
-    await assert.rejects(checkout(user,{idempotencyKey:"customer-scope-001",customerId:"outside-customer",tenderedCents:1000,lines:[{itemId:"item-1",quantity:1}]}),/not available/);
+    await assert.rejects(checkout(user,{idempotencyKey:"customer-scope-001",customerId:"outside-customer",tenderedCents: 1000,tenderMethod:"cash",lines:[{itemId:"item-1",quantity:1}]}),/not available/);
     assert.equal(Number((await c.execute("SELECT count(*) n FROM sales")).rows[0].n),0);
   }finally{await resetForTests();await rm(dir,{recursive:true,force:true});}
 });

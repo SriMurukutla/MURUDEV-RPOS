@@ -1,12 +1,12 @@
 {
   "project_id": "RPOS",
   "display_name": "RPOS Global ERP",
-  "vision": "lets update to the final candidate in 15 cycles",
+  "vision": "add more realistic features mising tax selections , payment entry , cash drawer , inventory merge , its not just for grocery it also should be able to use in other industries like food , restaurant , electronics , grocery marts etc so i want this to be more realistic  check the internet it should have crm , scm , sap related kind of applicaiton usage possibilities and also it should be having an option to integrate mail , what app telegram etc for extracting the ordger requests sent by the customers and also create order request from us to the vendors r the supplier to replenish the inventory also i want a section to create the barcode and also printer capabilities and payment gateway option etc",
   "target": "",
   "constraints": "",
   "allow_web_research": false,
   "allow_ai_assets": false,
-  "created": "2026-08-12T01:51:22.678084+00:00",
+  "created": "2026-08-12T03:54:54.102447+00:00",
   "mode": "autonomous-self-planning",
   "owner_approval_policy": "No approval for normal implementation; stop only for destructive/high-risk blockers."
 }

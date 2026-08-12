@@ -14,6 +14,10 @@ npm run dev
 
 Open http://localhost:3000 and sign in with `admin@rpos.local` / `RposDemo!2026`. Local data is created at `data/rpos.db`. Set a strong `SESSION_SECRET` for any shared deployment; never commit `.env`.
 
+If you open the development preview through a different loopback or LAN
+hostname, add that hostname to the comma-separated `RPOS_DEV_ORIGINS` value and
+restart the server. Do not add public wildcard domains.
+
 ## Verify
 
 ```bash

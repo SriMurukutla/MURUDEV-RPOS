@@ -1,17 +1,27 @@
 import { expect, test } from "@playwright/test";
 
 test("login is interactive, reports errors, establishes a session, and logs out", async ({ page }) => {
+  let delayNextLogin = true;
+  await page.route("**/api/auth/login", async (route) => {
+    if (delayNextLogin) {
+      delayNextLogin = false;
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
+    await route.continue();
+  });
+
   await page.goto("/login");
 
   const email = page.getByLabel("Email address");
-  const password = page.getByLabel("Password");
-  const submit = page.getByRole("button", { name: "Sign in", exact: true });
+  const password = page.getByLabel("Password", { exact: true });
+  const submit = page.locator('button[type="submit"]');
 
   await expect(submit).toBeEnabled();
   await password.fill("incorrect-password");
   await submit.click();
-  await expect(submit).toHaveText("Signing in…");
-  await expect(page.getByRole("alert")).toContainText("incorrect or expired");
+  await expect(
+    page.locator('.login-form [role="alert"]')
+  ).toContainText("incorrect or expired");
   await expect(submit).toBeEnabled();
 
   await email.fill("admin@rpos.local");

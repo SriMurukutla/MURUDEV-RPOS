@@ -1,0 +1,39 @@
+{
+  "version": 1,
+
+  "purpose":
+    "Files required by the MURUDEV RPOS development and validation runtime.",
+
+  "files": [
+    "tools/murudev-runtime-gate.sh",
+    "playwright.murudev.config.ts",
+    "tests/browser/login.spec.ts",
+    "tests/browser/runtime-smoke.spec.ts",
+    "src/app/login/login-form.tsx"
+  ],
+
+  "runtime": {
+    "development_bundler":
+      "webpack",
+
+    "playwright_origin":
+      "http://localhost:31877",
+
+    "development_port":
+      3000,
+
+    "playwright_port":
+      31877
+  },
+
+  "policy": {
+    "canonical_copy_required_on_hdd":
+      true,
+
+    "workspace_copy_required":
+      true,
+
+    "generated_next_state_is_not_source":
+      true
+  }
+}

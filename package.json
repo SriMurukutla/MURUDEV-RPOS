@@ -4,15 +4,18 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --webpack",
     "build": "next build",
     "start": "next start",
     "lint": "node tools/lint.mjs",
     "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
     "test": "node --test --experimental-strip-types tests/*.test.ts",
-    "test:e2e": "node --test --experimental-strip-types tests/e2e/*.test.ts && playwright test",
+    "test:e2e": "bash tools/murudev-runtime-gate.sh npm run test:e2e:inner",
     "test:e2e:browser": "playwright test",
-    "check": "npm run typecheck && npm run lint && npm test && npm run test:e2e && npm run build"
+    "check": "bash tools/murudev-runtime-gate.sh npm run check:inner",
+    "dev:playwright": "next dev --webpack --hostname localhost --port 31877",
+    "test:e2e:inner": "node --test --experimental-strip-types tests/e2e/*.test.ts && playwright test --config=playwright.murudev.config.ts",
+    "check:inner": "npm run typecheck && npm run lint && npm test && npm run test:e2e:inner && npm run build"
   },
   "dependencies": {
     "bcryptjs": "3.0.3",

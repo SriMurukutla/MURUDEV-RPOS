@@ -7,6 +7,15 @@ export type RequestSecurityInput={
   expectedOrigin:string;
 };
 
+export function addressedOrigin(headers:{get(name:string):string|null},fallbackOrigin:string){
+  const forwardedHost=headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  const host=forwardedHost||headers.get("host");
+  if(!host)return fallbackOrigin;
+  const fallback=new URL(fallbackOrigin);
+  const forwardedProto=headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+  return `${forwardedProto||fallback.protocol.replace(":","")}://${host}`;
+}
+
 /**
  * Reject browser requests that could use an ambient session cookie across
  * origins. Requests without browser metadata remain available to same-origin
