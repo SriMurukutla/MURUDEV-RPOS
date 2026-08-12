@@ -1,11 +1,11 @@
 {
-  "summary":"Hardened the reported unresponsive login workflow: successful authentication now performs a full protected-page navigation so the new HTTP-only session cookie cannot race stale App Router state, login requests have an explicit 15-second timeout with a visible recovery message, and requests are explicitly same-origin/no-store. Strengthened the browser regression to wait for the actual protected navigation and corrected Playwright's production server command for Next.js standalone output.",
-  "current_product_assessment":"The production build, 45 unit/API/security tests, and 5 checkout integration tests pass. Login API behavior, session creation, invalid-credential feedback, rate limiting, MFA, scope enforcement, and logout are covered. The browser workflow test is implemented but this restricted macOS runner prevents Chromium from registering its Mach service, so final browser execution still needs a normal runner.",
-  "next_action":"Run the Playwright login regression in CI or an unrestricted host, then inspect and harden error/loading states in the next critical register-to-checkout workflow.",
+  "summary":"Hardened the critical POS checkout retry workflow. The client now preserves one idempotency key for the same pending cart across timeouts, network failures, and server errors, allowing an uncertain submission to safely retrieve the original sale instead of creating a duplicate. Checkout has an explicit timeout, same-origin/no-store request semantics, resilient non-JSON error handling, and clear retry guidance. Receipts now show tendered cash and change, closing a cashier-facing money workflow gap.",
+  "current_product_assessment":"RPOS remains production-buildable and its 45 unit/API/security tests plus 5 checkout integration tests pass. Authentication and the protected navigation regression from the prior cycle remain implemented. The server already provided atomic, tenant-scoped, idempotent checkout; this cycle aligned the browser workflow with that guarantee. Independent browser execution and human release review are still outstanding, so this is not yet a final candidate.",
+  "next_action":"Add a browser end-to-end register-to-sale test that simulates an ambiguous checkout response and proves the retry reuses the idempotency key, produces one sale, and renders the recovered receipt; run it on an unrestricted CI/browser host.",
   "completion_claim":false,
   "requires_owner":false,
-  "blockers":["Browser verification cannot execute in this restricted runner: Chromium exits when macOS denies MachPortRendezvousServer registration (bootstrap_check_in permission denied)."],
+  "blockers":["Browser verification remains unavailable on this restricted macOS runner because Chromium cannot register its required Mach service; execute Playwright in CI or an unrestricted host."],
   "assets_needed":[],
-  "tests_run":["npm run typecheck (passed)","npm run lint (passed)","npm test (45 passed)","node --test --experimental-strip-types tests/e2e/*.test.ts (5 passed)","npm run build (passed)","PLAYWRIGHT_BROWSERS_PATH=.playwright-browsers npx playwright test (runner blocked before test by macOS Chromium sandbox permission)"],
-  "confidence":0.91
+  "tests_run":["npm run typecheck (passed)","npm run lint (passed)","npm test (45 passed)","node --test --experimental-strip-types tests/e2e/*.test.ts (5 passed)","npm run build (passed)"],
+  "confidence":0.93
 }
