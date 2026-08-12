@@ -1,6 +1,6 @@
 import type {Client} from "./db.ts";
 
-export const LATEST_SCHEMA_VERSION=14;
+export const LATEST_SCHEMA_VERSION=15;
 
 type Migration={version:number;name:string;statements:string[]};
 
@@ -86,6 +86,14 @@ const migrations:Migration[]=[
   {version:14,name:"sales-order-fulfillment",statements:[
     "ALTER TABLE sales ADD COLUMN sales_order_id TEXT",
     "CREATE UNIQUE INDEX sales_order_sale ON sales(tenant_id,sales_order_id) WHERE sales_order_id IS NOT NULL"
+  ]},
+  {version:15,name:"sale-returns-and-refunds",statements:[
+    "CREATE TABLE sale_returns(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,location_id TEXT NOT NULL,sale_id TEXT NOT NULL,return_number TEXT NOT NULL,idempotency_key TEXT NOT NULL,reason TEXT NOT NULL,subtotal_cents INTEGER NOT NULL CHECK(subtotal_cents>0),tax_cents INTEGER NOT NULL CHECK(tax_cents>=0),total_cents INTEGER NOT NULL CHECK(total_cents>0),created_by TEXT NOT NULL,created_at TEXT NOT NULL,UNIQUE(tenant_id,return_number),UNIQUE(tenant_id,idempotency_key))",
+    "CREATE TABLE sale_return_lines(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,return_id TEXT NOT NULL,sale_line_id TEXT NOT NULL,item_id TEXT NOT NULL,name TEXT NOT NULL,sku TEXT NOT NULL,quantity INTEGER NOT NULL CHECK(quantity>0),subtotal_cents INTEGER NOT NULL CHECK(subtotal_cents>0),tax_cents INTEGER NOT NULL CHECK(tax_cents>=0),total_cents INTEGER NOT NULL CHECK(total_cents>0),FOREIGN KEY(return_id) REFERENCES sale_returns(id))",
+    "CREATE TABLE refunds(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,return_id TEXT NOT NULL,sale_id TEXT NOT NULL,method TEXT NOT NULL CHECK(method IN ('cash','card_manual','other')),amount_cents INTEGER NOT NULL CHECK(amount_cents>0),provider_reference TEXT,created_at TEXT NOT NULL,FOREIGN KEY(return_id) REFERENCES sale_returns(id))",
+    "CREATE INDEX sale_returns_sale ON sale_returns(tenant_id,sale_id,created_at)",
+    "CREATE INDEX sale_return_lines_sale_line ON sale_return_lines(tenant_id,sale_line_id)",
+    "CREATE INDEX refunds_sale_method ON refunds(tenant_id,sale_id,method)"
   ]}
 ];
 
@@ -112,6 +120,7 @@ export async function migrate(client:Client){
     if(has("table","sales_orders")&&has("table","sales_order_lines")&&has("index","sales_orders_queue"))legacyVersions.push(12);
     if(has("table","purchase_order_deliveries")&&has("index","purchase_order_active_delivery")&&has("index","purchase_order_delivery_outbox"))legacyVersions.push(13);
     if(columns("sales").has("sales_order_id")&&has("index","sales_order_sale"))legacyVersions.push(14);
+    if(has("table","sale_returns")&&has("table","sale_return_lines")&&has("table","refunds")&&has("index","sale_returns_sale")&&has("index","sale_return_lines_sale_line")&&has("index","refunds_sale_method"))legacyVersions.push(15);
     const baseline=client.raw.transaction(()=>{for(const version of legacyVersions){const migration=migrations.find(item=>item.version===version)!;client.raw.prepare("INSERT INTO schema_migrations VALUES(?,?,?)").run(version,migration.name,new Date().toISOString());}});
     baseline();
   }

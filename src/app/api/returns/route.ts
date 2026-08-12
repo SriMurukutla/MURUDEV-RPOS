@@ -1,0 +1,5 @@
+import {requirePermission,session} from "@/lib/auth";
+import {createReturn} from "@/lib/returns";
+import {z} from "zod";
+const body=z.object({idempotencyKey:z.string().regex(/^[a-zA-Z0-9_-]{8,80}$/),saleId:z.string().min(1).max(80),reason:z.string().trim().min(3).max(160),method:z.enum(["cash","card_manual","other"]),reference:z.string().trim().max(80).nullable().optional(),lines:z.array(z.object({saleLineId:z.string().min(1).max(80),quantity:z.number().int().min(1).max(99)}).strict()).min(1).max(100)}).strict();
+export async function POST(req:Request){try{const u=requirePermission(await session(),"pos.sell"),parsed=body.safeParse(await req.json().catch(()=>null));if(!parsed.success)return Response.json({error:{code:"VALIDATION",message:parsed.error.issues[0]?.message??"Enter a valid return"}},{status:400});return Response.json({data:await createReturn(u,parsed.data)});}catch(error){const failure=error as Error&{status?:number},status=failure.status??500;return Response.json({error:{code:status===401?"UNAUTHORIZED":status===403?"DENIED":"RETURN_ERROR",message:status>=500?"Return could not be completed":failure.message}},{status});}}

@@ -42,7 +42,9 @@ Database startup applies ordered, transactional migrations recorded in `schema_m
 
 RPOS 0.1.0 records a clearly identified non-provider tender and renders a basic receipt. It does not process real funds, provide fiscal certification, offer offline operation, or include deferred modules 012–042. The demo credentials are seed data, not a secret or production account. Independent human review remains required before release.
 
-The practical operations build also includes a location-scoped order-request inbox. Staff can capture email, WhatsApp, Telegram, phone, or in-person requests with an external source reference, link a CRM customer, and move the request through review, acceptance, or decline. Administrators can issue revocable, location-scoped adapter credentials in Settings; email, WhatsApp, and Telegram bridges submit normalized requests through `/api/integrations/order-requests`. Credentials are shown once, stored only as hashes, and provider secrets remain outside RPOS.
+The practical operations build also includes a location-scoped return desk. Staff can select an original receipt, perform partial or full item returns against the original tender, restore inventory, and create balanced revenue/tax/refund reversals in one idempotent transaction. Card refunds record only a safe external gateway reference; providers remain adapter-owned.
+
+The order-request inbox captures email, WhatsApp, Telegram, phone, or in-person requests with an external source reference, links a CRM customer, and moves the request through review, acceptance, or decline. Administrators can issue revocable, location-scoped adapter credentials in Settings; email, WhatsApp, and Telegram bridges submit normalized requests through `/api/integrations/order-requests`. Credentials are shown once, stored only as hashes, and provider secrets remain outside RPOS.
 
 Procurement includes the reverse communication path: a vendor outbox can queue purchase orders for email, WhatsApp, or Telegram and track queued, sent, failed, and acknowledged states. Provider dispatch remains adapter-owned, so credentials and provider secrets are not stored in RPOS.
 
