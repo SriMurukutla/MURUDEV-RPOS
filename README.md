@@ -40,7 +40,7 @@ Next.js supplies the accessible responsive UI and route handlers. SQLite/libSQL 
 
 Database startup applies ordered, transactional migrations recorded in `schema_migrations`. Both clean installs and legacy unversioned databases are covered by migration tests; back up the database before deploying a new application version.
 
-RPOS 0.1.0 records a clearly identified non-provider tender and renders a basic receipt. It does not process real funds, provide fiscal certification, offer offline operation, or include deferred modules 012–042. The demo credentials are seed data, not a secret or production account. Independent human review remains required before release.
+RPOS 0.1.0 records cash, split, and externally approved terminal tenders and renders a basic receipt. Configured terminal/gateway attribution is retained for receipts and reconciliation, while provider authorization stays adapter-owned. It does not collect card data, process funds by itself, provide fiscal certification, or offer offline operation. The demo credentials are seed data, not a secret or production account. Independent human review remains required before release.
 
 The practical operations build also includes a location-scoped return desk. Staff can select an original receipt, perform partial or full item returns against the original tender, restore inventory, and create balanced revenue/tax/refund reversals in one idempotent transaction. Card refunds record only a safe external gateway reference; providers remain adapter-owned.
 

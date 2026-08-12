@@ -1,11 +1,11 @@
 {
-  "summary":"Implemented a production-oriented returns and refunds workflow: staff can perform partial or full receipt-based returns, restore location inventory atomically, refund only against an available original tender, record safe card refund references, reverse revenue and tax with balanced journals, and retain audit evidence. Added schema migration 15, API and ERP return desk, navigation, documentation, and three focused integrity/isolation tests.",
-  "current_product_assessment":"RPOS now covers the practical sell-through and correction loop alongside tax profiles, split payments, cash drawer, CRM, procurement, inventory transfers/replenishment, barcode printing, omnichannel order intake, vendor delivery outbox, and operational accounting. Core automated checks pass; browser automation is currently prevented by the host Chrome process aborting at launch, while the production build and non-browser suites pass.",
-  "next_action":"Add supplier invoices, accounts payable, payment scheduling, and three-way matching against purchase orders and goods receipts so procurement flows through a realistic finance settlement lifecycle.",
+  "summary":"Completed payment-gateway attribution across checkout: configured connectors now persist on card tenders, split payments can select a connector, receipts identify the gateway, replay safety includes connector identity, and schema migration 16 upgrades existing databases. Added migration and end-to-end coverage and updated payment limitations documentation.",
+  "current_product_assessment":"RPOS has a strong production-oriented local vertical slice spanning POS, tax, drawers, inventory, CRM, orders, procurement, accounting, returns, barcode printing, and adapter-safe messaging. Payment connector configuration is now tied to actual tender records, but provider authorization/capture and reconciliation ingestion remain intentionally adapter-owned. The application compiles and all 70 unit/integration plus 8 Node end-to-end tests pass; browser execution is currently prevented by the host Chrome process aborting at launch.",
+  "next_action":"Implement an adapter-facing payment authorization/capture contract with webhook idempotency and reconciliation status, without storing cardholder data or provider secrets.",
   "completion_claim":false,
   "requires_owner":false,
-  "blockers":[],
+  "blockers":["Playwright browser smoke tests could not launch the installed Google Chrome binary; Chrome exited with SIGABRT before any page opened."],
   "assets_needed":[],
-  "tests_run":["npm run typecheck (passed)","npm run lint (passed via npm run check)","npm test (70/70 passed via npm run check)","node --test --experimental-strip-types tests/returns.test.ts tests/migrations.test.ts (5/5 passed)","node --test --experimental-strip-types tests/e2e/*.test.ts (7/7 passed via npm run check)","Playwright browser suite (4 tests unable to launch: host Google Chrome exited with SIGABRT)","npm run build (passed; /api/returns and /erp/returns included)"],
+  "tests_run":["npm run typecheck (passed)","npm run lint (passed)","npm test: 70 passed", "Node end-to-end checkout suite: 8 passed", "Playwright browser suite: 4 not executed because Chrome aborted at launch", "npm run build (passed, 42 routes generated)"],
   "confidence":0.93
 }
