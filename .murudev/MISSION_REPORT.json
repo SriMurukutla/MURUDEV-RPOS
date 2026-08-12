@@ -1,16 +1,17 @@
 {
-  "summary":"Implemented production-grade partial purchase-order receiving: location-scoped receiving detail, validated per-line quantities, multiple goods receipts per order, incremental stock ledger updates, per-receipt balanced accounting postings, completion state only after every line is received, API support, migration 17, and regression coverage.",
-  "current_product_assessment":"RPOS is a strong runnable operations vertical slice with tax profiles, split/external tenders, cash drawer shifts, barcode printing, CRM, omnichannel order intake, procurement, returns, accounting, and reporting. The new partial-receipt domain closes a material real-world SCM integrity gap, though the procurement UI still uses the legacy receive-all action and broader restaurant/service industry packs and live provider adapters remain future work.",
-  "next_action":"Expose the new per-line partial receiving workflow in the Procurement UI with receiving history, discrepancy notes, and browser coverage.",
+  "summary":"Implemented a production-grade platform-owner boundary for tenant subscriptions and feature entitlements, added schema migration 19, restricted commercial controls to platform administrators, enforced POS and procurement entitlements at protected APIs, displayed live subscription state, and expanded fail-closed tests.",
+  "current_product_assessment":"The product is runnable and has substantial tenant-scoped POS, inventory, procurement, accounting, returns, ordering, integration, subscription, and security foundations. Commercial feature controls now have a distinct owner-only authorization boundary, but enforcement must still be extended systematically across every module API and tenant user provisioning must enforce purchased seats.",
+  "next_action":"Build the tenant user-management workflow with transactional seat-limit enforcement, role and location assignment, invite/password setup, and platform-console tenant selection so the owner can administer multiple customer businesses independently.",
   "completion_claim":false,
   "requires_owner":false,
   "blockers":[],
   "assets_needed":[],
   "tests_run":[
-    "node --test --experimental-strip-types tests/procurement.test.ts tests/migrations.test.ts (8 passed)",
     "npm run typecheck (passed)",
-    "npm run lint (passed, including static security checks)",
-    "npm run build (passed)"
+    "npm run lint (passed)",
+    "npm test (76 passed)",
+    "npm run build (passed)",
+    "npm run test:e2e:inner (8 API E2E passed; 5 browser tests could not launch installed Chrome because the sandboxed browser aborted with SIGABRT/EPERM)"
   ],
-  "confidence":0.93
+  "confidence":0.91
 }

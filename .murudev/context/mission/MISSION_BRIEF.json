@@ -1,12 +1,12 @@
 {
   "project_id": "RPOS",
   "display_name": "RPOS Global ERP",
-  "vision": "add more realistic features mising tax selections , payment entry , cash drawer , inventory merge , its not just for grocery it also should be able to use in other industries like food , restaurant , electronics , grocery marts etc so i want this to be more realistic  check the internet it should have crm , scm , sap related kind of applicaiton usage possibilities and also it should be having an option to integrate mail , what app telegram etc for extracting the ordger requests sent by the customers and also create order request from us to the vendors r the supplier to replenish the inventory also i want a section to create the barcode and also printer capabilities and payment gateway option etc",
+  "vision": "make the build realistic search for the bugs and developments where eevr it needed , and also i waant to integrate excel , power point , word kind of applications designed within the application no need to relay on 3rd party applications also i need settings like i can enable the features r disable based on the business requirement , if i sell to a grocery store they might need only few features , if i sell this to a food restraurant they need diffeent features, like that assess diffeent businesses and develop all the features but enable a feature to enable r disable those features that to only by the master admin , and if i seel i will disable on my own and sell and i will give admin to that particular business owner and he will create the users on his own that to i should have a access to give limitations because its subscription based they have to purchase the subscriotion od this product from me and then also the have to buy how many users they want kind of",
   "target": "",
-  "constraints": "",
-  "allow_web_research": false,
-  "allow_ai_assets": false,
-  "created": "2026-08-12T03:54:54.102447+00:00",
+  "constraints": "make the build realistic search for the bugs and developments where eevr it needed , and also i waant to integrate excel , power point , word kind of applications designed within the application no need to relay on 3rd party applications also i need settings like i can enable the features r disable based on the business requirement , if i sell to a grocery store they might need only few features , if i sell this to a food restraurant they need diffeent features, like that assess diffeent businesses and develop all the features but enable a feature to enable r disable those features that to only by the master admin , and if i seel i will disable on my own and sell and i will give admin to that particular business owner and he will create the users on his own that to i should have a access to give limitations because its subscription based they have to purchase the subscriotion od this product from me and then also the have to buy how many users they want kind of",
+  "allow_web_research": true,
+  "allow_ai_assets": true,
+  "created": "2026-08-12T18:28:33.683139+00:00",
   "mode": "autonomous-self-planning",
   "owner_approval_policy": "No approval for normal implementation; stop only for destructive/high-risk blockers."
 }

@@ -14,13 +14,14 @@ export async function ensureProcurementSchema(){
 
 export async function getPurchaseOrderReceiving(u:SessionUser,id:string){
   const c=await ensureProcurementSchema();
-  const order=(await c.execute({sql:"SELECT id,order_number,status FROM purchase_orders WHERE id=? AND tenant_id=? AND location_id=?",args:[id,u.tenantId,u.locationId]})).rows[0];
+  const order=(await c.execute({sql:"SELECT p.id,p.order_number,p.status,p.total_cents,p.note,p.created_at,p.received_at,s.name supplier_name FROM purchase_orders p JOIN suppliers s ON s.id=p.supplier_id AND s.tenant_id=p.tenant_id WHERE p.id=? AND p.tenant_id=? AND p.location_id=?",args:[id,u.tenantId,u.locationId]})).rows[0];
   if(!order)throw Object.assign(new Error("Purchase order not found"),{status:404});
   const lines=(await c.execute({sql:"SELECT l.id,i.name,i.sku,l.quantity,l.received_quantity,l.unit_cost_cents FROM purchase_order_lines l JOIN items i ON i.id=l.item_id AND i.tenant_id=l.tenant_id WHERE l.purchase_order_id=? AND l.tenant_id=? ORDER BY i.name",args:[id,u.tenantId]})).rows;
-  return {order,lines};
+  const receipts=(await c.execute({sql:"SELECT g.id,g.created_at,u.name received_by,COALESCE(sum(sl.delta*l.unit_cost_cents),0) total_cents,COALESCE(sum(sl.delta),0) unit_count FROM goods_receipts g JOIN users u ON u.id=g.received_by AND u.tenant_id=g.tenant_id LEFT JOIN stock_ledger sl ON sl.tenant_id=g.tenant_id AND sl.location_id=g.location_id AND sl.reason='goods_receipt:'||g.id LEFT JOIN purchase_order_lines l ON l.purchase_order_id=g.purchase_order_id AND l.tenant_id=g.tenant_id AND l.item_id=sl.item_id WHERE g.purchase_order_id=? AND g.tenant_id=? AND g.location_id=? GROUP BY g.id ORDER BY g.created_at DESC",args:[id,u.tenantId,u.locationId]})).rows;
+  return {order,lines,receipts};
 }
 
-export async function receivePurchaseOrderLines(u:SessionUser,id:string,requested:Array<{lineId:string;quantity:number}>){
+export async function receivePurchaseOrderLines(u:SessionUser,id:string,requested:Array<{lineId:string;quantity:number}>,note?:string|null){
   const c=await ensureProcurementSchema(),order=(await c.execute({sql:"SELECT * FROM purchase_orders WHERE id=? AND tenant_id=? AND location_id=? AND status='ordered'",args:[id,u.tenantId,u.locationId]})).rows[0];
   if(!order)throw Object.assign(new Error("Open purchase order not found"),{status:404});
   const lines=(await c.execute({sql:"SELECT l.*,v.on_hand,v.version FROM purchase_order_lines l JOIN inventory v ON v.item_id=l.item_id AND v.tenant_id=l.tenant_id WHERE l.purchase_order_id=? AND l.tenant_id=? AND v.location_id=?",args:[id,u.tenantId,u.locationId]})).rows;
@@ -33,7 +34,7 @@ export async function receivePurchaseOrderLines(u:SessionUser,id:string,requeste
   const statements:Statement[]=[{sql:"INSERT INTO goods_receipts VALUES(?,?,?,?,?,?)",args:[receiptId,u.tenantId,u.locationId,id,u.id,now]}];
   for(const line of lines){const quantity=quantities.get(String(line.id))??0;if(!quantity)continue;const balance=Number(line.on_hand)+quantity;statements.push({sql:"UPDATE inventory SET on_hand=?,version=version+1 WHERE tenant_id=? AND location_id=? AND item_id=? AND version=?",args:[balance,u.tenantId,u.locationId,line.item_id,line.version],expectedChanges:1},{sql:"UPDATE purchase_order_lines SET received_quantity=received_quantity+? WHERE id=? AND tenant_id=? AND received_quantity+?<=quantity",args:[quantity,line.id,u.tenantId,quantity],expectedChanges:1},{sql:"INSERT INTO stock_ledger VALUES(?,?,?,?,?,?,?,?,?)",args:[randomUUID(),u.tenantId,u.locationId,line.item_id,null,quantity,balance,`goods_receipt:${receiptId}`,now]});}
   if(complete)statements.push({sql:"UPDATE purchase_orders SET status='received',received_at=? WHERE id=? AND tenant_id=? AND location_id=? AND status='ordered'",args:[now,id,u.tenantId,u.locationId],expectedChanges:1});
-  statements.push(...await postingStatements(u.tenantId,u.id,"goods_receipt",receiptId,`Goods receipt for ${String(order.order_number)}`,[{accountCode:"1200",debitCents:total,creditCents:0,memo:"Inventory received"},{accountCode:"2100",debitCents:0,creditCents:total,memo:"Uninvoiced supplier liability"}],now),{sql:"INSERT INTO audit_events VALUES(?,?,?,?,?,?,?,?,?,?)",args:[randomUUID(),u.tenantId,u.id,complete?"purchase_order.received":"purchase_order.partially_received","purchase_order",id,receiptId,"success",JSON.stringify({lineCount:count,receiptTotalCents:total,complete,locationId:u.locationId}),now]});
+  statements.push(...await postingStatements(u.tenantId,u.id,"goods_receipt",receiptId,`Goods receipt for ${String(order.order_number)}`,[{accountCode:"1200",debitCents:total,creditCents:0,memo:"Inventory received"},{accountCode:"2100",debitCents:0,creditCents:total,memo:"Uninvoiced supplier liability"}],now),{sql:"INSERT INTO audit_events VALUES(?,?,?,?,?,?,?,?,?,?)",args:[randomUUID(),u.tenantId,u.id,complete?"purchase_order.received":"purchase_order.partially_received","purchase_order",id,receiptId,"success",JSON.stringify({lineCount:count,receiptTotalCents:total,complete,locationId:u.locationId,note:note?.trim()||null}),now]});
   await c.batch(statements,"write");
   return {id,status:complete?"received":"ordered",complete,receiptTotalCents:total};
 }

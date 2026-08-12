@@ -46,6 +46,8 @@ The practical operations build also includes a location-scoped return desk. Staf
 
 The order-request inbox captures email, WhatsApp, Telegram, phone, or in-person requests with an external source reference, links a CRM customer, and moves the request through review, acceptance, or decline. Administrators can issue revocable, location-scoped adapter credentials in Settings; email, WhatsApp, and Telegram bridges submit normalized requests through `/api/integrations/order-requests`. Credentials are shown once, stored only as hashes, and provider secrets remain outside RPOS.
 
+Master administrators can configure each tenant's subscription status, purchased user-seat limit, and enabled operational modules in Settings. Disabled modules are removed from workspace navigation, while the entitlement service provides server-side feature enforcement for protected workflows. Changes are tenant-scoped and appended to the audit trail.
+
 Procurement includes the reverse communication path: a vendor outbox can queue purchase orders for email, WhatsApp, or Telegram and track queued, sent, failed, and acknowledged states. Provider dispatch remains adapter-owned, so credentials and provider secrets are not stored in RPOS.
 
 For module details see `docs/modules/`; recovery state is in `docs/CURRENT_PROJECT_STATE.md` and `docs/RESUME_PROMPT.md`.

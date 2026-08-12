@@ -1,6 +1,6 @@
 import type {Client} from "./db.ts";
 
-export const LATEST_SCHEMA_VERSION=17;
+export const LATEST_SCHEMA_VERSION=19;
 
 type Migration={version:number;name:string;statements:string[]};
 
@@ -105,6 +105,16 @@ const migrations:Migration[]=[
     "INSERT INTO goods_receipts SELECT * FROM goods_receipts_single",
     "DROP TABLE goods_receipts_single",
     "CREATE INDEX goods_receipts_purchase_order ON goods_receipts(tenant_id,purchase_order_id,created_at)"
+  ]},
+  {version:18,name:"tenant-subscriptions-and-features",statements:[
+    "CREATE TABLE tenant_subscriptions(tenant_id TEXT PRIMARY KEY,plan_name TEXT NOT NULL,status TEXT NOT NULL CHECK(status IN ('trial','active','past_due','suspended','cancelled')),seat_limit INTEGER NOT NULL CHECK(seat_limit>0),current_period_end TEXT,updated_at TEXT NOT NULL,FOREIGN KEY(tenant_id) REFERENCES tenants(id))",
+    "CREATE TABLE tenant_features(tenant_id TEXT NOT NULL,feature_key TEXT NOT NULL,enabled INTEGER NOT NULL DEFAULT 0 CHECK(enabled IN (0,1)),updated_by TEXT NOT NULL,updated_at TEXT NOT NULL,PRIMARY KEY(tenant_id,feature_key),FOREIGN KEY(tenant_id) REFERENCES tenants(id))",
+    "INSERT INTO tenant_subscriptions(tenant_id,plan_name,status,seat_limit,current_period_end,updated_at) SELECT id,'Business','active',25,NULL,datetime('now') FROM tenants",
+    "CREATE INDEX tenant_features_enabled ON tenant_features(tenant_id,enabled,feature_key)"
+  ]},
+  {version:19,name:"platform-administrator-boundary",statements:[
+    "ALTER TABLE users ADD COLUMN is_platform_admin INTEGER NOT NULL DEFAULT 0 CHECK(is_platform_admin IN (0,1))",
+    "UPDATE users SET is_platform_admin=1 WHERE id='user-admin' AND email='admin@rpos.local'"
   ]}
 ];
 
@@ -134,6 +144,8 @@ export async function migrate(client:Client){
     if(has("table","sale_returns")&&has("table","sale_return_lines")&&has("table","refunds")&&has("index","sale_returns_sale")&&has("index","sale_return_lines_sale_line")&&has("index","refunds_sale_method"))legacyVersions.push(15);
     if(columns("tenders").has("payment_connector_id")&&has("index","tenders_payment_connector"))legacyVersions.push(16);
     if(has("index","goods_receipts_purchase_order"))legacyVersions.push(17);
+    if(has("table","tenant_subscriptions")&&has("table","tenant_features")&&has("index","tenant_features_enabled"))legacyVersions.push(18);
+    if(columns("users").has("is_platform_admin"))legacyVersions.push(19);
     const baseline=client.raw.transaction(()=>{for(const version of legacyVersions){const migration=migrations.find(item=>item.version===version)!;client.raw.prepare("INSERT INTO schema_migrations VALUES(?,?,?)").run(version,migration.name,new Date().toISOString());}});
     baseline();
   }

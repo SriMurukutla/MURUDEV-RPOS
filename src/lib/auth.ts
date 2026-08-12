@@ -69,8 +69,13 @@ export async function session(tokenOverride?:string):Promise<SessionUser|null>{
       WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>?`,
     args:[digest(token),new Date().toISOString()]
   })).rows[0];
-  return r?{id:String(r.id),tenantId:String(r.tenant_id),name:String(r.name),email:String(r.email),role:String(r.role),permissions:JSON.parse(String(r.permissions)) as Permission[],companyId:String(r.company_id),locationId:String(r.location_id)}:null;
+  return r?{id:String(r.id),tenantId:String(r.tenant_id),name:String(r.name),email:String(r.email),role:String(r.role),permissions:JSON.parse(String(r.permissions)) as Permission[],companyId:String(r.company_id),locationId:String(r.location_id),isPlatformAdmin:Boolean(r.is_platform_admin)}:null;
+}
+export async function requestSession(request:Request){
+  const token=request.headers.get("cookie")?.split(";").map(part=>part.trim()).find(part=>part.startsWith(`${COOKIE}=`))?.slice(COOKIE.length+1);
+  return session(token ? decodeURIComponent(token) : undefined);
 }
 export async function logout(){const jar=await cookieStore(),token=jar.get(COOKIE)?.value;if(token){const c=await db();await c.execute({sql:"UPDATE sessions SET revoked_at=? WHERE token_hash=?",args:[new Date().toISOString(),digest(token)]});}jar.delete(COOKIE);}
 export async function revokeOtherSessions(user:SessionUser,currentToken:string){const c=await db();await c.execute({sql:"UPDATE sessions SET revoked_at=? WHERE tenant_id=? AND user_id=? AND token_hash<>? AND revoked_at IS NULL",args:[new Date().toISOString(),user.tenantId,user.id,digest(currentToken)]});}
 export function requirePermission(user:SessionUser|null,p:Permission){if(!user)throw Object.assign(new Error("Authentication required"),{status:401});if(!user.permissions.includes(p))throw Object.assign(new Error("Permission denied"),{status:403});return user;}
+export function requirePlatformAdmin(user:SessionUser|null){if(!user)throw Object.assign(new Error("Authentication required"),{status:401});if(!user.isPlatformAdmin)throw Object.assign(new Error("Platform administrator access required"),{status:403});return user;}

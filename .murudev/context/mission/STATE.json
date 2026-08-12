@@ -1,8 +1,15 @@
 {
   "status": "STARTING",
   "cycle": 0,
+  "current_cycle": 0,
+  "authorized_cycles": 30,
+  "extension_required": false,
+  "mission_complete": false,
   "current_task": "Initializing autonomous mission",
-  "started": "2026-08-12T03:54:54.111594+00:00",
+  "started": "2026-08-12T18:28:33.685682+00:00",
   "final_candidate": false,
-  "blockers": []
+  "blockers": [],
+  "blocker_signature": [],
+  "repeated_blocker_count": 0,
+  "repair_attempts": 0
 }

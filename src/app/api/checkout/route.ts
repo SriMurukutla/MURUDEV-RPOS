@@ -1,6 +1,7 @@
-import {requirePermission,session} from "@/lib/auth";
-import {checkout} from "@/lib/operations";
+import {requestSession,requirePermission} from "../../../lib/auth.ts";
+import {checkout} from "../../../lib/operations.ts";
 import {z} from "zod";
+import {requireFeature} from "../../../lib/features.ts";
 
 const body=z.object({
   idempotencyKey:z.string().regex(/^[a-zA-Z0-9_-]{8,80}$/),
@@ -12,7 +13,8 @@ const body=z.object({
 
 export async function POST(req:Request){
   try{
-    const u=requirePermission(await session(),"pos.sell");
+    const u=requirePermission(await requestSession(req),"pos.sell");
+    await requireFeature(u,"pos");
     const parsed=body.safeParse(await req.json().catch(()=>null));
     if(!parsed.success)return Response.json({error:{code:"VALIDATION",message:"Enter a valid cart and tender amount"}},{status:400});
     if(parsed.data.payments.some(payment=>payment.method==="card_manual"&&!payment.reference))return Response.json({error:{code:"VALIDATION",message:"Enter the card terminal or gateway reference"}},{status:400});

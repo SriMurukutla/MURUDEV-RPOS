@@ -1,5 +1,5 @@
 export type Permission = "admin.manage"|"catalog.manage"|"inventory.manage"|"register.manage"|"pos.sell"|"customers.manage";
-export type SessionUser = {id:string; tenantId:string; name:string; email:string; role:string; permissions:Permission[]; companyId:string; locationId:string};
+export type SessionUser = {id:string; tenantId:string; name:string; email:string; role:string; permissions:Permission[]; companyId:string; locationId:string; isPlatformAdmin?:boolean};
 export type CartLine = {itemId:string; quantity:number};
 export type TenderMethod = "cash"|"card_manual"|"other";
 export type PaymentEntry = {method:TenderMethod;amountCents:number;reference?:string|null;connectorId?:string|null};
