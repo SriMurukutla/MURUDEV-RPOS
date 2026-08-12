@@ -1,15 +1,10 @@
 
-added 389 packages, and audited 390 packages in 29s
+added 389 packages, and audited 390 packages in 20s
 
 149 packages are looking for funding
   run `npm fund` for details
 
-2 high severity vulnerabilities
-
-To address all issues, run:
-  npm audit fix
-
-Run `npm audit` for details.
+found 0 vulnerabilities
 npm warn allow-scripts 3 packages have install scripts not yet covered by allowScripts:
 npm warn allow-scripts   better-sqlite3@12.11.1 (install: prebuild-install || node-gyp rebuild --release)
 npm warn allow-scripts   fsevents@2.3.2 (install: (install scripts present))
@@ -35,51 +30,51 @@ $ npm run test
 > rpos@0.1.0 test
 > node --test --experimental-strip-types tests/*.test.ts
 
-✔ sale posts one balanced, idempotent journal entry (1055.838851ms)
-✔ goods receipt posts inventory and uninvoiced liability exactly once (1110.699503ms)
-✔ accounting queries remain tenant isolated (708.224548ms)
-✔ valid credentials create a usable opaque session (2156.960533ms)
-✔ sign-in starts only in an assigned scope and assignment removal revokes access (1156.488124ms)
-✔ an account without an assigned operating scope cannot create a session (766.785788ms)
-✔ five failed attempts durably throttle an email without creating sessions (2264.791827ms)
-✔ a successful sign-in resets the rolling failure counter (4134.707939ms)
-✔ unknown and known accounts receive the same invalid result (1147.161586ms)
-✔ an email shared by multiple tenants fails closed instead of selecting an account (766.943297ms)
-✔ a user can revoke every other active session without ending the current one (1144.53811ms)
-✔ refresh atomically rotates a session and leaves an audit trail (766.975188ms)
-✔ sessions fail closed when account, tenant, or organization scope is no longer valid (1516.297448ms)
-✔ MFA-enabled login creates a session only after a valid one-time challenge (767.046253ms)
-✔ an MFA recovery code is consumed once (1226.35341ms)
-✔ backup and restore rehearsal preserves an accepted fixture (1110.260758ms)
-✔ catalog creation atomically provisions location stock, ledger, and audit evidence (970.872491ms)
-✔ duplicate identifiers fail without partial inventory or audit effects (1105.430056ms)
-✔ inventory adjustment is versioned, tenant scoped, non-negative, and audited (731.1717ms)
-✔ checkout links a tenant-safe customer and exposes purchase history (1043.0288ms)
-✔ checkout rejects a customer outside the authenticated tenant (1072.814124ms)
-✔ customer records are atomic, unique, and tenant isolated (990.641721ms)
-✔ money and tax arithmetic stays integer and deterministic (2.990131ms)
-✔ rounding remains deterministic (0.472554ms)
-✔ mixed-rate carts use each line's configured tax (0.292498ms)
-✔ login API returns a visible, cache-safe invalid-credentials error (2248.348993ms)
-✔ login API explains when an account has no operating scope (1093.187891ms)
-✔ TOTP accepts the current time window and rejects malformed or stale codes (6.144222ms)
-✔ MFA enrollment material is authenticator compatible and recovery codes are unique (1.102188ms)
-✔ database provisions durable MFA enrollment storage (1039.720689ms)
-✔ database provisions server-owned expiring MFA enrollment storage (1132.781777ms)
-✔ a clean database applies every migration and passes integrity checks (956.980779ms)
-✔ an unversioned legacy database is baselined without losing data (1127.077596ms)
-✔ goods receipt posts inventory and audit exactly once (1070.196901ms)
-✔ procurement rejects cross-tenant suppliers and items (1060.674969ms)
-✔ shift lifecycle is location scoped, exclusive, and fully audited (1099.730846ms)
-✔ cash reconciliation counts sale total rather than cash handed over (952.556101ms)
-✔ dashboard reporting cannot leak another location's sales or shifts (1057.349673ms)
-✔ safe methods do not require origin metadata (1.306585ms)
-✔ same-origin mutations are accepted (0.255994ms)
-✔ cross-site browser mutations are rejected even without Origin (0.182133ms)
-✔ foreign and malformed origins are rejected (0.238595ms)
-✔ non-browser clients can omit browser metadata (0.206889ms)
-✔ operating scope is assignment-bound, audited, and rotates the session (1311.785191ms)
-✔ register snapshot is location scoped and exposes the signed-in user's active shift (586.221538ms)
+✔ sale posts one balanced, idempotent journal entry (1429.165544ms)
+✔ goods receipt posts inventory and uninvoiced liability exactly once (1146.23315ms)
+✔ accounting queries remain tenant isolated (911.678439ms)
+✔ valid credentials create a usable opaque session (2354.877537ms)
+✔ sign-in starts only in an assigned scope and assignment removal revokes access (1424.501267ms)
+✔ an account without an assigned operating scope cannot create a session (801.150526ms)
+✔ five failed attempts durably throttle an email without creating sessions (2373.079357ms)
+✔ a successful sign-in resets the rolling failure counter (4301.448281ms)
+✔ unknown and known accounts receive the same invalid result (1193.518254ms)
+✔ an email shared by multiple tenants fails closed instead of selecting an account (844.17396ms)
+✔ a user can revoke every other active session without ending the current one (1158.716953ms)
+✔ refresh atomically rotates a session and leaves an audit trail (769.976923ms)
+✔ sessions fail closed when account, tenant, or organization scope is no longer valid (1531.202664ms)
+✔ MFA-enabled login creates a session only after a valid one-time challenge (767.260413ms)
+✔ an MFA recovery code is consumed once (1219.800294ms)
+✔ backup and restore rehearsal preserves an accepted fixture (1330.693485ms)
+✔ catalog creation atomically provisions location stock, ledger, and audit evidence (1224.120633ms)
+✔ duplicate identifiers fail without partial inventory or audit effects (1177.800635ms)
+✔ inventory adjustment is versioned, tenant scoped, non-negative, and audited (870.624707ms)
+✔ checkout links a tenant-safe customer and exposes purchase history (1292.66708ms)
+✔ checkout rejects a customer outside the authenticated tenant (1127.067608ms)
+✔ customer records are atomic, unique, and tenant isolated (1301.213554ms)
+✔ money and tax arithmetic stays integer and deterministic (2.087456ms)
+✔ rounding remains deterministic (1.620388ms)
+✔ mixed-rate carts use each line's configured tax (0.421537ms)
+✔ login API returns a visible, cache-safe invalid-credentials error (2392.245096ms)
+✔ login API explains when an account has no operating scope (1177.836309ms)
+✔ TOTP accepts the current time window and rejects malformed or stale codes (4.101492ms)
+✔ MFA enrollment material is authenticator compatible and recovery codes are unique (0.941065ms)
+✔ database provisions durable MFA enrollment storage (1306.719784ms)
+✔ database provisions server-owned expiring MFA enrollment storage (1171.242617ms)
+✔ a clean database applies every migration and passes integrity checks (1236.006391ms)
+✔ an unversioned legacy database is baselined without losing data (999.38866ms)
+✔ goods receipt posts inventory and audit exactly once (1302.45744ms)
+✔ procurement rejects cross-tenant suppliers and items (1165.701144ms)
+✔ shift lifecycle is location scoped, exclusive, and fully audited (1230.983475ms)
+✔ cash reconciliation counts sale total rather than cash handed over (1098.83461ms)
+✔ dashboard reporting cannot leak another location's sales or shifts (1179.148311ms)
+✔ safe methods do not require origin metadata (1.318362ms)
+✔ same-origin mutations are accepted (0.309667ms)
+✔ cross-site browser mutations are rejected even without Origin (0.185526ms)
+✔ foreign and malformed origins are rejected (0.232136ms)
+✔ non-browser clients can omit browser metadata (0.20985ms)
+✔ operating scope is assignment-bound, audited, and rotates the session (1591.63117ms)
+✔ register snapshot is location scoped and exposes the signed-in user's active shift (769.522167ms)
 ℹ tests 45
 ℹ suites 0
 ℹ pass 45
@@ -87,7 +82,7 @@ $ npm run test
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 18393.637939
+ℹ duration_ms 19554.178431
 
 $ npm run build
 
@@ -95,18 +90,18 @@ $ npm run build
 > next build
 
 ▲ Next.js 16.3.0 (Turbopack)
-✓ Running next.config.ts took 50ms
+✓ Running next.config.ts took 115ms
 
   Creating an optimized production build ...
-✓ Compiled successfully in 1076ms
+✓ Compiled successfully in 1223ms
   Running TypeScript ...
-  Finished TypeScript in 4.6s ...
+  Finished TypeScript in 2.7s ...
   Collecting page data using 11 workers ...
   Generating static pages using 11 workers (0/30) ...
   Generating static pages using 11 workers (7/30) 
   Generating static pages using 11 workers (14/30) 
   Generating static pages using 11 workers (22/30) 
-✓ Generating static pages using 11 workers (30/30) in 262ms
+✓ Generating static pages using 11 workers (30/30) in 366ms
   Finalizing page optimization ...
 
 Route (app)
