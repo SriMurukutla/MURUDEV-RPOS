@@ -35,53 +35,54 @@ $ npm run test
 > rpos@0.1.0 test
 > node --test --experimental-strip-types tests/*.test.ts
 
-✔ sale posts one balanced, idempotent journal entry (948.4118ms)
-✔ goods receipt posts inventory and uninvoiced liability exactly once (644.048311ms)
-✔ accounting queries remain tenant isolated (395.534665ms)
-✔ valid credentials create a usable opaque session (1553.439287ms)
-✔ five failed attempts durably throttle an email without creating sessions (2274.661888ms)
-✔ a successful sign-in resets the rolling failure counter (4120.135256ms)
-✔ unknown and known accounts receive the same invalid result (1142.3858ms)
-✔ an email shared by multiple tenants fails closed instead of selecting an account (763.777902ms)
-✔ a user can revoke every other active session without ending the current one (1140.466753ms)
-✔ refresh atomically rotates a session and leaves an audit trail (779.457765ms)
-✔ sessions fail closed when account, tenant, or organization scope is no longer valid (1508.378424ms)
-✔ MFA-enabled login creates a session only after a valid one-time challenge (772.871716ms)
-✔ an MFA recovery code is consumed once (1134.572554ms)
-✔ backup and restore rehearsal preserves an accepted fixture (913.527228ms)
-✔ catalog creation atomically provisions location stock, ledger, and audit evidence (949.961941ms)
-✔ duplicate identifiers fail without partial inventory or audit effects (598.043808ms)
-✔ inventory adjustment is versioned, tenant scoped, non-negative, and audited (421.164587ms)
-✔ checkout links a tenant-safe customer and exposes purchase history (935.672317ms)
-✔ checkout rejects a customer outside the authenticated tenant (615.172148ms)
-✔ customer records are atomic, unique, and tenant isolated (934.599145ms)
-✔ money and tax arithmetic stays integer and deterministic (2.862003ms)
-✔ rounding remains deterministic (0.322296ms)
-✔ mixed-rate carts use each line's configured tax (11.266235ms)
-✔ TOTP accepts the current time window and rejects malformed or stale codes (8.279132ms)
-✔ MFA enrollment material is authenticator compatible and recovery codes are unique (0.998672ms)
-✔ database provisions durable MFA enrollment storage (971.493621ms)
-✔ database provisions server-owned expiring MFA enrollment storage (583.990975ms)
-✔ a clean database applies every migration and passes integrity checks (944.799372ms)
-✔ an unversioned legacy database is baselined without losing data (591.184897ms)
-✔ goods receipt posts inventory and audit exactly once (891.378601ms)
-✔ procurement rejects cross-tenant suppliers and items (587.813947ms)
-✔ shift lifecycle is location scoped, exclusive, and fully audited (883.862295ms)
-✔ cash reconciliation counts sale total rather than cash handed over (561.592683ms)
-✔ dashboard reporting cannot leak another location's sales or shifts (828.514082ms)
-✔ safe methods do not require origin metadata (1.122251ms)
-✔ same-origin mutations are accepted (0.187991ms)
-✔ cross-site browser mutations are rejected even without Origin (0.158733ms)
-✔ foreign and malformed origins are rejected (0.190687ms)
-✔ non-browser clients can omit browser metadata (0.165133ms)
-ℹ tests 39
+✔ sale posts one balanced, idempotent journal entry (813.370694ms)
+✔ goods receipt posts inventory and uninvoiced liability exactly once (764.199841ms)
+✔ accounting queries remain tenant isolated (381.829288ms)
+✔ valid credentials create a usable opaque session (1524.527087ms)
+✔ five failed attempts durably throttle an email without creating sessions (2269.334527ms)
+✔ a successful sign-in resets the rolling failure counter (4111.936531ms)
+✔ unknown and known accounts receive the same invalid result (1130.519637ms)
+✔ an email shared by multiple tenants fails closed instead of selecting an account (763.024268ms)
+✔ a user can revoke every other active session without ending the current one (1141.357483ms)
+✔ refresh atomically rotates a session and leaves an audit trail (769.332157ms)
+✔ sessions fail closed when account, tenant, or organization scope is no longer valid (1511.675129ms)
+✔ MFA-enabled login creates a session only after a valid one-time challenge (765.484701ms)
+✔ an MFA recovery code is consumed once (1144.533628ms)
+✔ backup and restore rehearsal preserves an accepted fixture (834.098322ms)
+✔ catalog creation atomically provisions location stock, ledger, and audit evidence (831.896758ms)
+✔ duplicate identifiers fail without partial inventory or audit effects (686.162429ms)
+✔ inventory adjustment is versioned, tenant scoped, non-negative, and audited (396.739275ms)
+✔ checkout links a tenant-safe customer and exposes purchase history (844.290059ms)
+✔ checkout rejects a customer outside the authenticated tenant (707.338611ms)
+✔ customer records are atomic, unique, and tenant isolated (858.364732ms)
+✔ money and tax arithmetic stays integer and deterministic (2.20495ms)
+✔ rounding remains deterministic (0.309828ms)
+✔ mixed-rate carts use each line's configured tax (0.309866ms)
+✔ TOTP accepts the current time window and rejects malformed or stale codes (2.833988ms)
+✔ MFA enrollment material is authenticator compatible and recovery codes are unique (0.896679ms)
+✔ database provisions durable MFA enrollment storage (828.216411ms)
+✔ database provisions server-owned expiring MFA enrollment storage (724.953579ms)
+✔ a clean database applies every migration and passes integrity checks (961.936466ms)
+✔ an unversioned legacy database is baselined without losing data (754.660816ms)
+✔ goods receipt posts inventory and audit exactly once (819.094608ms)
+✔ procurement rejects cross-tenant suppliers and items (717.887927ms)
+✔ shift lifecycle is location scoped, exclusive, and fully audited (895.484634ms)
+✔ cash reconciliation counts sale total rather than cash handed over (728.884225ms)
+✔ dashboard reporting cannot leak another location's sales or shifts (845.272389ms)
+✔ safe methods do not require origin metadata (17.722036ms)
+✔ same-origin mutations are accepted (0.265413ms)
+✔ cross-site browser mutations are rejected even without Origin (0.176095ms)
+✔ foreign and malformed origins are rejected (0.236219ms)
+✔ non-browser clients can omit browser metadata (0.207033ms)
+✔ operating scope is assignment-bound, audited, and rotates the session (954.396091ms)
+ℹ tests 40
 ℹ suites 0
-ℹ pass 39
+ℹ pass 40
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 15685.866338
+ℹ duration_ms 15719.043771
 
 $ npm run build
 
@@ -93,13 +94,13 @@ $ npm run build
   Creating an optimized production build ...
 ✓ Compiled successfully in 3.5s
   Running TypeScript ...
-  Finished TypeScript in 4.3s ...
+  Finished TypeScript in 4.4s ...
   Collecting page data using 11 workers ...
-  Generating static pages using 11 workers (0/27) ...
-  Generating static pages using 11 workers (6/27) 
-  Generating static pages using 11 workers (13/27) 
-  Generating static pages using 11 workers (20/27) 
-✓ Generating static pages using 11 workers (27/27) in 251ms
+  Generating static pages using 11 workers (0/28) ...
+  Generating static pages using 11 workers (7/28) 
+  Generating static pages using 11 workers (14/28) 
+  Generating static pages using 11 workers (21/28) 
+✓ Generating static pages using 11 workers (28/28) in 255ms
   Finalizing page optimization ...
 
 Route (app)
@@ -111,6 +112,7 @@ Route (app)
 ├ ƒ /api/auth/logout
 ├ ƒ /api/auth/mfa
 ├ ƒ /api/auth/refresh
+├ ƒ /api/auth/scope
 ├ ƒ /api/auth/sessions
 ├ ƒ /api/catalog
 ├ ƒ /api/checkout

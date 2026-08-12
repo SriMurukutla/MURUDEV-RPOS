@@ -1,0 +1,7 @@
+import {availableScopes,session,setSessionCookie,switchScope} from "@/lib/auth";
+import {cookies} from "next/headers";
+import {z} from "zod";
+
+const input=z.object({companyId:z.string().min(1).max(100),locationId:z.string().min(1).max(100)}).strict();
+export async function GET(){const user=await session();if(!user)return Response.json({error:{code:"UNAUTHORIZED",message:"Authentication required"}},{status:401});return Response.json({data:{current:{companyId:user.companyId,locationId:user.locationId},scopes:await availableScopes(user)}},{headers:{"Cache-Control":"no-store"}});}
+export async function POST(request:Request){const token=(await cookies()).get("rpos_session")?.value,user=await session(token),parsed=input.safeParse(await request.json().catch(()=>null));if(!user||!token)return Response.json({error:{code:"UNAUTHORIZED",message:"Authentication required"}},{status:401});if(!parsed.success)return Response.json({error:{code:"VALIDATION",message:"Select a valid operating location"}},{status:400});try{await setSessionCookie(await switchScope(token,user,parsed.data.companyId,parsed.data.locationId));return Response.json({ok:true},{headers:{"Cache-Control":"no-store"}});}catch(error){const value=error as Error&{status?:number};return Response.json({error:{code:value.status===403?"SCOPE_DENIED":"SCOPE_CHANGE_FAILED",message:value.status&&value.status<500?value.message:"Operating location could not be changed"}},{status:value.status??500,headers:{"Cache-Control":"no-store"}});}}

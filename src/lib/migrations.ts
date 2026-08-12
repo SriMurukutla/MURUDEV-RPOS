@@ -1,6 +1,6 @@
 import type {Client} from "./db.ts";
 
-export const LATEST_SCHEMA_VERSION=3;
+export const LATEST_SCHEMA_VERSION=4;
 
 type Migration={version:number;name:string;statements:string[]};
 
@@ -31,6 +31,10 @@ const migrations:Migration[]=[
     "CREATE TABLE journal_entries(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,entry_number TEXT NOT NULL,source_type TEXT NOT NULL,source_id TEXT NOT NULL,description TEXT NOT NULL,posted_by TEXT NOT NULL,posted_at TEXT NOT NULL,UNIQUE(tenant_id,entry_number),UNIQUE(tenant_id,source_type,source_id))",
     "CREATE TABLE journal_lines(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,journal_entry_id TEXT NOT NULL,account_id TEXT NOT NULL,debit_cents INTEGER NOT NULL DEFAULT 0 CHECK(debit_cents>=0),credit_cents INTEGER NOT NULL DEFAULT 0 CHECK(credit_cents>=0),memo TEXT NOT NULL,FOREIGN KEY(journal_entry_id) REFERENCES journal_entries(id),FOREIGN KEY(account_id) REFERENCES accounts(id),CHECK((debit_cents>0 AND credit_cents=0) OR (credit_cents>0 AND debit_cents=0)))",
     "CREATE INDEX journal_lines_tenant_entry ON journal_lines(tenant_id,journal_entry_id)"
+  ]},
+  {version:4,name:"user-operating-scope",statements:[
+    "CREATE TABLE user_location_access(tenant_id TEXT NOT NULL,user_id TEXT NOT NULL,company_id TEXT NOT NULL,location_id TEXT NOT NULL,created_at TEXT NOT NULL,PRIMARY KEY(tenant_id,user_id,location_id),FOREIGN KEY(user_id) REFERENCES users(id),FOREIGN KEY(company_id) REFERENCES companies(id),FOREIGN KEY(location_id) REFERENCES locations(id))",
+    "INSERT INTO user_location_access(tenant_id,user_id,company_id,location_id,created_at) SELECT u.tenant_id,u.id,l.company_id,l.id,datetime('now') FROM users u JOIN locations l ON l.tenant_id=u.tenant_id"
   ]}
 ];
 
@@ -46,6 +50,7 @@ export async function migrate(client:Client){
     if(["user_mfa","mfa_enrollments","mfa_challenges","tenders","shift_reconciliations"].every(name=>has("table",name))&&has("index","one_open_shift_per_register"))legacyVersions.push(1);
     if(columns("sales").has("customer_id")&&["customers","customer_addresses","customer_notes","customer_preferences"].every(name=>has("table",name))&&has("index","customers_tenant_email")&&has("index","sales_tenant_customer"))legacyVersions.push(2);
     if(["suppliers","purchase_orders","purchase_order_lines","goods_receipts","accounts","journal_entries","journal_lines"].every(name=>has("table",name))&&has("index","journal_lines_tenant_entry"))legacyVersions.push(3);
+    if(has("table","user_location_access"))legacyVersions.push(4);
     const baseline=client.raw.transaction(()=>{for(const version of legacyVersions){const migration=migrations.find(item=>item.version===version)!;client.raw.prepare("INSERT INTO schema_migrations VALUES(?,?,?)").run(version,migration.name,new Date().toISOString());}});
     baseline();
   }

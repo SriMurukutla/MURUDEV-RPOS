@@ -1,11 +1,19 @@
 {
-  "summary":"Hardened the production HTTP boundary by adding centralized same-origin and Fetch Metadata checks for every API mutation, rejecting cross-site browser requests with a safe 403 response, and adding baseline anti-clickjacking, MIME-sniffing, referrer, permissions, and opener security headers. Added focused regression tests and documented the identity boundary.",
-  "current_product_assessment":"The tenant-isolated ERP/POS vertical slice is runnable and its core authentication, catalog, inventory, procurement, accounting, register, checkout, backup, and reporting tests pass. This cycle closes a material CSRF and browser-header gap, but the product is not a final candidate: several navigation sections remain generic read-only views, active company/location selection is not yet a real workflow, and independent release/security review is outstanding.",
-  "next_action":"Implement authenticated company and location switching with server-validated membership, atomic session-scope rotation, audit events, dynamic shell display, and tenant-isolation tests so multi-site businesses can safely operate beyond the seeded location.",
-  "completion_claim":false,
-  "requires_owner":false,
-  "blockers":["Dependency vulnerability audit could not be refreshed because registry.npmjs.org was unavailable from the restricted environment; the prior quality log reports three high-severity advisories and they remain untriaged."],
-  "assets_needed":[],
-  "tests_run":["npm run typecheck (passed)","npm run lint (passed)","npm test (39 passed)","npm run test:e2e (5 passed)","npm run build (passed)","npm audit --json (blocked by unavailable registry network)"],
-  "confidence":0.94
+  "summary": "Implemented secure multi-company/location operating-scope switching. Added a versioned user-location assignment model with legacy migration support, server-derived scope discovery, an authenticated scope API, atomic session rotation, append-only audit evidence, and a dynamic shell selector. Added regression coverage for assigned-scope enforcement, denied unassigned locations, token invalidation, audit creation, and migration upgrades.",
+  "current_product_assessment": "The runnable tenant-isolated ERP/POS now supports real, server-validated multi-site session context instead of a hard-coded location label. Core unit, migration, security, tenant-isolation, end-to-end checkout, and production build checks pass. It remains an early vertical slice rather than an A-to-Z ERP: organization/team/settings screens are largely read-only generic views, production deployment and external integrations are unresolved, and independent release/security review is still outstanding.",
+  "next_action": "Replace the generic Organization view with production-grade company, location, and user-location assignment management, including validated CRUD, safe deactivation constraints, permission enforcement, audit events, and tenant-isolation tests.",
+  "completion_claim": false,
+  "requires_owner": false,
+  "blockers": [
+    "Dependency vulnerability audit could not be refreshed in the restricted network environment; previously reported high-severity advisories remain to be independently triaged."
+  ],
+  "assets_needed": [],
+  "tests_run": [
+    "npm run typecheck (passed)",
+    "npm run lint (passed)",
+    "npm test (40 passed)",
+    "npm run test:e2e (5 passed)",
+    "npm run build (passed)"
+  ],
+  "confidence": 0.95
 }
