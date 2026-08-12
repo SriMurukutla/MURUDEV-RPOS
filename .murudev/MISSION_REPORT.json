@@ -1,11 +1,11 @@
 {
-  "summary":"Upgraded the entitlement-controlled native Office workspace with a practical spreadsheet engine: formulas, cell references, SUM/AVERAGE/MIN/MAX ranges, calculated display, formula bar, scalable row/column controls, and regression coverage.",
-  "current_product_assessment":"RPOS is a strong runnable multi-tenant operations vertical slice with founder-managed feature entitlements, seat limits, native office files, POS, inventory, procurement, CRM, orders, returns, accounting, reporting, and hardened tenant-scoped APIs. The spreadsheet is now useful for everyday calculations, but the native document and presentation editors still need richer formatting and practical export/print workflows before the office suite is broadly competitive.",
-  "next_action":"Add structured rich-text formatting and print/PDF-ready output to native documents, followed by spreadsheet sorting, formatting, and CSV import/export.",
+  "summary":"Closed subscription entitlement bypasses across customer, catalog item, order request, sales order, and payment connector APIs; expired subscriptions now hide licensed navigation; added direct-read API regression coverage.",
+  "current_product_assessment":"RPOS has a strong runnable multi-tenant ERP/POS foundation with native office tools, founder-controlled feature entitlements, seat limits, and broad deterministic coverage. Server-side feature enforcement is now materially more complete, though remaining APIs should receive a systematic entitlement matrix audit and the browser suite must be rerun outside the restricted Chromium launch environment.",
+  "next_action":"Create a centralized route-to-entitlement policy and exhaustive API contract matrix so every licensed read and mutation fails closed, then add business-type plan presets for grocery, restaurant, retail, and service deployments.",
   "completion_claim":false,
   "requires_owner":false,
-  "blockers":["Playwright Chromium cannot launch in the managed macOS sandbox because MachPortRendezvous bootstrap registration is denied; non-browser suites and the production build pass."],
+  "blockers":["Playwright Chromium could not launch in the managed sandbox because macOS denied MachPortRendezvous bootstrap registration; all five browser tests were prevented from starting rather than failing product assertions."],
   "assets_needed":[],
-  "tests_run":["node --test --experimental-strip-types tests/spreadsheet.test.ts (3 passed)","npm run typecheck (passed)","npm run lint (passed)","npm test via npm run check (90 passed)","API end-to-end tests via npm run check (8 passed)","Playwright browser suite via npm run check (environment launch blocked before tests)","npm run build (passed, 47 routes)","git diff --check (passed)"],
-  "confidence":0.94
+  "tests_run":["node --test --experimental-strip-types tests/feature-api.test.ts (3 passed)","npm run typecheck (passed)","npm run lint (passed)","npm test via npm run check (91 passed)","node end-to-end sale suite via npm run check (8 passed)","Playwright browser suite via npm run check (5 unable to launch due to sandbox)","npm run build (passed, 47 routes generated)"],
+  "confidence":0.92
 }
