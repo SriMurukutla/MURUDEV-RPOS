@@ -6,12 +6,12 @@ import {IntegrationSettings} from "./integration-settings";
 import {listIntegrationCredentials} from "@/lib/integrations";
 import {listPaymentConnectors} from "@/lib/payment-connectors";
 import {PaymentSettings} from "./payment-settings";
-import {FEATURE_CATALOG,tenantAccess} from "@/lib/features";
+import {FEATURE_CATALOG,listTenantAccess} from "@/lib/features";
 import {SubscriptionSettings} from "./subscription-settings";
 
 export default async function SettingsPage(){
   const user=(await session())!,c=await db();
   const mfaEnabled=!!(await c.execute({sql:"SELECT 1 FROM user_mfa WHERE tenant_id=? AND user_id=?",args:[user.tenantId,user.id]})).rows[0];
   const activeSessions=Number((await c.execute({sql:"SELECT count(*) count FROM sessions WHERE tenant_id=? AND user_id=? AND revoked_at IS NULL AND expires_at>?",args:[user.tenantId,user.id,new Date().toISOString()]})).rows[0].count),taxProfiles=(await c.execute({sql:"SELECT t.id,t.name,t.code,t.rate_bps,t.description,t.active,count(i.id) item_count FROM tax_profiles t LEFT JOIN items i ON i.tenant_id=t.tenant_id AND i.tax_profile_id=t.id AND i.active=1 WHERE t.tenant_id=? GROUP BY t.id ORDER BY t.active DESC,t.rate_bps,t.name",args:[user.tenantId]})).rows,canManage=user.permissions.includes("admin.manage");
-  return <main className="page"><div className="page-heading"><div><span className="eyebrow">WORKSPACE</span><h1>Settings</h1><p>Subscription, features, tax, payments, integrations, and security</p></div></div>{user.isPlatformAdmin&&<SubscriptionSettings initialAccess={await tenantAccess(user)} catalog={FEATURE_CATALOG}/>}<TaxSettings initialProfiles={taxProfiles as any} canManage={canManage}/>{canManage&&<PaymentSettings initialConnectors={await listPaymentConnectors(user,true) as never}/>} {canManage&&<IntegrationSettings initialCredentials={await listIntegrationCredentials(user) as never}/>}<SecuritySettings initialMfaEnabled={mfaEnabled} initialSessionCount={activeSessions}/></main>;
+  return <main className="page"><div className="page-heading"><div><span className="eyebrow">WORKSPACE</span><h1>Settings</h1><p>Subscription, features, tax, payments, integrations, and security</p></div></div>{user.isPlatformAdmin&&<SubscriptionSettings initialTenants={await listTenantAccess(user)} catalog={FEATURE_CATALOG}/>}<TaxSettings initialProfiles={taxProfiles as any} canManage={canManage}/>{canManage&&<PaymentSettings initialConnectors={await listPaymentConnectors(user,true) as never}/>} {canManage&&<IntegrationSettings initialCredentials={await listIntegrationCredentials(user) as never}/>}<SecuritySettings initialMfaEnabled={mfaEnabled} initialSessionCount={activeSessions}/></main>;
 }

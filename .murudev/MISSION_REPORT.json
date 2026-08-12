@@ -1,11 +1,19 @@
 {
-  "summary":"Hardened subscription seat enforcement so concurrent business-user creation and account reactivation cannot exceed the master-admin purchased seat limit. Capacity is now checked atomically in the database transaction, failed attempts leave no user, assignment, or audit side effects, and a concurrency regression test covers the race.",
-  "current_product_assessment":"RPOS has a broad runnable retail operations slice with server-enforced tenant feature entitlements, subscription status, user seats, practical user administration, POS, inventory, procurement, orders, returns, accounting, reporting, and integrations. The SaaS boundary still needs a separately isolated founder console for provisioning and managing multiple customer tenants; native office-style applications and industry packs remain major mission gaps.",
-  "next_action":"Build an isolated founder platform console that lists and provisions tenants, assigns business templates, plan status, features, and seat limits, while preventing ordinary tenant administrators from crossing tenant scope.",
+  "summary":"Implemented a founder-only cross-tenant subscription console. Platform administrators can now select any business workspace and assign its plan, lifecycle status, purchased user-seat limit, and enabled modules without entering that tenant's operating scope. Updates remain tenant-audited, feature enforcement remains server-side, and business administrators remain unable to change commercial entitlements. Added cross-tenant isolation coverage and updated product documentation.",
+  "current_product_assessment":"RPOS has a strong tested retail operations core with tenant-scoped authentication, POS, inventory, procurement, returns, accounting, reporting, external request adapters, feature entitlements, and seat enforcement. The prior entitlement UI only managed the founder's current tenant; this cycle closed that material SaaS-control gap. Native spreadsheet, document, and presentation applications are still absent, and independent release approval is still required.",
+  "next_action":"Build the native document workspace foundation: tenant-scoped document metadata, revisions, autosave, permissions, and a practical spreadsheet grid with formulas and CSV/XLSX-compatible import-export boundaries before adding word-processing and presentation editors.",
   "completion_claim":false,
   "requires_owner":false,
-  "blockers":["Playwright browser processes cannot launch in the current managed macOS sandbox because Chromium Mach port registration is denied; browser test code was reached but all five browser cases were environment-blocked."],
+  "blockers":[],
   "assets_needed":[],
-  "tests_run":["node --test --experimental-strip-types tests/users.test.ts tests/features.test.ts (9 passed)","npm run typecheck (passed)","npm run lint (passed)","npm test via npm run check (81 passed)","node --test --experimental-strip-types tests/e2e/*.test.ts via npm run check (8 passed)","playwright test --config=playwright.murudev.config.ts via npm run check (5 environment-blocked at Chromium launch)","npm run build (passed; 45 routes generated)","git diff --check (passed)"],
-  "confidence":0.96
+  "tests_run":[
+    "npm run typecheck (passed)",
+    "npm run lint (passed)",
+    "node --test --experimental-strip-types tests/features.test.ts tests/feature-api.test.ts (7 passed)",
+    "npm test within npm run check (82 passed)",
+    "tests/e2e sale suite within npm run check (8 passed)",
+    "npm run build (passed, 45 pages generated)",
+    "Playwright browser suite attempted; browser launch denied by macOS sandbox Mach port permission before any test executed"
+  ],
+  "confidence":0.94
 }
