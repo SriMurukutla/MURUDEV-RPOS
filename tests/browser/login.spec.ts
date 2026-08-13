@@ -41,3 +41,12 @@ test("login is interactive, reports errors, establishes a session, and logs out"
   await page.goto("/erp");
   await expect(page).toHaveURL(/\/login$/);
 });
+
+test("industry demo selector fills a tenant login when demo seeding is enabled", async ({page})=>{
+  await page.goto("/login");
+  const selector=page.getByLabel("Explore an industry workspace");
+  await expect(selector).toBeVisible();
+  await selector.selectOption("electronics@rpos.local");
+  await expect(page.getByLabel("Email address")).toHaveValue("electronics@rpos.local");
+  await expect(page.getByLabel("Password",{exact:true})).toHaveValue("RposDemo!2026");
+});

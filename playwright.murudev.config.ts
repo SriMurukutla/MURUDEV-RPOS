@@ -19,7 +19,7 @@ export default defineConfig({
   },
   webServer: {
     ...inheritedWebServer,
-    command: `npm run build && mkdir -p .next-browser-test/standalone/.next-browser-test && cp -R .next-browser-test/static .next-browser-test/standalone/.next-browser-test/static && HOSTNAME=127.0.0.1 PORT=${validationPort} node .next-browser-test/standalone/server.js`,
+    command: `RPOS_SEED_INDUSTRY_DEMOS=1 npm run build && mkdir -p .next-browser-test/standalone/.next-browser-test && cp -R .next-browser-test/static .next-browser-test/standalone/.next-browser-test/static && RPOS_SEED_INDUSTRY_DEMOS=1 HOSTNAME=127.0.0.1 PORT=${validationPort} node .next-browser-test/standalone/server.js`,
     url: `http://127.0.0.1:${validationPort}/login`,
     reuseExistingServer: false,
     // The managed workspace filesystem can make a clean production build take

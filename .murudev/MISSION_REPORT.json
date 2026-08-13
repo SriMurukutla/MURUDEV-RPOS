@@ -1,17 +1,16 @@
 {
-  "summary":"Completed company-currency propagation across the application. Added a tenant currency provider and replaced fixed-USD formatting in POS product/cart/payment views, cash tender inputs, printed receipt templates, register shifts and drawer movements, catalog and barcode labels, returns, sales orders, procurement, accounting, dashboards, and sales reports. Preserved the previously implemented 10-industry demo pack, 1,000 seeded products, tenant-specific logins, world-currency catalog, report data, and tenant-scoped product image upload.",
-  "current_product_assessment":"RPOS is a broad, production-oriented tenant-isolated ERP/POS application with working authentication, catalog, inventory, register, checkout, customers, orders, procurement, returns, accounting, reporting, office tools, subscription controls, world currencies, and optional multi-industry demo data. The complete 101-test unit/API/integration suite, focused checkout tests, typecheck, lint/security checks, and production build pass. Full browser workflow validation remains the main release-confidence gap in this managed environment.",
-  "next_action":"Add and run browser coverage for currency switching through POS, receipts, reports, and accounting plus demo-business login and product-image upload; then perform accessibility and latency profiling on high-volume demo tenants.",
+  "summary":"Replaced the enabled audit-trail placeholder with a production-oriented administrator workflow: tenant-scoped search across actions, actors, targets, and recorded context; action/outcome filters; pagination; expandable event metadata; responsive states; and a secured API. Fixed cookie-less request authentication so API calls now fail closed with 401 instead of invoking page-only cookie APIs, and added regression coverage.",
+  "current_product_assessment":"RPOS remains runnable and has broad tenant-safe ERP/POS coverage, industry demo data, global currency configuration, reporting, and tested transaction workflows. This cycle removed a misleading enabled placeholder and improved security behavior, but the product still requires systematic replacement or removal of the remaining generic dynamic organization view and full-suite/browser validation before final-candidate status.",
+  "next_action":"Implement a real tenant-scoped organization and locations management workflow, replacing its generic Add new and Search this view placeholders with validated mutations, permission checks, audit evidence, and browser coverage.",
   "completion_claim":false,
   "requires_owner":false,
   "blockers":[],
   "assets_needed":[],
   "tests_run":[
+    "node --test --experimental-strip-types tests/audit.test.ts tests/auth.test.ts tests/login-api.test.ts (16 passed)",
     "npm run typecheck (passed)",
     "npm run lint (passed, including static security checks)",
-    "node --test --experimental-strip-types tests/currency.test.ts tests/demo-data.test.ts tests/reporting.test.ts tests/catalog-inventory.test.ts tests/e2e/sale.test.ts (20 passed)",
-    "npm test (101 passed)",
-    "npm run build (passed, 49 routes generated)"
+    "npm run build (passed; /api/audit and /erp/audit included)"
   ],
   "confidence":0.93
 }

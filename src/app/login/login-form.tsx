@@ -4,13 +4,14 @@ import { ArrowLeft, ArrowRight, Eye, EyeOff, KeyRound, LockKeyhole, Mail } from 
 import { useState } from "react";
 
 type LoginResponse = { error?: { message?: string }; mfaRequired?: boolean; challengeToken?: string };
+type DemoWorkspace = { name: string; industry: string; currency: string; email: string };
 
 async function readLoginResponse(response: Response): Promise<LoginResponse> {
   if (!(response.headers.get("content-type") ?? "").includes("application/json")) return {};
   return (await response.json().catch(() => ({}))) as LoginResponse;
 }
 
-export function LoginForm() {
+export function LoginForm({demos=[],demoPassword=""}:{demos?:DemoWorkspace[];demoPassword?:string}) {
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -65,5 +66,5 @@ export function LoginForm() {
 
   if (challenge) return <form method="post" onSubmit={submit} className="login-form" aria-busy={busy}><div><span className="eyebrow">SECURITY CHECK</span><h3>Verify it’s you</h3><p className="muted">Enter the six-digit code from your authenticator, or one unused recovery code.</p></div><label htmlFor="login-code">Authentication code</label><div className="input-wrap"><KeyRound/><input id="login-code" name="code" autoComplete="one-time-code" inputMode="numeric" placeholder="000000" autoFocus required disabled={busy}/></div>{error&&<div role="alert" className="error">{error}</div>}<button type="submit" className="primary wide" disabled={busy}>{busy?"Verifying…":"Verify and sign in"}<ArrowRight/></button><button type="button" className="text-button" disabled={busy} onClick={()=>{setChallenge("");setError("")}}><ArrowLeft/> Back to password</button></form>;
 
-  return <form method="post" onSubmit={submit} className="login-form" aria-busy={busy}><label htmlFor="login-email">Email address</label><div className="input-wrap"><Mail/><input id="login-email" name="email" type="email" autoComplete="email" defaultValue="admin@rpos.local" required disabled={busy}/></div><label htmlFor="login-password">Password</label><div className="input-wrap"><LockKeyhole/><input id="login-password" name="password" type={show?"text":"password"} autoComplete="current-password" defaultValue="RposDemo!2026" required disabled={busy}/><button type="button" className="icon-button" onClick={()=>setShow(!show)} aria-label={show?"Hide password":"Show password"} disabled={busy}>{show?<EyeOff/>:<Eye/>}</button></div>{error&&<div role="alert" className="error">{error}</div>}<button type="submit" className="primary wide" disabled={busy}>{busy?"Signing in…":"Sign in"}<ArrowRight/></button></form>;
+  return <form method="post" onSubmit={submit} className="login-form" aria-busy={busy}>{demos.length>0&&<label htmlFor="demo-workspace">Explore an industry workspace<select id="demo-workspace" defaultValue="" disabled={busy} onChange={event=>{const demo=demos.find(item=>item.email===event.target.value);if(!demo)return;const form=event.currentTarget.form;if(!form)return;(form.elements.namedItem("email") as HTMLInputElement).value=demo.email;(form.elements.namedItem("password") as HTMLInputElement).value=demoPassword;setError("");}}><option value="">Choose a populated business…</option>{demos.map(demo=><option key={demo.email} value={demo.email}>{demo.name} · {demo.industry} · {demo.currency}</option>)}</select></label>}<label htmlFor="login-email">Email address</label><div className="input-wrap"><Mail/><input id="login-email" name="email" type="email" autoComplete="email" defaultValue="admin@rpos.local" required disabled={busy}/></div><label htmlFor="login-password">Password</label><div className="input-wrap"><LockKeyhole/><input id="login-password" name="password" type={show?"text":"password"} autoComplete="current-password" defaultValue="RposDemo!2026" required disabled={busy}/><button type="button" className="icon-button" onClick={()=>setShow(!show)} aria-label={show?"Hide password":"Show password"} disabled={busy}>{show?<EyeOff/>:<Eye/>}</button></div>{error&&<div role="alert" className="error">{error}</div>}<button type="submit" className="primary wide" disabled={busy}>{busy?"Signing in…":"Sign in"}<ArrowRight/></button></form>;
 }

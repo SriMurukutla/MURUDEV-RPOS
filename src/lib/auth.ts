@@ -73,7 +73,7 @@ export async function session(tokenOverride?:string):Promise<SessionUser|null>{
 }
 export async function requestSession(request:Request){
   const token=request.headers.get("cookie")?.split(";").map(part=>part.trim()).find(part=>part.startsWith(`${COOKIE}=`))?.slice(COOKIE.length+1);
-  return session(token ? decodeURIComponent(token) : undefined);
+  return token?session(decodeURIComponent(token)):null;
 }
 export async function logout(){const jar=await cookieStore(),token=jar.get(COOKIE)?.value;if(token){const c=await db();await c.execute({sql:"UPDATE sessions SET revoked_at=? WHERE token_hash=?",args:[new Date().toISOString(),digest(token)]});}jar.delete(COOKIE);}
 export async function revokeOtherSessions(user:SessionUser,currentToken:string){const c=await db();await c.execute({sql:"UPDATE sessions SET revoked_at=? WHERE tenant_id=? AND user_id=? AND token_hash<>? AND revoked_at IS NULL",args:[new Date().toISOString(),user.tenantId,user.id,digest(currentToken)]});}
