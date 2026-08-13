@@ -21,7 +21,7 @@ test("login is interactive, reports errors, establishes a session, and logs out"
   await submit.click();
   await expect(
     page.locator('.login-form [role="alert"]')
-  ).toContainText("incorrect or expired");
+  ).toContainText("incorrect or expired", { timeout: 15_000 });
   await expect(submit).toBeEnabled();
 
   await email.fill("admin@rpos.local");

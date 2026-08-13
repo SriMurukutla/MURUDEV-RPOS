@@ -1,0 +1,4 @@
+import assert from "node:assert/strict";import test from "node:test";import {findHelp,helpArticles} from "../src/lib/help-content.ts";
+test("help knowledge covers every core operational area",()=>{for(const section of ["Point of sale","Registers","Payments","Returns","Inventory","Catalog","Procurement","Customers","Order requests","Team & access","Reports","Support"])assert.ok(helpArticles.some(x=>x.section===section),section)});
+test("local help ranks relevant operational answers",()=>{assert.equal(findHelp("close register")[0].id,"shift");assert.equal(findHelp("card terminal")[0].id,"terminal");assert.equal(findHelp("whatsapp customer request")[0].id,"requests")});
+test("every help article has actionable safe navigation",()=>{for(const article of helpArticles){assert.ok(article.steps.length>=5);assert.match(article.href,/^\/erp(?:\/|$)/)}});

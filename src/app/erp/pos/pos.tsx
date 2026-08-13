@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { ReceiptDesigner } from "./receipt-designer";
 type Item = {
   id: string;
   name: string;
@@ -170,72 +171,7 @@ export function POS({
     }
   }
   if (receipt)
-    return (
-      <main className="pos-receipt">
-        <article className="receipt">
-          <div className="receipt-check">
-            <Check />
-          </div>
-          <span className="eyebrow">SALE COMPLETE</span>
-          <h1>{money(receipt.totalCents)}</h1>
-          <p>{receipt.receiptNumber}</p>
-          {receipt.customer && (
-            <div className="receipt-customer">
-              <UserRound />
-              <span>
-                <b>{receipt.customer.name}</b>
-                <small>{receipt.customer.customerNumber}</small>
-              </span>
-            </div>
-          )}
-          <div className="receipt-lines">
-            {receipt.lines.map((l) => (
-              <div key={l.sku}>
-                <span>
-                  {l.quantity} × {l.name}
-                </span>
-                <b>{money(l.totalCents)}</b>
-              </div>
-            ))}
-          </div>
-          <div className="receipt-total">
-            <span>Total</span>
-            <b>{money(receipt.totalCents)}</b>
-          </div>
-          <div className="receipt-lines">
-            <div>
-              <span>Payment</span>
-              <b>
-                {receipt.payments.length > 1 ? "Split payment" : receipt.payments[0].method === "cash" ? "Cash" : receipt.payments[0].method === "card_manual" ? "Card terminal" : "Other"}
-              </b>
-            </div>
-            <div>
-              <span>Tendered</span>
-              <b>{money(receipt.tenderedCents)}</b>
-            </div>
-            {receipt.changeCents > 0 && (
-              <div>
-                <span>Change</span>
-                <b>{money(receipt.changeCents)}</b>
-              </div>
-            )}
-            {receipt.payments.map((payment, index) => <div key={`${payment.method}-${index}`}><span>{payment.method === "cash" ? "Cash" : payment.connectorName ?? (payment.method === "card_manual" ? "Card terminal" : "Other")}{payment.reference ? ` · ${payment.reference}` : ""}</span><b>{money(payment.amountCents)}</b></div>)}
-          </div>
-          <small>
-            External tenders record a reference only; RPOS does not collect card
-            details.
-          </small>
-          <button className="primary wide" onClick={() => setReceipt(null)}>
-            <ShoppingBag />
-            New sale
-          </button>
-          <button className="secondary wide" onClick={() => window.print()}>
-            <Printer />
-            Print receipt
-          </button>
-        </article>
-      </main>
-    );
+    return <ReceiptDesigner receipt={receipt} onNewSale={()=>setReceipt(null)}/>;
   return (
     <main className="pos-layout">
       <section className="pos-products">

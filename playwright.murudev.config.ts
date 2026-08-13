@@ -22,5 +22,9 @@ export default defineConfig({
     command: `npm run build && mkdir -p .next-browser-test/standalone/.next-browser-test && cp -R .next-browser-test/static .next-browser-test/standalone/.next-browser-test/static && HOSTNAME=127.0.0.1 PORT=${validationPort} node .next-browser-test/standalone/server.js`,
     url: `http://127.0.0.1:${validationPort}/login`,
     reuseExistingServer: false,
+    // The managed workspace filesystem can make a clean production build take
+    // longer than Playwright's default two minutes. Readiness is still proven
+    // by the authenticated application URL; allow the supported build to end.
+    timeout: 300_000,
   },
 });
