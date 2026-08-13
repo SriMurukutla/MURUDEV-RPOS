@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "RPOS 0.1.0",
-  "command": "npm run dev -- --hostname 0.0.0.0 --port 3000",
+  "command": ["npm", "run", "dev", "--", "--hostname", "0.0.0.0", "--port", "3000"],
   "port": 3000,
   "url": "http://localhost:3000",
   "healthcheck": "http://localhost:3000/api/health",

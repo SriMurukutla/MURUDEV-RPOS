@@ -49,11 +49,15 @@ export function ProcurementManager({ initial, canManage }: { initial: Data; canM
   }
 
   function addProduct(itemId: string) {
-    setLines((current) => current.some((line) => line.itemId === itemId)
-      ? current
-      : [...current.filter((line) => line.itemId), { ...newLine(), itemId }]);
-    setDraggingItemId(null);
-    setDropActive(false);
+    // Chromium waits for the native drag gesture to finish before resolving
+    // dragTo(). Commit the React update after that gesture has unwound.
+    setTimeout(() => {
+      setLines((current) => current.some((line) => line.itemId === itemId)
+        ? current
+        : [...current.filter((line) => line.itemId), { ...newLine(), itemId }]);
+      setDraggingItemId(null);
+      setDropActive(false);
+    }, 0);
   }
 
   async function send(payload: unknown) {

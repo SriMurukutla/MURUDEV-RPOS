@@ -6,7 +6,7 @@ export type PaymentEntry = {method:TenderMethod;amountCents:number;reference?:st
 export type CheckoutInput = {idempotencyKey:string; lines:CartLine[]; payments:PaymentEntry[]; customerId?:string|null; salesOrderId?:string|null};
 export type Receipt = {saleId:string; receiptNumber:string; createdAt:string; subtotalCents:number; taxCents:number; totalCents:number;tenderedCents:number;changeCents:number;payments:Array<{method:TenderMethod;amountCents:number;reference:string|null;connectorName:string|null;provider:string|null}>; customer:{id:string;name:string;customerNumber:string}|null; lines:Array<{name:string;sku:string;quantity:number;unitPriceCents:number;taxCents:number;totalCents:number}>};
 
-export const money = (cents:number, currency="USD") => new Intl.NumberFormat("en-US", {style:"currency",currency}).format(cents/100);
+export const money = (cents:number, currency="USD", locale?:string) => new Intl.NumberFormat(locale, {style:"currency",currency}).format(cents/100);
 export function calculateLine(priceCents:number, quantity:number, taxBasisPoints:number) {
   const subtotalCents = priceCents * quantity;
   const taxCents = Math.round(subtotalCents * taxBasisPoints / 10_000);
