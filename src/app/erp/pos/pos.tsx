@@ -1,7 +1,6 @@
 "use client";
 import {
   calculateCart,
-  money,
   type Receipt,
   type TenderMethod,
 } from "@/lib/domain";
@@ -24,6 +23,7 @@ import {
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ReceiptDesigner } from "./receipt-designer";
+import {useCurrency} from "../currency-context";
 type Item = {
   id: string;
   name: string;
@@ -33,6 +33,7 @@ type Item = {
   taxBps: number;
   category: string;
   onHand: number;
+  imageDataUrl: string | null;
 };
 type Customer = {
   id: string;
@@ -55,6 +56,7 @@ export function POS({
   hasShift: boolean;
   initialOrder: OrderPreset;
 }) {
+  const {format:money,symbol:currencySymbol}=useCurrency();
   const [query, setQuery] = useState(""),
     [category, setCategory] = useState("All"),
     [cart, setCart] = useState<Record<string, number>>(()=>Object.fromEntries(initialOrder?.lines.map(line=>[line.itemId,line.quantity])??[])),
@@ -234,13 +236,15 @@ export function POS({
               }}
             >
               <div className={`product-art art-${index % 6}`}>
+                {i.imageDataUrl&&<img src={i.imageDataUrl} alt=""/>}
+                {!i.imageDataUrl&&
                 <span>
                   {i.name
                     .split(" ")
                     .map((x) => x[0])
                     .slice(0, 2)
                     .join("")}
-                </span>
+                </span>}
               </div>
               <div>
                 <b>{i.name}</b>
@@ -435,14 +439,14 @@ export function POS({
             <label className="split-toggle"><input type="checkbox" checked={splitPayment} onChange={(event) => { setSplitPayment(event.target.checked); setError(""); }} /> Split between cash and card terminal</label>
             {splitPayment ? (
               <div className="split-payment-fields">
-                <label className="payment-field">Cash portion<div className="money-input"><span>$</span><input aria-label="Cash portion" inputMode="decimal" value={cashPart} onChange={(event) => setCashPart(event.target.value)} /></div><small>Card portion: {money(Math.max(0,total-Math.round(Number(cashPart||0)*100)))}</small></label>
+                <label className="payment-field">Cash portion<div className="money-input"><span>{currencySymbol}</span><input aria-label="Cash portion" inputMode="decimal" value={cashPart} onChange={(event) => setCashPart(event.target.value)} /></div><small>Card portion: {money(Math.max(0,total-Math.round(Number(cashPart||0)*100)))}</small></label>
                 <label className="payment-field">Terminal / gateway<select aria-label="Split payment connector" value={connectorId} onChange={e=>setConnectorId(e.target.value)}><option value="">Unconfigured external terminal</option>{initialConnectors.map(connector=><option key={connector.id} value={connector.id}>{connector.name} · {connector.provider.replace("_"," ")} ({connector.mode})</option>)}</select><input aria-label="Split card reference" value={paymentReference} onChange={(event)=>setPaymentReference(event.target.value)} maxLength={80} placeholder="Approval or transaction ID" /></label>
               </div>
             ) : tenderMethod === "cash" ? (
               <label className="payment-field">
                 Cash received
                 <div className="money-input">
-                  <span>$</span>
+                  <span>{currencySymbol}</span>
                   <input
                     aria-label="Cash received"
                     inputMode="decimal"

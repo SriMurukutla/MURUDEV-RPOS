@@ -729,6 +729,14 @@ p {
   place-items: center;
   font: 700 15px Manrope;
 }
+.product-art img { width:100%; height:100%; object-fit:cover; display:block; }
+.catalog-item { display:flex!important; align-items:center; gap:12px; }
+.catalog-thumb { width:48px; height:48px; flex:0 0 48px; border-radius:12px; background:linear-gradient(135deg,#e0e7ff,#dbeafe); display:grid!important; place-items:center; overflow:hidden; color:#334155; font-weight:800; }
+.catalog-thumb img { width:100%; height:100%; object-fit:cover; }
+.image-actions { display:flex!important; gap:8px; margin-top:5px; }
+.image-actions button,.image-upload { border:0; background:none; padding:0; color:#2563eb; font:inherit; font-size:12px; cursor:pointer; display:inline-flex!important; align-items:center; gap:3px; }
+.image-actions svg { width:13px; height:13px; }
+.image-upload input { position:absolute; width:1px; height:1px; opacity:0; }
 .art-1 {
   background: #dceef3;
 }

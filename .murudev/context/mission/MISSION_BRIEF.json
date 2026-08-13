@@ -6,7 +6,7 @@
   "constraints": "",
   "allow_web_research": true,
   "allow_ai_assets": true,
-  "created": "2026-08-13T06:33:18.516985+00:00",
+  "created": "2026-08-13T13:31:22.971337+00:00",
   "mode": "autonomous-self-planning",
   "owner_approval_policy": "No approval for normal implementation; stop only for destructive/high-risk blockers."
 }

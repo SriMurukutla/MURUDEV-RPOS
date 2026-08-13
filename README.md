@@ -14,6 +14,23 @@ npm run dev
 
 Open http://localhost:3000 and sign in with `admin@rpos.local` / `RposDemo!2026`. Local data is created at `data/rpos.db`. Set a strong `SESSION_SECRET` for any shared deployment; never commit `.env`.
 
+For local evaluation, `RPOS_SEED_INDUSTRY_DEMOS=1` provisions ten tenant-isolated businesses with 100 industry-specific catalog and inventory records each. Every account below uses the local-only password `RposDemo!2026`:
+
+| Login | Industry | Currency |
+| --- | --- | --- |
+| `cafe@rpos.local` | Cafe & Bakery | USD |
+| `grocery@rpos.local` | Grocery | CAD |
+| `fashion@rpos.local` | Fashion Retail | GBP |
+| `pharmacy@rpos.local` | Pharmacy | EUR |
+| `electronics@rpos.local` | Electronics | JPY |
+| `restaurant@rpos.local` | Restaurant | INR |
+| `hardware@rpos.local` | Hardware | AUD |
+| `beauty@rpos.local` | Beauty & Salon | AED |
+| `books@rpos.local` | Bookstore | SGD |
+| `fitness@rpos.local` | Fitness | BRL |
+
+The flag is opt-in and additive, so production databases never receive demo tenants unless explicitly configured.
+
 If you open the development preview through a different loopback or LAN
 hostname, add that hostname to the comma-separated `RPOS_DEV_ORIGINS` value and
 restart the server. Do not add public wildcard domains.

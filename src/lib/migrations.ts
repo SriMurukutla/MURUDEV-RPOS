@@ -1,6 +1,6 @@
 import type {Client} from "./db.ts";
 
-export const LATEST_SCHEMA_VERSION=21;
+export const LATEST_SCHEMA_VERSION=22;
 
 type Migration={version:number;name:string;statements:string[]};
 
@@ -123,6 +123,10 @@ const migrations:Migration[]=[
   {version:21,name:"native-office-documents",statements:[
     "CREATE TABLE office_documents(id TEXT PRIMARY KEY,tenant_id TEXT NOT NULL,location_id TEXT NOT NULL,type TEXT NOT NULL CHECK(type IN ('document','spreadsheet','presentation')),title TEXT NOT NULL,content TEXT NOT NULL,version INTEGER NOT NULL DEFAULT 1 CHECK(version>0),created_by TEXT NOT NULL,updated_by TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,FOREIGN KEY(tenant_id) REFERENCES tenants(id),FOREIGN KEY(location_id) REFERENCES locations(id))",
     "CREATE INDEX office_documents_workspace ON office_documents(tenant_id,location_id,type,updated_at)"
+  ]},
+  {version:22,name:"catalog-product-images",statements:[
+    "ALTER TABLE items ADD COLUMN image_data_url TEXT",
+    "ALTER TABLE items ADD COLUMN image_updated_at TEXT"
   ]}
 ];
 
@@ -156,6 +160,7 @@ export async function migrate(client:Client){
     if(columns("users").has("is_platform_admin"))legacyVersions.push(19);
     if(columns("users").has("created_at"))legacyVersions.push(20);
     if(has("table","office_documents")&&has("index","office_documents_workspace"))legacyVersions.push(21);
+    if(columns("items").has("image_data_url")&&columns("items").has("image_updated_at"))legacyVersions.push(22);
     const baseline=client.raw.transaction(()=>{for(const version of legacyVersions){const migration=migrations.find(item=>item.version===version)!;client.raw.prepare("INSERT INTO schema_migrations VALUES(?,?,?)").run(version,migration.name,new Date().toISOString());}});
     baseline();
   }
